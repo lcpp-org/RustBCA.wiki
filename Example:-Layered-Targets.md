@@ -1,4 +1,4 @@
-# Layered Targets: TiO2 on Al on Si
+# TiO2 on Al on Si
 
 This example concerns moderate energy helium ions incident on a layered target, consisting of a layer of titanium dioxide deposited on a layer of aluminum on a silicon substrate.
 
