@@ -15,10 +15,10 @@ rustbca is configured through a toml-format input file, input.toml. An example i
 * **weak_collision_order** (int): number of weak collisions to simulate every binary collision step to emulate many-body effects. Weak collision partners are located in the plane normal to the particle trajectory, at random azimuthal angles, within annuli of radii sqrt(k + [0, 1))*p_max, where k is the weak collision order and p_max is the maximum impact parameter. Recommended: 0-3
 * **suppress_deep_recoils** (bool): use Eckstein's empirical deep recoil suppression routine to speed up high energy sputtering simulations. See [1] for more details.
 * **high_energy_free_flight_paths** (bool): Use TRIM-style high-energy free flight paths between collisions to speed up high-energy simulations. Can only be used with Biersack-Varelas interpolated electronic stopping. See [2] for more details.
-* **electronic_stopping_mode** (int): mode of electronic stopping. 0: Biersack-Varelas interpolation[3] (~10 eV - ~1 GeV) 1: Lindhard-Scharff nonlocal[4] (< 25keV/nucleon) 2: Oen-Robinson local[5] (<25 keV/nucleon) 3: Equipartition[6]
+* **electronic_stopping_mode** (int): mode of electronic stopping. 0: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV) 1: Lindhard-Scharff nonlocal[3] (< 25keV/nucleon) 2: Oen-Robinson local[4] (<25 keV/nucleon) 3: Equipartition[5]
 * **mean_free_path_model** (int): how to determine mean-free-path distance. 0: Liquid/Solid 1: Gaseous
-* **interaction_potential** (int): atomic interaction potential. 0: Moliere[7] 1: Kr-C[8] 2: ZBL[9] 3: Lenz-Jensen[10]. Recommended: Kr-C
-* **scattering_integral** (int): scattering angle calculation method. 0: Mendenhall-Weller quadrature[11] 1: MAGIC [12]. Recommended: Mendenhall-Weller
+* **interaction_potential** (int): atomic interaction potential. 0: Moliere[6] 1: Kr-C[7] 2: ZBL[8] 3: Lenz-Jensen[9]. Recommended: Kr-C
+* **scattering_integral** (int): scattering angle calculation method. 0: Mendenhall-Weller quadrature[10] 1: MAGIC [11]. Recommended: Mendenhall-Weller
 * **tolerance** (float): tolerance for Newton-Raphson distance of closest approach calculation. Recommended: 1E-3
 * **max_iterations** (int): maximum number of iterations for distance of closest approach calculation. Recommended: 100
 
@@ -132,3 +132,12 @@ densities = [ [ 2.9999999999999997e+28, 5.999999999999999e+28, 0.0, 0.0,], [ 2.9
 boundary_points = [ [ 0.0, 0.5,], [ 0.5000000000000001, 0.5,], [ 0.5000000000000001, -0.5,], [ 0.0, -0.5,],]
 simulation_boundary_points = [ [ 0.6000000000000001, -0.6,], [ -0.1, -0.6,], [ -0.1, 0.6,], [ 0.6000000000000001, 0.6,], [ 0.6000000000000001, -0.6,],]
 ```
+
+[1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 94-95** (1991)
+[2] J.P. Biersack & L.G. Haggmark, _A Monte Carlo Computer Program for the Transport of Energetic Ions in Amorphous Targets_, Nuc. Inst. & Meth. 174 (1980) Eqs. 27-33
+[3] J. Lindhard & Scharff, _Energy Dissipation by Ions in the keV Region_, Phys Rev., 124, 128
+[4] O.S. Oen & M.T. Robinson, _Computer studies of the reflection of light ions from solids_, Nucl. Inst. and Meth., 132 (1976)
+[5] J. Lindhard & A. Winther, _Stopping Power of Electron Gas and Equipartition Rule_, Mat. Fys. Medd. Dan. Vid. Selsk. 34 4 (1964)
+[6-9] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 40-62** (1991)
+[10] M.H. Mendenhall, R.A. Weller, _Algorithms for the rapid computation of classical cross sections for screened Coulomb collisions_, Nucl. Inst. Meth. Phys (1991)
+[11] J.F. Ziegler, J.P. Biersack, and M.D. Ziegler, _SRIM_ (2012)
