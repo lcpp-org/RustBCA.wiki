@@ -1,1 +1,1 @@
-WIP
+![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/local_angles.png)WIP
