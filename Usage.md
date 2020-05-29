@@ -135,7 +135,7 @@ simulation_boundary_points = [ [ 0.6000000000000001, -0.6,], [ -0.1, -0.6,], [ -
 
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 94-95** (1991)
 
-[2] J.P. Biersack & L.G. Haggmark, _A Monte Carlo Computer Program for the Transport of Energetic Ions in Amorphous Targets_, Nuc. Inst. & Meth. 174 (1980) Eqs. 27-33
+[2] J.P. Biersack & L.G. Haggmark, _A Monte Carlo Computer Program for the Transport of Energetic Ions in Amorphous Targets_, Nuc. Inst. & Meth. 174 (1980) **Eqs. 27-33**
 
 [3] J. Lindhard & Scharff, _Energy Dissipation by Ions in the keV Region_, Phys Rev., 124, 128 (1961)
 
