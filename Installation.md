@@ -20,6 +20,6 @@ Ubuntu 18.04 LTS:
 - git clone https://github.com/lcpp-org/rustBCA
 - cd rustBCA
 - cargo build --release
-9. input.toml is the input file -- example included below
+9. input.toml is the input file -- see usage for more information
 10. cargo run --relase
 11. Output files are .output
