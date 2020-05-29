@@ -1,6 +1,8 @@
 rustbca is configured through a toml-format input file, input.toml. An example input file is located at the bottom of this document. 
 
-# Options
+# Input File
+
+## Options
 
 * **name** (str): output file name prefix.
 * **track_trajectories** (bool): track particle trajectories and output them to file. <name>trajectory_data.output is a comma-delimited text file that contains a single row for each particle in the simulation with the length of the trajectory for that particle. <name>trajectories.output is a comma-delimited text file that contains, in the same order, the mass, atomic number, energy, and x, y, and z coordinates for every point along each particle's trajectory.
@@ -20,7 +22,7 @@ rustbca is configured through a toml-format input file, input.toml. An example i
 * **tolerance** (float): tolerance for Newton-Raphson distance of closest approach calculation. Recommended: 1E-3
 * **max_iterations** (int): maximum number of iterations for distance of closest approach calculation. Recommended: 100
 
-# Material Parameters
+## Material Parameters
 
 * **energy_unit** (string): unit of energy quantities in material input section. Can be one of: J, EV, KEV, MEV
 * **mass_unit** (string): unit of mass quantities in material input section. Can be one of: AMU, KG
@@ -33,7 +35,7 @@ rustbca is configured through a toml-format input file, input.toml. An example i
 * **electronic_stopping_correction_factor**: correction factor for low-energy electronic stopping in the material. Recommended: 1.0
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3)
 
-# Particle Parameters
+## Particle Parameters
 * **length_unit** (string): unit of length quantities in particle input section. Can be one of: ANGSTROM, NM, MICRON, CM, MM, M
 * **energy_unit** (string): unit of energy quantities in particle input section. Can be one of: EV, J
 * **mass_unit** (string): unit of mass quantities in particle input section. Can be one of: AMU, KG
@@ -46,10 +48,31 @@ rustbca is configured through a toml-format input file, input.toml. An example i
 * **pos** (list((float, float, float)): Initial x, y, and z of incident ions
 * **dir** (list((float, float, float)): Initial x-, y-, and z-direction of incident ions. **Note: x-direction cannot be equal to zero to avoid gimbal lock**
 
-# Mesh2D Input
+## Mesh2D Input
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M
 * **coordinate_sets** (list((float, float, float))): x1, x2, x3, y1, y2, y3 for each triangle that makes up the mesh. **Note: triangles cannot have any sides of length zero**
 * **densities** (list(list(float)): list of number densities of each material species in each triangle
 * **boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material.
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation.
+
+## Output Files
+
+### <name>sputtered.output
+
+This is a comma-delimited file that contains a row for each sputtered particle with the following information, using the length-, mass-, and energy-units specified in the particle parameters section of the input file:
+
+`M, Z, E, x, y, z, x-direction, y-direction, z-direction, number of collision events experienced, x-origin, y-origin, z-origin`
+
+### <name>deposited.output
+
+This is a comma-delimited file that contains a row for each incident ion that stops in the material with the following information:
+
+`M, Z, x, y, z, number of collision events experienced`
+
+### <name>reflected.output
+
+This is a comma-delimited file that contains a row for each incident ion that reflects from the material and leaves the simulation domain, with the following information:
+
+`M, Z, E, x, y, z, x-direction, y-direction, z-direction, number of collision events experienced`
+
