@@ -1,3 +1,5 @@
+# H on BN
+
 This example shows the interaction of 1 keV hydrogen with a circular cross-section of a B-N dust grain (composed of 50% B, 50% N by number). 
 
 ![This image shows the trajectories of hydrogen and mobile boron and nitride in a boron dust grain.](https://github.com/lcpp-org/RustBCA/blob/master/docs/boron_nitride/H_B_N.png)
