@@ -2,7 +2,7 @@
 
 The binary-collision approximation (BCA) is a set of assumptions that tremendously reduce the computational complexity of simulating ion-material interactions. Ions interact with materials through nuclear and electronic stopping. These assumptions can be summarized as:
 
-* Particles in the code represent many ions or atoms
+* Particles in the code are "superparticles," and represent many ions or atoms each
 * Energetic particles interact with material atoms through a series of discrete, binary collisions
 * Nuclear collisions occur at mean-free-path distances
 * Between collisions, particles travel in straight lines along which nonlocal electronic stopping is applied
