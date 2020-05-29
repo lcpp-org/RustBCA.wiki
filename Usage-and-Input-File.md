@@ -1,4 +1,4 @@
-rustbca is configured through a toml-format input file, input.toml. An example input file is located at the bottom of this document. The code can be run from the command line by simply calling `./rustbca`.
+rustbca is configured through a toml-format input file, input.toml. An example input file is located at the bottom of this document. The code can be run from the command line by simply calling `./rustbca` on UNIX systems or `rustBCA.exe` on Windows; alternatively, one can run the code through cargo using `cargo run --release`.
 
 # Input File
 
