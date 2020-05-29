@@ -11,7 +11,7 @@ The binary-collision approximation (BCA) is a set of assumptions that tremendous
 * Particles are stopped when their kinetic energy drops below a cutoff energy in the material, or when they leave the simulation boundary outside of the material
 * Particles leaving the material experience a locally planar surface binding potential
 
-For an overview of the BCA, see Eckstein[1] and Robinson[2].
+For an overview of the BCA, see Eckstein[1] or Robinson[2].
 
 ![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/global_angles.png)
 
