@@ -32,3 +32,13 @@ Coordinate system in the BCA as implemented in rustbca.
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_ (1991)
 
 [2] M. T. Robinson, _The binary collision approximation: Background and introduction_, Rad. Eff. and Def. in Solids (1994)
+
+[3] N. Medvedev & A. E. Volkov, _Analytically solvable model of scattering of relativistic charged particles in solids_, J. Phys. D: Appl. Phys.,  vol 52, 23 (2020)
+
+[4] [PSTAR](https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html)
+
+[5] J.P. Biersack & L.G. Haggmark, A Monte Carlo Computer Program for the Transport of Energetic Ions in Amorphous Targets, Nuc. Inst. & Meth. 174 (1980) Eqs. 27-33
+
+[6] J. Lindhard & Scharff, Energy Dissipation by Ions in the keV Region, Phys Rev., 124, 128 (1961)
+
+[7] H. A. Bethe, Ann. Phys. (Leipzig) 5, 325 (1930)
