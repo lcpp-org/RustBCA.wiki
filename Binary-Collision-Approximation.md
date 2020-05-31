@@ -27,7 +27,7 @@ Various formulations of electronic stopping for protons on silicon. Medvedev-Vol
 
 ![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/global_angles.png)
 
-Coordinate system in the BCA as implemented in rustbca.
+Coordinate system in the BCA as implemented in rustbca. Alpha, beta, and gamma correspond to the directional cosine angles in the x-, y-, and z-directions respectively.
 
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_ (1991)
 
