@@ -23,6 +23,8 @@ Plasma-Material Interactions in the PIC-BCA method. Phenomena modelled include: 
 
 Various formulations of electronic stopping for protons on silicon. Medvedev-Volkov[3] PSTAR[4] Biersack-Varelas[5] Lindhard-Scharff[6]  Bethe[7].
 
+## Global coordinates in BCA
+
 ![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/global_angles.png)
 
 Coordinate system in the BCA as implemented in rustbca.
