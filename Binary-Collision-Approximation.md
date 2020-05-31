@@ -15,7 +15,7 @@ For an overview of the BCA, see Eckstein[1] or Robinson[2].
 
 ![BCA for plasma-material interactions](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/PMI_4.png)
 
-Plasma-Material Interactions in the PIC-BCA method. Phenomena modelled include: (a) sputtering, (b) ion-driven mixing, (c) vacancy production, (d) implantation, (e) layered composition, (f) ionization and redeposition, (g) reflection as neutrals. Regions of the plasma, including (i) the plasma presheath, (ii) the magnetic presheath, and (iii) the debye or electrostatic sheath are marked along the hPIC/pyPIC field axis.
+Plasma-Material Interactions in the PIC-BCA method. Phenomena modelled include: (a) sputtering, (b) ion-driven mixing, (c) vacancy production, (d) implantation, (e) layered composition, (f) ionization and redeposition, (g) reflection as neutrals. Regions of the plasma, including (i) the plasma presheath, (ii) the magnetic presheath, and (iii) the debye or electrostatic sheath are marked along the 1D PIC field axis.
 
 ## Electronic Stopping
 
