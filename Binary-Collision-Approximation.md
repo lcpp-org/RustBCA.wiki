@@ -11,6 +11,10 @@ The binary-collision approximation (BCA) is a set of assumptions that tremendous
 
 For an overview of the BCA, see Eckstein[1] or Robinson[2].
 
+![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/PMI_4.png)
+
+![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/elstop.png)
+
 ![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/global_angles.png)
 
 Coordinate system in the BCA as implemented in rustbca.
