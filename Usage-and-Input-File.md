@@ -46,7 +46,7 @@ rustbca is configured through a toml-format input file, input.toml. An example i
 * **Ec** (list(float)): Cutoff energy of incident ions
 * **Es** (list(float)): Surface binding energy of incident ions
 * **pos** (list((float, float, float)): Initial x, y, and z of incident ions
-* **dir** (list((float, float, float)): Initial x-, y-, and z-direction of incident ions. **Note: x-direction cannot be equal to zero to avoid gimbal lock**
+* **dir** (list((float, float, float)): Initial x-, y-, and z-direction of incident ions. **Note: x-direction cannot be equal to zero or exactly equal to 1.0 to avoid gimbal lock**
 
 ## Mesh2D Input
 
