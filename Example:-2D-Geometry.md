@@ -7,6 +7,7 @@ This example shows the interaction of 1 keV hydrogen with a circular cross-secti
 This figure shows the cross-section of a boron-nitride dust grain exposed to a mono-energetic beam of 1 keV hydrogen. The trajectories of hydrogen are shown in black, boron in dark orange, and nitrogen in lighter orange. Hydrogen enters at the left side of the circular mesh, at y=0.
 
 # Input File
+
 ```
 [options]
 name = "boron_dust_grain_"
@@ -26,6 +27,19 @@ interaction_potential = 1
 scattering_integral = 0
 tolerance = 0.001
 max_iterations = 100
+use_hdf5 = false
+root_finder = 0
+num_threads = 4
+num_chunks = 10
+cpr_n0 = 0
+cpr_nmax = 0
+cpr_epsilon = 0
+cpr_complex = 0
+cpr_truncation = 0
+cpr_far_from_zero = 0
+cpr_interval_limit = 0
+cpr_upper_bound_const = 0
+polynom_complex_threshold = 0
 
 [material_parameters]
 energy_unit = "EV"
@@ -51,6 +65,7 @@ Ec = [ 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5,]
 Es = [ 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0,]
 pos = [ [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,],]
 dir = [ [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,],]
+particle_input_filename=""
 
 [mesh_2d_input]
 length_unit = "MICRON"
