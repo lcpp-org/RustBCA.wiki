@@ -21,6 +21,19 @@ rustbca is configured through a toml-format input file, input.toml. An example i
 * **scattering_integral** (int): scattering angle calculation method. 0: Mendenhall-Weller quadrature[10] 1: MAGIC [11]. Recommended: Mendenhall-Weller
 * **tolerance** (float): tolerance for Newton-Raphson distance of closest approach calculation. Recommended: 1E-3
 * **max_iterations** (int): maximum number of iterations for distance of closest approach calculation. Recommended: 100
+* **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
+* **root_finder** (int): 0: Newton 1: CPR 2: Polynomial. For 1 and 2, you must build with `--features cpr_rootfinder`
+* **num_threads** (int): number of threads. Recommended: number of cores on PC
+* **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
+* **cpr_n0** (int): CPR rootfinder initial Chebyshev polynomial degree
+* **cpr_nmax** (int): CPR rootfinder maximum Chebyshev polynomial degree before triggering automatic subdivision
+* **cpr_epsilon** (float): CPR rootfinder absolute interpolation tolerance
+* **cpr_complex** (float): CPR rootfinder complex tolerance - roots with imaginary parts below this threshold will be counted as real
+* **cpr_truncation** (float): CPR rootfinder truncation threshold - trailing terms with coefficients below this value
+* **cpr_far_from_zero** (float): CPR rootfinder no-zero limit - if all abs(F(xk)) for xk, the Lobatto grid points on [a, b] > far from zero
+* **cpr_interval_limit** (float): CPR rootfinder interval limit - if subdivision produces an interval smaller than this limit, the program will panic
+* **cpr_upper_bound_const** (float): CPR rootfinder upper bound constant C - CPR uses bounds [0., b], where b = max(C*p, C*a) where a is the screening length and p is the impact parameter
+* **polynom_complex_threshold** (float): Polynomial rootfinder complex tolerance - roots with imaginary parts below this threshold will be counted as real
 
 ## Material Parameters
 
@@ -47,6 +60,7 @@ rustbca is configured through a toml-format input file, input.toml. An example i
 * **Es** (list(float)): Surface binding energy of incident ions
 * **pos** (list((float, float, float)): Initial x, y, and z of incident ions
 * **dir** (list((float, float, float)): Initial x-, y-, and z-direction of incident ions. **Note: x-direction cannot be equal to zero or exactly equal to 1.0 to avoid gimbal lock**
+* **particle_input_filename** (string): name of HDF5 input file (optional)
 
 ## Mesh2D Input
 
