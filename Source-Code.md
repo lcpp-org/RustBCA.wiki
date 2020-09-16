@@ -1,6 +1,6 @@
 # Code Structure
 
-WIP
+RustBCA is structured, wherever possible, to enhance readability, especially compared to legacy codes that precede it. It is broken up into several modules: main, particle, material, mesh, bca, interactions, and test. Each of these modules is relatively self contained. Functions that can fail use the anyhow crate to return Results, so that error handling is precise and explanatory. 
 
 # Modules
 
