@@ -18,7 +18,7 @@ rustbca is configured through a toml-format input file, input.toml. An example i
 * **electronic_stopping_mode** (int): mode of electronic stopping. 0: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV) 1: Lindhard-Scharff nonlocal[3] (< 25keV/nucleon) 2: Oen-Robinson local[4] (<25 keV/nucleon) 3: Equipartition[5]
 * **mean_free_path_model** (int): how to determine mean-free-path distance. 0: Liquid/Solid 1: Gaseous
 * **interaction_potential** (int): atomic interaction potential. 0: Moliere[6] 1: Kr-C[7] 2: ZBL[8] 3: Lenz-Jensen[9]. Recommended: Kr-C
-* **scattering_integral** (int): scattering angle calculation method. 0: Mendenhall-Weller quadrature[10] 1: MAGIC [11]. Recommended: Mendenhall-Weller
+* **scattering_integral** (int): scattering angle calculation method. 0: Mendenhall-Weller quadrature[10] 1: MAGIC [11]. 2: Gauss-Mehler 3: Gauss-Legendre. Recommended: Mendenhall-Weller
 * **tolerance** (float): tolerance for Newton-Raphson distance of closest approach calculation. Recommended: 1E-3
 * **max_iterations** (int): maximum number of iterations for distance of closest approach calculation. Recommended: 100
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
