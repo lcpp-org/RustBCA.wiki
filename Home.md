@@ -11,7 +11,7 @@ BCA codes are valid for incident ion energies between approximately 10 eV to sev
 * Arbitrary, mesh-based inhomogeneous composition
 * Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition 
 * Includes Biersack-Varelas interpolation to extend electronic stopping validity up to ~1 GeV/nucleon
-* Includes MAGIC algorithm and Mendenhall-Weller quadrature to solve scattering integral
+* Includes Gauss-Mehler, Gauss-Legendre, Mendenhall-Weller and the MAGIC algorithm for determining the scattering integral
 * Full trajectory tracking of ions and target atoms
 * Human-readable, toml-format input file
 * Adaptive Chebyshev Proxy Rootfinding with Automatic Subdivision and Polynomial Rootfinder for attractive-repulsive potentials
