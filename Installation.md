@@ -5,6 +5,10 @@ Dependences:
 * Numpy, Matplotlib, toml, Shapely, scipy
 * rustup
 
+Optional Dependencies:
+* HDF5 libraries
+* rcpr: https://github.com/drobnyjt/rcpr
+
 Ubuntu 18.04 LTS:
 1. Make sure you have Python 3.6+ (this comes natively in Ubuntu 18.04)
 2. Install curl, `apt-get install curl`
