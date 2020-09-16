@@ -14,6 +14,8 @@ BCA codes are valid for incident ion energies between approximately 10 eV to sev
 * Includes MAGIC algorithm and Mendenhall-Weller quadrature to solve scattering integral
 * Full trajectory tracking of ions and target atoms
 * Human-readable, toml-format input file
+* Adaptive Chebyshev Proxy Rootfinding with Automatic Subdivision and Polynomial Rootfinder for attractive-repulsive potentials
+* Multithreading for arbitrary number of cores with work-stealing
 * Output of energies and directions of emitted particles (reflected ions and sputtered atoms)
 * Output of final positions of implanted ions
 * Output of full trajectory tracking for incident ions and target atoms
