@@ -113,6 +113,19 @@ interaction_potential = 1
 scattering_integral = 0
 tolerance = 0.001
 max_iterations = 100
+use_hdf5 = false
+root_finder = 0
+num_threads = 4
+num_chunks = 10
+cpr_n0 = 0
+cpr_nmax = 0
+cpr_epsilon = 0
+cpr_complex = 0
+cpr_truncation = 0
+cpr_far_from_zero = 0
+cpr_interval_limit = 0
+cpr_upper_bound_const = 0
+polynom_complex_threshold = 0
 
 [material_parameters]
 energy_unit = "EV"
