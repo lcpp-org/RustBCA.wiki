@@ -2,7 +2,7 @@
 
 A Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust!
 
-BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage. rustBCA models the material amorphously, and cannot capture phenomena such as ion channeling. BCA codes are zero-temperature and typically do not include temperature effects. RustBCA has been extensively benchmarked against F-TRIDYN (Drobny et al., 2017).
+BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage. rustBCA models the material amorphously, and cannot capture phenomena such as ion channeling. BCA codes are zero-temperature and typically do not include temperature effects. RustBCA has been extensively benchmarked against F-TRIDYN (Drobny et al., 2017), (semi-)empirical formulas such as Yamamura and Bohdansky for sputtering yields, Thomas for reflection coefficients, molecular dynamics simulations, and experimental data (where available).
 
 ![Reflection coefficient of helium on neon.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/reflection.png)
 
