@@ -2,7 +2,17 @@
 
 A Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust!
 
-BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage. rustBCA models the material amorphously, and cannot capture phenomena such as ion channeling. BCA codes are zero-temperature and typically do not include temperature effects.
+BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage. rustBCA models the material amorphously, and cannot capture phenomena such as ion channeling. BCA codes are zero-temperature and typically do not include temperature effects. RustBCA has been extensively benchmarked against F-TRIDYN (Drobny et al., 2017).
+
+![Implantation profiles of rustBCA and F-TRIDYN on a layered target.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/B4c.png)
+
+![Reflection coefficient of helium on neon.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/reflection.png)
+
++Close and Yarwood (1967)
+
+
+![Sputtering curves compared to F-TRIDYN, Yamamura, and Bohdansky for several ion-target combinations.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/sputtering.png)
+
 
 # Features
 
@@ -23,3 +33,4 @@ BCA codes are valid for incident ion energies between approximately 10 eV to sev
 * Output of final positions of implanted ions
 * Output of full trajectory tracking for incident ions and target atoms
 
+![Trajectories of helium ions on titanium.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/he_ti.png)
