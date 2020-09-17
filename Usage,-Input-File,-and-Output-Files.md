@@ -29,9 +29,9 @@ rustBCA also accepts a single command line argument that allows the user to spec
 * **cpr_epsilon** (float): CPR rootfinder absolute interpolation tolerance
 * **cpr_complex** (float): CPR rootfinder complex tolerance - roots with imaginary parts below this threshold will be counted as real
 * **cpr_truncation** (float): CPR rootfinder truncation threshold - trailing terms with coefficients below this value
-* **cpr_far_from_zero** (float): CPR rootfinder no-zero limit - if all abs(F(xk)) for xk, the Lobatto grid points on [a, b] > far from zero
+* **cpr_far_from_zero** (float): CPR rootfinder no-zero limit - if all `abs(F(xk))` for `xk`, the Lobatto grid points on `[a, b]`, > far_from_zero, it is assumed that there is no root of F on `[a, b]`.
 * **cpr_interval_limit** (float): CPR rootfinder interval limit - if subdivision produces an interval smaller than this limit, the program will panic
-* **cpr_upper_bound_const** (float): CPR rootfinder upper bound constant C - CPR uses bounds [0., b], where b = max(C*p, C*a) where a is the screening length and p is the impact parameter
+* **cpr_upper_bound_const** (float): CPR rootfinder upper bound constant C - CPR uses bounds `[0., b]`, where `b = max(C p, C a)` where `a` is the screening length and `p` is the impact parameter
 * **polynom_complex_threshold** (float): Polynomial rootfinder complex tolerance - roots with imaginary parts below this threshold will be counted as real
 
 ## Material Parameters
