@@ -19,7 +19,7 @@ Ubuntu 18.04 LTS:
 2. Install curl, `apt-get install curl`
 3. Install rustup, the Rust toolchain (includes rustc, the compiler, and cargo, the package manager) from https://rustup.rs/
 4. Optional: Install pip for Python-3, `apt-get install python3-pip`
-5. Optional: Install Python libraries for making input files, `python3.# -m pip install numpy matplotlib shapely scipy`
+5. Optional: Install Python libraries for making input files, `python3 -m pip install numpy matplotlib shapely scipy`
 6. Optional: Install Python toml library from source:
 - `git clone https://github.com/uiri/toml.git`
 - `cd toml`
