@@ -23,7 +23,7 @@ Ubuntu 18.04 LTS:
 6. Optional: Install Python toml library from source:
 - `git clone https://github.com/uiri/toml.git`
 - `cd toml`
-- `python3.# setup.py install`
+- `python3 setup.py install`
 7. Install Cargo, `apt install cargo`
 8. Build RustBCA
 - `git clone https://github.com/lcpp-org/rustBCA`
