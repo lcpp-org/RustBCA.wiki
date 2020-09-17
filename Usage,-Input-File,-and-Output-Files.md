@@ -14,10 +14,10 @@ rustBCA also accepts a single command line argument that allows the user to spec
 * **weak_collision_order** (int): number of weak collisions to simulate every binary collision step to emulate many-body effects. Weak collision partners are located in the plane normal to the particle trajectory, at random azimuthal angles, within annuli of radii sqrt(k + [0, 1))*p_max, where k is the weak collision order and p_max is the maximum impact parameter. Recommended: 0-3
 * **suppress_deep_recoils** (bool): use Eckstein's empirical deep recoil suppression routine to speed up high energy sputtering simulations. See [1] for more details.
 * **high_energy_free_flight_paths** (bool): Use TRIM-style high-energy free flight paths between collisions to speed up high-energy simulations. Can only be used with Biersack-Varelas interpolated electronic stopping. See [2] for more details.
-* **electronic_stopping_mode** (int): mode of electronic stopping. 0: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV) 1: Lindhard-Scharff nonlocal[3] (< 25keV/nucleon) 2: Oen-Robinson local[4] (<25 keV/nucleon) 3: Equipartition[5]
-* **mean_free_path_model** (int): how to determine mean-free-path distance. 0: Liquid/Solid 1: Gaseous
-* **interaction_potential** (int): atomic interaction potential. 0: Moliere[6] 1: Kr-C[7] 2: ZBL[8] 3: Lenz-Jensen[9]. Recommended: Kr-C
-* **scattering_integral** (int): scattering angle calculation method. 0: Mendenhall-Weller quadrature[10] 1: MAGIC [11]. 2: Gauss-Mehler 3: Gauss-Legendre. Recommended: Mendenhall-Weller
+* **electronic_stopping_mode** (enum): mode of electronic stopping. "INTERPOLATED": Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV) "LOW_ENERGY_NONLOCAL": Lindhard-Scharff nonlocal[3] (< 25keV/nucleon) "LOW_ENERGY_LOCAL": Oen-Robinson local[4] (<25 keV/nucleon) "LOW_ENERGY_EQUIPARTITION": Equipartition[5]
+* **mean_free_path_model** (enum): how to determine mean-free-path distance. "LIQUID": Liquid/Solid "GASEOUS": Gaseous
+* **interaction_potential** (enum): atomic interaction potential. "MOLIERE": Moliere[6] "KR_C": Kr-C[7] "ZBL": ZBL[8] "LENZ_JENSEN": Lenz-Jensen[9]. Recommended: Kr-C
+* **scattering_integral** (enum): scattering angle calculation method. "MENDENHALL_WELLER": Mendenhall-Weller quadrature[10] "MAGIC": MAGIC [11]. "GAUSS_MEHLER": Gauss-Mehler "GAUSS_LEGENDRE": Gauss-Legendre. Recommended: Mendenhall-Weller
 * **tolerance** (float): tolerance for Newton-Raphson distance of closest approach calculation. Recommended: 1E-3
 * **max_iterations** (int): maximum number of iterations for distance of closest approach calculation. Recommended: 100
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
@@ -66,7 +66,7 @@ rustBCA also accepts a single command line argument that allows the user to spec
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M
 * **coordinate_sets** (list((float, float, float))): x1, x2, x3, y1, y2, y3 for each triangle that makes up the mesh. **Note: triangles cannot have any sides of length zero**
 * **densities** (list(list(float)): list of number densities of each material species in each triangle
-* **boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material.
+* **boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material. These should be exactly the outermost boundary of the set of triangles in coordinate_sets, or there will be unexpected behaviour.
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation.
 
 ## Output Files
@@ -103,14 +103,14 @@ stream_size = 8000
 weak_collision_order = 0
 suppress_deep_recoils = false
 high_energy_free_flight_paths = true
-electronic_stopping_mode = 0
-mean_free_path_model = 0
-interaction_potential = 1
-scattering_integral = 0
+electronic_stopping_mode = "INTERPOLATED"
+mean_free_path_model = "LIQUID"
+interaction_potential = "KR_C"
+scattering_integral = "MENDENHALL_WELLER"
 tolerance = 0.001
 max_iterations = 100
 use_hdf5 = false
-root_finder = 0
+root_finder = "NEWTON"
 num_threads = 4
 num_chunks = 10
 cpr_n0 = 0
@@ -147,6 +147,7 @@ Ec = [ 1.0,]
 Es = [ 0.0,]
 pos = [ [ -1.7453292519934434e-8, 0.0, 0.0,],]
 dir = [ [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,],]
+particle_input_filename = ""
 
 [mesh_2d_input]
 length_unit = "MICRON"
