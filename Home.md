@@ -2,20 +2,23 @@
 
 A Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust!
 
-BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage.
+BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage. rustBCA models the material amorphously, and cannot capture phenomena such as ion channeling. BCA codes are zero-temperature and typically do not include temperature effects.
 
 # Features
 
-* Ion-solid interactions for all combinations of incident ion and target species
-* 2D geometry
+* Ion-solid interactions for all combinations of incident ion species and target composition
+* Amorphous solid (liquid) and gaseous targets
+* 2D, mesh-based geometry
 * Arbitrary, mesh-based inhomogeneous composition
 * Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition 
 * Includes Biersack-Varelas interpolation to extend electronic stopping validity up to ~1 GeV/nucleon
-* Includes Gauss-Mehler, Gauss-Legendre, Mendenhall-Weller and the MAGIC algorithm for determining the scattering integral
-* Full trajectory tracking of ions and target atoms
+* Includes Gauss-Mehler quadrature, Gauss-Legendre quadrature, Mendenhall-Weller quadrature and the MAGIC algorithm for determining the scattering integral
+* Includes Kr-C, ZBL, Moliere, Lenz-Jensen, and (optionally, as a work-in-progress) Lennard-Jones interatomic potentials
+* Full trajectory tracking of ions and recoils in the collision cascade
 * Human-readable, toml-format input file
-* Adaptive Chebyshev Proxy Rootfinding with Automatic Subdivision and Polynomial Rootfinder for attractive-repulsive potentials
-* Multithreading for arbitrary number of cores with work-stealing
+* Optional HDF5 input file for large incident ion input
+* Optional Adaptive Chebyshev Proxy Rootfinding with Automatic Subdivision and Polynomial Rootfinder for arbitrary attractive-repulsive interatomic potentials
+* Multithreading
 * Output of energies and directions of emitted particles (reflected ions and sputtered atoms)
 * Output of final positions of implanted ions
 * Output of full trajectory tracking for incident ions and target atoms
