@@ -1,7 +1,7 @@
 # Installation
 
 Manual Dependences:
-* rustup
+* rustup, the Rust toolchain
 
 Automatic Dependencies:
 * see Cargo.toml for a complete list
