@@ -1,3 +1,5 @@
+Without optional features, rustBCA should compile with cargo on Windows, MacOS, and Linux systems. HDF5 has been tested on Windows, but HDF5 1.10.6 must be used. rcpr has not yet been successfully compiled on Windows.
+
 # Installation
 
 Manual Dependences:
