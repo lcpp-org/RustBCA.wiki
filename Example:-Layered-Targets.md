@@ -16,7 +16,7 @@ This figure shows the reflected helium angular distributions for a layered targe
 
 ```
 [options]
-name = "2000.0eV_0.0001deg_He_W"
+name = "2000.0eV_0.0001deg_He_TiO2_Al_Si"
 track_trajectories = false
 track_recoils = false
 track_recoil_trajectories = false
