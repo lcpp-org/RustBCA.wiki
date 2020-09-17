@@ -24,8 +24,8 @@ Ubuntu 18.04 LTS:
 - `git clone https://github.com/lcpp-org/rustBCA`
 - `cd rustBCA`
 - `cargo build --release`
-8.a Build RustBCA with optional dependencies, rcpr & hdf5
+9. Optional: Build RustBCA with optional dependencies, rcpr & hdf5
  - `cargo build --release --features cpr_rootfinder,hdf5_input`
-9. input.toml is the input file -- see usage for more information
-10. `cargo test` will run all tests
-10.a `cargo test --features cpr_rootfinder` will run all optional tests
+10. input.toml is the input file -- see usage for more information
+11. `cargo test` will run all tests
+12. Optional: `cargo test --features cpr_rootfinder` will run all optional tests
