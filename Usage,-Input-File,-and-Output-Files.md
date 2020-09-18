@@ -21,11 +21,34 @@ rustBCA also accepts a single command line argument that allows the user to spec
   * "LOW_ENERGY_LOCAL": Oen-Robinson local[4] (<25 keV/nucleon)
   * "LOW_ENERGY_EQUIPARTITION": Equipartition[5]
 
-* **mean_free_path_model** (enum): how to determine mean-free-path distance. "LIQUID": Liquid/Solid "GASEOUS": Gaseous
-* **interaction_potential** NXN array(enum): atomic interaction potential. "MOLIERE": Moliere[6] "KR_C": Kr-C[7] "ZBL": ZBL[8] "LENZ_JENSEN": Lenz-Jensen[9], {"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}, Lennard Jones 12-6, {"LENNARD_JONES_65_6"={sigma = 1 A, epsilon = 1 eV}} Lennard-Jones 6.5-6. Recommended: Kr-C
-* **scattering_integral** NXN array((enum)): scattering angle calculation method. "MENDENHALL_WELLER": Mendenhall-Weller quadrature[10] "MAGIC": MAGIC [11]. {"GAUSS_MEHLER"={n_points = 10}}: Gauss-Mehler "GAUSS_LEGENDRE": Gauss-Legendre. Recommended: Mendenhall-Weller
+* **mean_free_path_model** (enum): how to determine mean-free-path distance.
+
+  * "LIQUID": Liquid/ Amorphous Solid
+  * "GASEOUS": Gaseous
+
+* **interaction_potential** NXN array(enum): atomic interaction potential. Recommended: Kr-C
+
+  * "MOLIERE": Moliere[6]
+  * "KR_C": Kr-C[7]
+  * "ZBL": ZBL[8]
+  * "LENZ_JENSEN": Lenz-Jensen[9]
+  * {"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}, Lennard Jones 12-6
+  * {"LENNARD_JONES_65_6"={sigma = 1 A, epsilon = 1 eV}} Lennard-Jones 6.5-6
+
+* **scattering_integral** NXN array((enum)): scattering angle calculation method. Recommended: Mendenhall-Weller
+
+  * "MENDENHALL_WELLER": Mendenhall-Weller 4-point quadrature[10]
+  * "MAGIC": MAGIC [11]
+  * {"GAUSS_MEHLER"={n_points = 10}}: Gauss-Mehler 10-point quadrature
+  * "GAUSS_LEGENDRE": Gauss-Legendre 5-point quadrature
+
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
-* **root_finder** NXN array(enum): {"NEWTON"={max_iterations = 100, tolerance = 1E-6}}, {"POLYNOMIAL"={complex_threshold=1E-12}}, {"CPR"={...}} (See CPR user guide for CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
+* **root_finder** NXN array(enum): Rootfinder for distance of closest approach determination. See https://github.com/drobnyjt/rcpr for explanation of CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
+
+  * {"NEWTON"={max_iterations = 100, tolerance = 1E-6}}
+  * {"POLYNOMIAL"={complex_threshold=1E-12}}
+  * {"CPR"={...}}
+
 * **num_threads** (int): number of threads. Recommended: number of cores on PC
 * **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
 
@@ -39,6 +62,7 @@ rustBCA also accepts a single command line argument that allows the user to spec
 * **n** (list(float)): Nominal number densities of each species in the material in reciprocal cubic meters.
 * **Z** (list(int)): Atomic number of each species in the material.
 * **m** (list(float)): Atomic mass of each species in the material.
+* **interaction_index** (list(int)): index of interaction matrix to use for this species.
 * **electronic_stopping_correction_factor**: correction factor for low-energy electronic stopping in the material. Recommended: 1.0
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3)
 
@@ -52,6 +76,7 @@ rustBCA also accepts a single command line argument that allows the user to spec
 * **E** (list(float)): Initial energy of incident ions
 * **Ec** (list(float)): Cutoff energy of incident ions
 * **Es** (list(float)): Surface binding energy of incident ions
+* **interaction_index** (list(int)): index of interaction matrix to use for this species.
 * **pos** (list((float, float, float)): Initial x, y, and z of incident ions
 * **dir** (list((float, float, float)): Initial x-, y-, and z-direction of incident ions. **Note: x-direction cannot be equal to zero or exactly equal to 1.0 to avoid gimbal lock**
 * **particle_input_filename** (string): name of HDF5 input file (optional)
