@@ -2,6 +2,32 @@ rustbca is configured through a toml-format input file, input.toml. An example i
 
 rustBCA also accepts a single command line argument that allows the user to specify an input file named something other than input.toml. For example, one can run `./rustbca helium_on_tungsten.toml`.
 
+When using multiple interaction potentials, the root-finder, interaction potentials, and scattering integrals must be defined for every combination of species interaction. For example, for He on W, the He-He, He-W, W-He, and W-W interactions must be specified. This takes the following form of the matrix of interaction potentials, scattering integrals, and rootfinders for each interaction:
+
+```
+[[He-He, He-W],
+[W-He, W-W]]
+```
+
+So, the interaction_potential field may be:
+
+```
+[["KR_C", {"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}],
+[{"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}, "KR_C",]]
+```
+
+And the corresponding scattering integral and rootfinder fields:
+
+```
+[["MENDENHALL_WELLER", {"GAUSS_MEHLER"={n_points=10}}],
+[{"GAUSS_MEHLER"={n_points=10}}, "MENDENHALL_WELLER"]]
+
+[[{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}, {"POLYNOMIAL"={complex_threshold=1E-12}}],
+[{"POLYNOMIAL"={complex_threshold=1E-12}}, {"NEWTON"={max_iterations = 100, tolerance = 1E-6}}]]
+```
+
+So He-W uses LJ 6.5-6 potential, the Polynomial rootfinder, and Gauss-Mehler quadrature, while W-W uses Kr-C, Newton-Raphson, and Mendenhall-Weller quadrature.
+
 # Input File
 
 ## Options
@@ -16,38 +42,38 @@ rustBCA also accepts a single command line argument that allows the user to spec
 * **high_energy_free_flight_paths** (bool): Use TRIM-style high-energy free flight paths between collisions to speed up high-energy simulations. Can only be used with Biersack-Varelas interpolated electronic stopping. See [2] for more details.
 * **electronic_stopping_mode** (enum): mode of electronic stopping.
 
-  * "INTERPOLATED": Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
-  * "LOW_ENERGY_NONLOCAL": Lindhard-Scharff nonlocal[3] (< 25keV/nucleon)
-  * "LOW_ENERGY_LOCAL": Oen-Robinson local[4] (<25 keV/nucleon)
-  * "LOW_ENERGY_EQUIPARTITION": Equipartition[5]
+  * `"INTERPOLATED"`: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
+  * `"LOW_ENERGY_NONLOCAL"`: Lindhard-Scharff nonlocal[3] (< 25keV/nucleon)
+  * `"LOW_ENERGY_LOCAL"`: Oen-Robinson local[4] (<25 keV/nucleon)
+  * `"LOW_ENERGY_EQUIPARTITION"`: Equipartition[5]
 
 * **mean_free_path_model** (enum): how to determine mean-free-path distance.
 
-  * "LIQUID": Liquid/ Amorphous Solid
-  * "GASEOUS": Gaseous
+  * `"LIQUID"`: Liquid/ Amorphous Solid
+  * `"GASEOUS"`: Gaseous
 
 * **interaction_potential** NXN array(enum): atomic interaction potential. Recommended: Kr-C
 
-  * "MOLIERE": Moliere[6]
-  * "KR_C": Kr-C[7]
-  * "ZBL": ZBL[8]
-  * "LENZ_JENSEN": Lenz-Jensen[9]
-  * {"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}, Lennard Jones 12-6
-  * {"LENNARD_JONES_65_6"={sigma = 1 A, epsilon = 1 eV}} Lennard-Jones 6.5-6
+  * `"MOLIERE"`: Moliere[6]
+  * `"KR_C"`: Kr-C[7]
+  * `"ZBL"`: ZBL[8]
+  * `"LENZ_JENSEN"`: Lenz-Jensen[9]
+  * `{"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}`, Lennard Jones 12-6
+  * `{"LENNARD_JONES_65_6"={sigma = 1 A, epsilon = 1 eV}}` Lennard-Jones 6.5-6
 
 * **scattering_integral** NXN array((enum)): scattering angle calculation method. Recommended: Mendenhall-Weller
 
-  * "MENDENHALL_WELLER": Mendenhall-Weller 4-point quadrature[10]
-  * "MAGIC": MAGIC [11]
-  * {"GAUSS_MEHLER"={n_points = 10}}: Gauss-Mehler 10-point quadrature
-  * "GAUSS_LEGENDRE": Gauss-Legendre 5-point quadrature
+  * `"MENDENHALL_WELLER"`: Mendenhall-Weller 4-point quadrature[10]
+  * `"MAGIC"`: MAGIC [11]
+  * `{"GAUSS_MEHLER"={n_points = 10}}`: Gauss-Mehler 10-point quadrature
+  * `"GAUSS_LEGENDRE"`: Gauss-Legendre 5-point quadrature
 
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
 * **root_finder** NXN array(enum): Rootfinder for distance of closest approach determination. See https://github.com/drobnyjt/rcpr for explanation of CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
 
-  * {"NEWTON"={max_iterations = 100, tolerance = 1E-6}}
-  * {"POLYNOMIAL"={complex_threshold=1E-12}}
-  * {"CPR"={...}}
+  * `{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}`
+  * `{"POLYNOMIAL"={complex_threshold=1E-12}}`
+  * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16, upper_bound_const=10.}}`
 
 * **num_threads** (int): number of threads. Recommended: number of cores on PC
 * **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
@@ -108,74 +134,6 @@ This is a comma-delimited file that contains a row for each incident ion that st
 This is a comma-delimited file that contains a row for each incident ion that reflects from the material and leaves the simulation domain, with the following information:
 
 `M, Z, E, x, y, z, x-direction, y-direction, z-direction, number of collision events experienced`
-
-## Example
-
-An example input file is included below:
-
-```
-[options]
-name = "20000.0eV_0.0001deg_He_TiO2_Al_Si"
-track_trajectories = false
-track_recoils = true
-track_recoil_trajectories = false
-stream_size = 8000
-weak_collision_order = 0
-suppress_deep_recoils = false
-high_energy_free_flight_paths = true
-electronic_stopping_mode = "INTERPOLATED"
-mean_free_path_model = "LIQUID"
-interaction_potential = "KR_C"
-scattering_integral = "MENDENHALL_WELLER"
-tolerance = 0.001
-max_iterations = 100
-use_hdf5 = false
-root_finder = "NEWTON"
-num_threads = 4
-num_chunks = 10
-cpr_n0 = 0
-cpr_nmax = 0
-cpr_epsilon = 0
-cpr_complex = 0
-cpr_truncation = 0
-cpr_far_from_zero = 0
-cpr_interval_limit = 0
-cpr_upper_bound_const = 0
-polynom_complex_threshold = 0
-
-[material_parameters]
-energy_unit = "EV"
-mass_unit = "AMU"
-Eb = [ 3.0, 2.58, 3.0, 0.0,]
-Es = [ 4.84, 2.58, 3.39, 4.72,]
-Ec = [ 3.5, 2.0, 3.0, 1.5,]
-n = [ 5.67e+28, 4.291e+28, 6.026e+28, 4.996e+28,]
-Z = [ 22, 8, 13, 14,]
-m = [ 47.867, 15.9994, 26.98, 28.08553,]
-electronic_stopping_correction_factor = 1.0
-energy_barrier_thickness = 6.713580575220781e-5
-
-[particle_parameters]
-length_unit = "MICRON"
-energy_unit = "EV"
-mass_unit = "AMU"
-N = [ 100000,]
-m = [ 4.002602,]
-Z = [ 2,]
-E = [ 20000.0,]
-Ec = [ 1.0,]
-Es = [ 0.0,]
-pos = [ [ -1.7453292519934434e-8, 0.0, 0.0,],]
-dir = [ [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,],]
-particle_input_filename = ""
-
-[mesh_2d_input]
-length_unit = "MICRON"
-coordinate_sets = [ [ 0.0, 0.10000000000000002, 0.0, 0.5, 0.5, -0.5,], [ 0.0, 0.10000000000000002, 0.10000000000000002, -0.5, 0.5, -0.5,], [ 0.10000000000000002, 0.10000000000000002, 0.4000000000000001, -0.5, 0.5, -0.5,], [ 0.10000000000000002, 0.4000000000000001, 0.4000000000000001, 0.5, 0.5, -0.5,], [ 0.4000000000000001, 0.5000000000000001, 0.4000000000000001, 0.5, 0.5, -0.5,], [ 0.4000000000000001, 0.5000000000000001, 0.5000000000000001, -0.5, 0.5, -0.5,],]
-densities = [ [ 2.9999999999999997e+28, 5.999999999999999e+28, 0.0, 0.0,], [ 2.9999999999999997e+28, 5.999999999999999e+28, 0.0, 0.0,], [ 0.0, 0.0, 6.026e+28, 0.0,], [ 0.0, 0.0, 6.026e+28, 0.0,], [ 0.0, 0.0, 0.0, 4.996e+28,], [ 0.0, 0.0, 0.0, 4.996e+28,],]
-boundary_points = [ [ 0.0, 0.5,], [ 0.5000000000000001, 0.5,], [ 0.5000000000000001, -0.5,], [ 0.0, -0.5,],]
-simulation_boundary_points = [ [ 0.6000000000000001, -0.6,], [ -0.1, -0.6,], [ -0.1, 0.6,], [ 0.6000000000000001, 0.6,], [ 0.6000000000000001, -0.6,],]
-```
 
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 94-95** (1991)
 
