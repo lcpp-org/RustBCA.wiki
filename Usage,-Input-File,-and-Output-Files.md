@@ -16,23 +16,12 @@ rustBCA also accepts a single command line argument that allows the user to spec
 * **high_energy_free_flight_paths** (bool): Use TRIM-style high-energy free flight paths between collisions to speed up high-energy simulations. Can only be used with Biersack-Varelas interpolated electronic stopping. See [2] for more details.
 * **electronic_stopping_mode** (enum): mode of electronic stopping. "INTERPOLATED": Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV) "LOW_ENERGY_NONLOCAL": Lindhard-Scharff nonlocal[3] (< 25keV/nucleon) "LOW_ENERGY_LOCAL": Oen-Robinson local[4] (<25 keV/nucleon) "LOW_ENERGY_EQUIPARTITION": Equipartition[5]
 * **mean_free_path_model** (enum): how to determine mean-free-path distance. "LIQUID": Liquid/Solid "GASEOUS": Gaseous
-* **interaction_potential** (enum): atomic interaction potential. "MOLIERE": Moliere[6] "KR_C": Kr-C[7] "ZBL": ZBL[8] "LENZ_JENSEN": Lenz-Jensen[9]. Recommended: Kr-C
-* **scattering_integral** (enum): scattering angle calculation method. "MENDENHALL_WELLER": Mendenhall-Weller quadrature[10] "MAGIC": MAGIC [11]. "GAUSS_MEHLER": Gauss-Mehler "GAUSS_LEGENDRE": Gauss-Legendre. Recommended: Mendenhall-Weller
-* **tolerance** (float): tolerance for Newton-Raphson distance of closest approach calculation. Recommended: 1E-3
-* **max_iterations** (int): maximum number of iterations for distance of closest approach calculation. Recommended: 100
+* **interaction_potential** NXN array(enum): atomic interaction potential. "MOLIERE": Moliere[6] "KR_C": Kr-C[7] "ZBL": ZBL[8] "LENZ_JENSEN": Lenz-Jensen[9], {"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}, Lennard Jones 12-6, {"LENNARD_JONES_65_6"={sigma = 1 A, epsilon = 1 eV}} Lennard-Jones 6.5-6. Recommended: Kr-C
+* **scattering_integral** NXN array((enum)): scattering angle calculation method. "MENDENHALL_WELLER": Mendenhall-Weller quadrature[10] "MAGIC": MAGIC [11]. {"GAUSS_MEHLER"={n_points = 10}}: Gauss-Mehler "GAUSS_LEGENDRE": Gauss-Legendre. Recommended: Mendenhall-Weller
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
-* **root_finder** (int): 0: Newton 1: CPR 2: Polynomial. For 1 and 2, you must build with `--features cpr_rootfinder`
+* **root_finder** NXN array(enum): {"NEWTON"={max_iterations = 100, tolerance = 1E-6}}, {"POLYNOMIAL"={complex_threshold=1E-12}}, {"CPR"={...}} (See CPR user guide for CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
 * **num_threads** (int): number of threads. Recommended: number of cores on PC
 * **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
-* **cpr_n0** (int): CPR rootfinder initial Chebyshev polynomial degree
-* **cpr_nmax** (int): CPR rootfinder maximum Chebyshev polynomial degree before triggering automatic subdivision
-* **cpr_epsilon** (float): CPR rootfinder absolute interpolation tolerance
-* **cpr_complex** (float): CPR rootfinder complex tolerance - roots with imaginary parts below this threshold will be counted as real
-* **cpr_truncation** (float): CPR rootfinder truncation threshold - trailing terms with coefficients below this value
-* **cpr_far_from_zero** (float): CPR rootfinder no-zero limit - if all `abs(F(xk))` for `xk`, the Lobatto grid points on `[a, b]`, > far_from_zero, it is assumed that there is no root of F on `[a, b]`.
-* **cpr_interval_limit** (float): CPR rootfinder interval limit - if subdivision produces an interval smaller than this limit, the program will panic
-* **cpr_upper_bound_const** (float): CPR rootfinder upper bound constant C - CPR uses bounds `[0., b]`, where `b = max(C p, C a)` where `a` is the screening length and `p` is the impact parameter
-* **polynom_complex_threshold** (float): Polynomial rootfinder complex tolerance - roots with imaginary parts below this threshold will be counted as real
 
 ## Material Parameters
 
