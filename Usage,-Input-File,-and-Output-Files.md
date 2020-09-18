@@ -16,10 +16,10 @@ rustBCA also accepts a single command line argument that allows the user to spec
 * **high_energy_free_flight_paths** (bool): Use TRIM-style high-energy free flight paths between collisions to speed up high-energy simulations. Can only be used with Biersack-Varelas interpolated electronic stopping. See [2] for more details.
 * **electronic_stopping_mode** (enum): mode of electronic stopping.
 
- * "INTERPOLATED": Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
- * "LOW_ENERGY_NONLOCAL": Lindhard-Scharff nonlocal[3] (< 25keV/nucleon)
- * "LOW_ENERGY_LOCAL": Oen-Robinson local[4] (<25 keV/nucleon)
- * "LOW_ENERGY_EQUIPARTITION": Equipartition[5]
+  * "INTERPOLATED": Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
+  * "LOW_ENERGY_NONLOCAL": Lindhard-Scharff nonlocal[3] (< 25keV/nucleon)
+  * "LOW_ENERGY_LOCAL": Oen-Robinson local[4] (<25 keV/nucleon)
+  * "LOW_ENERGY_EQUIPARTITION": Equipartition[5]
 
 * **mean_free_path_model** (enum): how to determine mean-free-path distance. "LIQUID": Liquid/Solid "GASEOUS": Gaseous
 * **interaction_potential** NXN array(enum): atomic interaction potential. "MOLIERE": Moliere[6] "KR_C": Kr-C[7] "ZBL": ZBL[8] "LENZ_JENSEN": Lenz-Jensen[9], {"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}, Lennard Jones 12-6, {"LENNARD_JONES_65_6"={sigma = 1 A, epsilon = 1 eV}} Lennard-Jones 6.5-6. Recommended: Kr-C
