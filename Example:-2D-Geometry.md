@@ -18,25 +18,14 @@ stream_size = 8000
 weak_collision_order = 0
 suppress_deep_recoils = false
 high_energy_free_flight_paths = false
-electronic_stopping_mode = "LOW_ENERGY_NONLOCAL"
-mean_free_path_model = "LIQUID"
-interaction_potential = "KR_C"
-scattering_integral = "MENDENHALL_WELLER"
-tolerance = 0.001
-max_iterations = 100
-use_hdf5 = false
-root_finder = "NEWTON"
 num_threads = 4
 num_chunks = 10
-cpr_n0 = 0
-cpr_nmax = 0
-cpr_epsilon = 0
-cpr_complex = 0
-cpr_truncation = 0
-cpr_far_from_zero = 0
-cpr_interval_limit = 0
-cpr_upper_bound_const = 0
-polynom_complex_threshold = 0
+use_hdf5 = false
+electronic_stopping_mode = "LOW_ENERGY_NONLOCAL"
+mean_free_path_model = "LIQUID"
+interaction_potential = [["KR_C"]]
+scattering_integral = [["MENDENHALL_WELLER"]]
+root_finder = [[{"NEWTON"={max_iterations=100, tolerance=1E-3}}]]
 
 [material_parameters]
 energy_unit = "EV"
@@ -47,6 +36,7 @@ Ec = [ 0.5, 0.5,]
 n = [ 1.309e+29, 5.4e+28,]
 Z = [ 5, 7,]
 m = [ 10.811, 14,]
+interaction_index = [0, 0]
 electronic_stopping_correction_factor = 1.0
 energy_barrier_thickness = 1.7645653881793786e-10
 
@@ -62,6 +52,7 @@ Ec = [ 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5,]
 Es = [ 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0,]
 pos = [ [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,], [ -0.021, 0.0, 0.0,],]
 dir = [ [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,], [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,],]
+interaction_index = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 particle_input_filename=""
 
 [mesh_2d_input]
