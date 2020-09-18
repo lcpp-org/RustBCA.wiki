@@ -26,23 +26,12 @@ suppress_deep_recoils = false
 high_energy_free_flight_paths = false
 electronic_stopping_mode = "LOW_ENERGY_NONLOCAL"
 mean_free_path_model = "LIQUID"
-interaction_potential = "KR_C"
-scattering_integral = "MENDENHALL_WELLER"
-tolerance = 0.001
-max_iterations = 100
+interaction_potential = [["KR_C"]]
+scattering_integral = [["MENDENHALL_WELLER"]]
 use_hdf5 = false
-root_finder = "NEWTON"
+root_finder = [[{"NEWTON"={max_iterations=100, tolerance=1E-6}}]]
 num_threads = 4
 num_chunks = 10
-cpr_n0 = 0
-cpr_nmax = 0
-cpr_epsilon = 0
-cpr_complex = 0
-cpr_truncation = 0
-cpr_far_from_zero = 0
-cpr_interval_limit = 0
-cpr_upper_bound_const = 0
-polynom_complex_threshold = 0
 
 [particle_parameters]
 length_unit = "MICRON"
@@ -54,6 +43,7 @@ Z = [ 2,]
 E = [ 2000.0,]
 Ec = [ 1.0,]
 Es = [ 0.0,]
+interaction_index = [0]
 pos = [ [ -1.7453292519934434e-8, 0.0, 0.0,],]
 dir = [ [ 0.9999999999984769, 1.7453292519934434e-6, 0.0,],]
 particle_input_filename = ""
@@ -74,6 +64,7 @@ Ec = [ 3.5, 2.0, 3.0, 1.5,]
 n = [ 5.67e+28, 4.291e+28, 6.026e+28, 4.996e+28,]
 Z = [ 22, 8, 13, 14,]
 m = [ 47.867, 15.9994, 26.98, 28.08553,]
+interaction_index = [0, 0, 0, 0]
 electronic_stopping_correction_factor = 1.0
 energy_barrier_thickness = 6.71e-5
 
