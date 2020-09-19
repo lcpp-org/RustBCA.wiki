@@ -14,19 +14,18 @@ BCA codes are valid for incident ion energies between approximately 10 eV to sev
 
 # Features
 
-* Ion-solid interactions for all combinations of incident ion species and target composition
-* Amorphous solid (liquid) and gaseous targets
-* 2D, mesh-based geometry
+* Ion-solid interactions for all combinations of incident ion and target species
+* 2D geometry
 * Arbitrary, mesh-based inhomogeneous composition
-* Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition 
+* Amorphous solid/liquid and gaseous targets
+* Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition forms
 * Includes Biersack-Varelas interpolation to extend electronic stopping validity up to ~1 GeV/nucleon
-* Includes Gauss-Mehler quadrature, Gauss-Legendre quadrature, Mendenhall-Weller quadrature and the MAGIC algorithm for determining the scattering integral
-* Includes Kr-C, ZBL, Moliere, Lenz-Jensen, and (optionally, as a work-in-progress) Lennard-Jones interatomic potentials
-* Full trajectory tracking of ions and recoils in the collision cascade
-* Human-readable, toml-format input file
-* Optional HDF5 input file for large incident ion input
-* Optional Adaptive Chebyshev Proxy Rootfinding with Automatic Subdivision and Polynomial Rootfinder for arbitrary attractive-repulsive interatomic potentials
-* Multithreading
+* High-energy free-flight paths to greatly speed up high-energy simulations
+* Includes Kr-C, ZBL, Lenz-Jensen, Moliere, Lennard-Jones 12-6, and Lennard-Jones 6.5-6 interaction potentials
+* Multiple interaction potentials can be used in a simulation - for example, the He-W interaction can be specified as a Lennard-Jones 12-6 while the W-W interaction can be specified as a Kr-C, for any number of potentials or species.
+* Includes Gauss-Mehler quadrature, Gauss-Legendre quadrature, Mendenall-Weller quadrature, and MAGIC algorithm to determine scattering integral
+* Full trajectory tracking of ions and target atoms
+* Human-readable input file using the TOML format
 * Output of energies and directions of emitted particles (reflected ions and sputtered atoms)
 * Output of final positions of implanted ions
 * Output of full trajectory tracking for incident ions and target atoms
