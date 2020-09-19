@@ -30,7 +30,7 @@ So He-W uses LJ 6.5-6 potential, the Polynomial rootfinder, and Gauss-Mehler qua
 
 # Input File
 
-**NOTE**: When writing floats, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points correctly. E.g., use `10.0` instead of `10.` when writing input files.
+****NOTE**: When writing floats, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points as valid floating point numbers. E.g., you must use `10.0` instead of `10.` when writing input files by hand. This is not an issue when writing input files with the toml Python library.**
 
 ## Options
 
