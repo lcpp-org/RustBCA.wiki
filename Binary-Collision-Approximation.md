@@ -11,6 +11,10 @@ The binary-collision approximation (BCA) is a set of assumptions that tremendous
 
 For an overview of the BCA, see Eckstein[1] or Robinson[2].
 
+![Diagram of scattering in the CoM frame.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/scattering.png)
+
+![Diagram of scattering in the lab frame.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/scattering_lab.png)
+
 ## BCA for Plasma-Material Interactions
 
 ![BCA for plasma-material interactions](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/PMI_4.png)
