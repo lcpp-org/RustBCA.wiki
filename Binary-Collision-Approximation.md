@@ -13,7 +13,11 @@ For an overview of the BCA, see Eckstein[1] or Robinson[2].
 
 ![Diagram of scattering in the CoM frame.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/scattering.png)
 
+Scattering of two atoms/ions in the CoM frame. Theta is the scattering angle, p the impact parameter, and r0 the distance of closest approach (which is a function of the CoM energy and impact parameter).
+
 ![Diagram of scattering in the lab frame.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/scattering_lab.png)
+
+Scattering of two atoms/ions in the lab frame. The impacting atom is deflected by Psi, and the atom at rest is set into motion at an angle Psi_recoil away from the incident atom/ion direction.
 
 ## BCA for Plasma-Material Interactions
 
