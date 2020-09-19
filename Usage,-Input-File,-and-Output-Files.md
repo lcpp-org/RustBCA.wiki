@@ -12,8 +12,8 @@ When using multiple interaction potentials, the root-finder, interaction potenti
 So, the interaction_potential field may be:
 
 ```
-[["KR_C", {"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}],
-[{"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}, "KR_C",]]
+[["KR_C", {"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}],
+[{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}, "KR_C",]]
 ```
 
 And the corresponding scattering integral and rootfinder fields:
