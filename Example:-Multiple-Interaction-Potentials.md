@@ -4,7 +4,7 @@ This example demonstrates the ability of rustbca to include multiple interaction
 
 The input file is included below:
 
-'''
+```
 [options]
 name = "2000.0eV_0.0001deg_He_H_TiO2_Al_Si"
 track_trajectories = true
@@ -66,4 +66,4 @@ m = [ 47.867, 15.9994, 26.98, 28.08553,]
 interaction_index = [0, 0, 0, 0]
 electronic_stopping_correction_factor = 1.0
 energy_barrier_thickness = 6.71e-5
-'''
+```
