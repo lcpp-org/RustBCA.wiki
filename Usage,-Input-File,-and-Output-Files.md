@@ -58,8 +58,9 @@ So He-W uses LJ 6.5-6 potential, the Polynomial rootfinder, and Gauss-Mehler qua
   * `"KR_C"`: Kr-C[7]
   * `"ZBL"`: ZBL[8]
   * `"LENZ_JENSEN"`: Lenz-Jensen[9]
-  * `{"LENNARD_JONES_12_6"={sigma = 1 A, epsilon = 1 eV}}`, Lennard Jones 12-6
-  * `{"LENNARD_JONES_65_6"={sigma = 1 A, epsilon = 1 eV}}` Lennard-Jones 6.5-6
+  * `{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}`, Lennard Jones 12-6 potential with sigma and epsilon adjustable parameters
+  * `{"LENNARD_JONES_65_6"={sigma = 1E-10, epsilon = 1.6E-19}}` Lennard-Jones 6.5-6 potential with sigma and epsilon adjustable parameters
+  * `{"MORSE"={D = 1.6E-19, alpha = 1E10, r0 = 1E-10}}` Morse potential with D, alpha and r0 adjustable parameters
 
 * **scattering_integral** NXN array((enum)): scattering angle calculation method. Recommended: Mendenhall-Weller
 
