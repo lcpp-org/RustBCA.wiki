@@ -1,16 +1,16 @@
-Without optional features, rustBCA should compile with cargo on Windows, MacOS, and Linux systems. HDF5 has been tested on Windows, but HDF5 1.10.6 must be used. rcpr has not yet been successfully compiled on Windows.
+Without optional features, rustBCA should compile with cargo on Windows, MacOS, and Linux systems. HDF5 has been tested on Windows, but HDF5 1.10.6 must be used. `rcpr `, the Adaptive Chebyshev Proxy Rootfinder with Automatic Subdivision and Polynomial Rootfinder package, has not yet been successfully compiled on Windows.
 
 # Installation
 
 Manual Dependences:
-* rustup, the Rust toolchain
+* `rustup`, the Rust toolchain
 
 Automatic Dependencies:
-* see Cargo.toml for a complete list
+* see [Cargo.toml](https://github.com/lcpp-org/RustBCA/blob/master/Cargo.toml) for a complete list
 
 Optional Dependencies:
 * HDF5 libraries
-* rcpr: https://github.com/drobnyjt/rcpr (will be automatically installed when built with `--features cpr_rootfinder`)
+* `rcpr`: https://github.com/drobnyjt/rcpr (will be automatically installed when built with `--features cpr_rootfinder`)
 * Python 3.6+
 * Numpy, Matplotlib, toml, Shapely, scipy
 
@@ -31,6 +31,6 @@ Ubuntu 18.04 LTS:
 - `cargo build --release`
 9. Optional: Build RustBCA with optional dependencies, rcpr & hdf5
  - `cargo build --release --features cpr_rootfinder,hdf5_input`
-10. input.toml is the input file -- see usage for more information
+10. input.toml is the input file -- see [https://github.com/lcpp-org/RustBCA/wiki/Usage,-Input-File,-and-Output-Files](Usage) for more information
 11. `cargo test` will run all required tests
 12. Optional: `cargo test --features cpr_rootfinder` will run all required and optional tests
