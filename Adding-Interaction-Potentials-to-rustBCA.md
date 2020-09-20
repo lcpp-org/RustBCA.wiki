@@ -9,7 +9,7 @@ and Q(r) is an exponential polynomial of the form:
 For now, implementing a potential in rustBCA consists of the following steps:
 
 1. in `main.rs`, add your potential to the InteractionPotential enum using the following syntax: `InteractionPotential::INTERACTION_NAME{parameter_1: f64, parameter_2: f64, ...}`
-2. derive the singularity-free distance of closest approach function for your potential by multiplying `F(r) = 1 - V(r)/Er - p^2/r^2` by the max inverse-degree of r in the potential, `r^max(2, max(N, M))`
+2. derive the singularity-free distance of closest approach function for your potential by multiplying `F(r) = 1 - V(r)/Er - p^2/r^2` by r to the power of the max inverse-degree of r in the potential, `r^max(2, max(N, M))`
 3. add the interaction potential to `interaction_potential()` in `interactions.rs`
 4. add the singularity free distance of closest approach function to `interaction.rs`
 5. If M=L=0, derive the equivalent monomial-form polynomial coefficients for the polynomial rootfinder
