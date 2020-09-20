@@ -37,6 +37,8 @@ Various formulations of electronic stopping for protons on silicon. Medvedev-Vol
 
 Coordinate system in the BCA as implemented in rustbca. Alpha, beta, and gamma correspond to the directional cosine angles in the x-, y-, and z-directions respectively.
 
+## References
+
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_ (1991)
 
 [2] M. T. Robinson, _The binary collision approximation: Background and introduction_, Rad. Eff. and Def. in Solids (1994)
