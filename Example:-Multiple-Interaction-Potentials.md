@@ -6,8 +6,8 @@ This is handled in the input file through interaction matrices. The interaction 
 
 ```
 [
-[other-other, other-H],
-[H-other, other-other]
+[other-other: Kr-C, other-H: LJ-6.5-6],
+[H-other: LJ-6.5-6, other-other: Kr-C]
 ]
 ```
 
