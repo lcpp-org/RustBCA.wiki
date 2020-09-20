@@ -1,0 +1,20 @@
+It is possible to add custom interaction potentials to rustBCA. In the future, a special user-defined interaction type will be implemented, that can handle any potential of the form P(r) + Q(r), where P(r) is an inverse power-series in r:
+
+![polynomial in inverse monomial form: P(r) = \sum_{i=0}^N\frac{a_i}{r^i}](https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-20_17-28_P50748.600.png)
+
+and Q(r) is an exponential polynomial of the form:
+
+![Exponential polynomial of the form: Q(r)=\sum_{j=0}^M\frac{b_j}{r_j}\sum_{k=0}^Le^{-c_kr}](https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-20_17-31_e50748.600.png)
+
+For now, implementing a potential in rustBCA consists of the following steps:
+
+1. in `main.rs`, add your potential to the InteractionPotential enum using the following syntax: `InteractionPotential::INTERACTION_NAME{parameter_1: f64, parameter_2: f64, ...}`
+2. derive the singularity-free distance of closest approach function for your potential by multiplying `F(r) = 1 - V(r)/Er - p^2/r^2` by the max inverse-degree of r in the potential, `max(2, max(N, M))`
+3. add the interaction potential to interactions.rs
+4. add the singularity free distance of closest approach function to interaction.rs
+5. If M=L=0, derive the equivalent monomial-form polynomial coefficients for the polynomial rootfinder
+6. For the CPR rootfinder, implement a scaling function of the form `(1 + (r/a)^max(2, max(N, M)))`, where a is an appropriate scaling distance.
+7. Determine the first derivative of your singularity free distance of closest approach function and add it to interactions.rs
+
+
+
