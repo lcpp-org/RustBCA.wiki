@@ -9,13 +9,14 @@ and Q(r) is an exponential polynomial of the form:
 For now, implementing a potential in rustBCA consists of the following steps:
 
 1. in `main.rs`, add your potential to the InteractionPotential enum using the following syntax: `InteractionPotential::INTERACTION_NAME{parameter_1: f64, parameter_2: f64, ...}`
-2. derive the singularity-free distance of closest approach function for your potential by multiplying `F(r) = 1 - V(r)/Er - p^2/r^2` by r to the power of the max inverse-degree of r in the potential, `r^max(2, max(N, M))`
-3. add the interaction potential to `interaction_potential()` in `interactions.rs`
-4. add the singularity free distance of closest approach function to `interaction.rs`
-5. If M=L=0, derive the equivalent monomial-form polynomial coefficients for the polynomial rootfinder
-6. For the CPR rootfinder, implement a scaling function of the form `(1 + (r/a)^max(2, max(N, M)))`, where a is an appropriate scaling distance.
-7. Determine the first derivative of your singularity free distance of closest approach function and add it to `interactions.rs`
-8. If necessary, add assertions to `main.rs` to prevent bad combinations of potential/rootfinder/scattering integral.
+2. add a verbose description of your potential in the `impl fmt` block so that error messages involving your potential print correctly.
+3. derive the singularity-free distance of closest approach function for your potential by multiplying `F(r) = 1 - V(r)/Er - p^2/r^2` by r to the power of the max inverse-degree of r in the potential, `r^max(2, max(N, M))`
+4. add the interaction potential to `interaction_potential()` in `interactions.rs`
+5. add the singularity free distance of closest approach function to `interaction.rs`
+6. If M=L=0, derive the equivalent monomial-form polynomial coefficients for the polynomial rootfinder
+7. For the CPR rootfinder, implement a scaling function of the form `(1 + (r/a)^max(2, max(N, M)))`, where a is an appropriate scaling distance.
+8. Determine the first derivative of your singularity free distance of closest approach function and add it to `interactions.rs`
+9. If necessary, add assertions to `main.rs` to prevent bad combinations of potential/rootfinder/scattering integral.
 
 I recommend a computer algebra system such as Maple, Mathematica, Matlab, or sympy - tiny errors in the derivative, for example, can break the Newton-Raphson rootfinder and the Newton polishing of the CPR rootfinder.
 
