@@ -4,7 +4,7 @@ It is possible to add custom interaction potentials to rustBCA. In the future, a
 
 and Q(r) is an exponential polynomial of the form:
 
-![Exponential polynomial of the form: Q(r)=\sum_{j=0}^M\frac{b_j}{r_j}\sum_{k=0}^Le^{-c_kr}](https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-20_17-42_i50748.600.png)
+![Exponential polynomial of the form: Q(r)=\sum_{j=0}^M\frac{b_j}{r_j}\sum_{k=0}^Le^{-c_kr}](https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-20_18-31_l50748.600.png)
 
 For now, implementing a potential in rustBCA consists of the following steps:
 
