@@ -72,11 +72,11 @@ So He-W uses LJ 6.5-6 potential, the Polynomial rootfinder, and Gauss-Mehler qua
   * `"GAUSS_LEGENDRE"`: Gauss-Legendre 5-point quadrature
 
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
-* **root_finder** NXN array(enum): Rootfinder for distance of closest approach determination. See [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
+* **root_finder** NXN array(enum): Rootfinder for distance of closest approach determination. See the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
 
   * `{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}` with adjustable tolerance and max iterations
   * `{"POLYNOMIAL"={complex_threshold=1E-12}}` with adjustable threshold of imaginary component to ignore
-  * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16, upper_bound_const=10.0}}` see github.com/drobnyjt/rcpr for explanation of CPR parameters. Upper bound const is the upper bound C to search for roots of the distance of closest approach function on the interval `[0., max(C*a, C*p)]` where a is the screening length and p is the impact parameter. Recommended: 10.0
+  * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16, upper_bound_const=10.0}}` see the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR parameters. Upper bound const is the upper bound C to search for roots of the distance of closest approach function on the interval `[0., max(C*a, C*p)]` where a is the screening length and p is the impact parameter. Recommended: 10.0
 
 * **num_threads** (int): number of threads. Recommended: number of cores on PC
 * **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
