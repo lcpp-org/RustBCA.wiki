@@ -6,7 +6,7 @@ RustBCA is structured, wherever possible, to enhance readability, especially com
 
 ## Main
 
-`main.rs` includes the core code loop, I/O, constants and imports, and the data structures `Vector` and `Vector4`.
+`main.rs` includes the core code loop, I/O, error handling on input (e.g., making sure that incompatible interaction potentials and rootfinders are not used together), constants and imports, enums for controlling various code options, and the data structures `Vector` and `Vector4`.
 
 ## Particle
 
@@ -22,12 +22,12 @@ RustBCA is structured, wherever possible, to enhance readability, especially com
 
 ## BCA
 
-`bca.rs` contains the main BCA algorithms that involve both particles and materials, including distance of closest approach calculation and scattering angle determination.
+`bca.rs` contains the main BCA algorithms that involve both particles and materials, including distance of closest approach rootfinding calculation, and scattering angle determination.
 
 ## Interactions
 
-`interactions.rs` contains the interatomic potentials used in the code.
+`interactions.rs` contains the interatomic potentials used in the code, the distance of closest approach functions, polynomial solver helper functions, and various screening lengths associated with the interatomic potentials in the code.
 
 ## Tests
 
-`tests.rs` contains all testing routines, including both unit tests and integration tests. Writing tests for rustbca is a work in progress.
+`tests.rs` contains all testing routines, including both unit tests and integration tests. Writing tests for rustbca is a work in progress. Currently, the code checks that momentum is conserved during an entire BCA step, that the numerical quadratures agree with one another, that the distance of closest approach algorithms agree with one another, and that the mesh correctly handles distances and inside/outside checks.
