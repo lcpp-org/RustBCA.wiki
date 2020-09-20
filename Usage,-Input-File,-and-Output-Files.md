@@ -138,6 +138,8 @@ This is a comma-delimited file that contains a row for each incident ion that re
 
 `M, Z, E, x, y, z, x-direction, y-direction, z-direction, number of collision events experienced`
 
+## References
+
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 94-95** (1991)
 
 [2] J.P. Biersack & L.G. Haggmark, _A Monte Carlo Computer Program for the Transport of Energetic Ions in Amorphous Targets_, Nuc. Inst. & Meth. 174 (1980) **Eqs. 27-33**
