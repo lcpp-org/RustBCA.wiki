@@ -72,7 +72,7 @@ So He-W uses LJ 6.5-6 potential, the Polynomial rootfinder, and Gauss-Mehler qua
   * `"GAUSS_LEGENDRE"`: Gauss-Legendre 5-point quadrature
 
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
-* **root_finder** NXN array(enum): Rootfinder for distance of closest approach determination. See https://github.com/drobnyjt/rcpr for explanation of CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
+* **root_finder** NXN array(enum): Rootfinder for distance of closest approach determination. See [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
 
   * `{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}` with adjustable tolerance and max iterations
   * `{"POLYNOMIAL"={complex_threshold=1E-12}}` with adjustable threshold of imaginary component to ignore
