@@ -63,11 +63,11 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 
   * `"LIQUID"`: Liquid/ Amorphous Solid
 
-        <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-13_mndJZo.600.png" alt="constant mean-free-path" width="300"/>
+    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-13_mndJZo.600.png" alt="constant mean-free-path" width="150"/>
 
   * `"GASEOUS"`: Gaseous
 
-        <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-15_yASYjJ.600.png" alt="exponentially distributed mean-free-path" width="300"/>
+    <img src="https://raw.githubusercontent.com/lcpp-org/RustBCA/master/docs/interactions/klf_2020-09-21_10-15_yASYjJ.600.png" alt="exponentially distributed mean-free-path" width="300"/>
 
 * **interaction_potential** NXN array(enum): atomic interaction potential. Recommended: Kr-C
 
