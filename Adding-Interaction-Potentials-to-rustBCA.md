@@ -18,5 +18,5 @@ For now, implementing a potential in rustBCA consists of the following steps:
 8. Determine the first derivative of your singularity free distance of closest approach function and add it to `interactions.rs`
 9. If necessary, add assertions to `main.rs` to prevent bad combinations of potential/rootfinder/scattering integral.
 
-I recommend a computer algebra system such as Maple, Mathematica, Matlab, or sympy - tiny errors in the derivative, for example, can break the Newton-Raphson rootfinder and the Newton polishing of the CPR rootfinder.
+I recommend a computer algebra system such as Maple, Mathematica, Matlab, or sympy for manipulating the distance of approach function and taking derivatives - tiny errors in the derivative, for example, can break the Newton-Raphson rootfinder and the Newton polishing of the CPR rootfinder.
 
