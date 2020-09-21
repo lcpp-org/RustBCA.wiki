@@ -14,7 +14,7 @@ For now, implementing a potential in rustBCA consists of the following steps:
 4. add the interaction potential to `interaction_potential()` in `interactions.rs`
 5. add the singularity free distance of closest approach function to `interaction.rs`
 6. If M=L=0, derive the equivalent monomial-form polynomial coefficients for the polynomial rootfinder
-7. For the CPR rootfinder, implement a scaling function of the form `(1 + (r/a)^max(2, max(N, M)))`, where a is an appropriate scaling distance.
+7. For the CPR rootfinder, implement a scaling function of the form `1/(1 + (r/a)^max(2, max(N, M)))`, where a is an appropriate scaling distance.
 8. Determine the first derivative of your singularity free distance of closest approach function and add it to `interactions.rs`
 9. If necessary, add assertions to `main.rs` to prevent bad combinations of potential/rootfinder/scattering integral.
 
