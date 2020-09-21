@@ -1,4 +1,4 @@
-rustbca is configured through a toml-format input file, input.toml. An example input file is located at the bottom of this document. The code can be run from the command line by simply calling `./rustbca` on UNIX systems or `rustBCA.exe` on Windows; alternatively, one can run the code through cargo using `cargo run --release`.
+rustbca is configured through a toml-format input file, input.toml. An example input file is located at the bottom of each of the example pages: [2D Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-2D-Geometry), [Layered Targets](https://github.com/lcpp-org/RustBCA/wiki/Example:-Layered-Targets), and [Multiple Interaction Potentials](https://github.com/lcpp-org/RustBCA/wiki/Example:-Multiple-Interaction-Potentials). The code can be run from the command line by simply calling `./rustbca` on UNIX systems or `rustBCA.exe` on Windows; alternatively, one can run the code through cargo using `cargo run --release`.
 
 rustBCA also accepts a single command line argument that allows the user to specify an input file named something other than input.toml. For example, one can run `./rustbca helium_on_tungsten.toml`.
 
