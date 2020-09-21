@@ -33,7 +33,11 @@ It is apparent that the LJ potential results in many more large-angle scattering
 
 ![Scattering angles through a Lennard-Jones 6.5-6 potential. Epsilon is the Lindhard reduced energy, p the impact parameter, and a the scattering length.](https://github.com/lcpp-org/RustBCA/blob/master/docs/h_he/angle656.png)
 
+Scattering angles through a Lennard-Jones 6.5-6 potential. Epsilon is the Lindhard reduced energy, p the impact parameter, and a the scattering length.
+
 ![Distances of closest approach through a Lennard-Jones 6.5-6 potential. Epsilon is the Lindhard reduced energy, p the impact parameter, and a the scattering length.](https://github.com/lcpp-org/RustBCA/blob/master/docs/h_he/doca656.png)
+
+Distances of closest approach through a Lennard-Jones 6.5-6 potential. Epsilon is the Lindhard reduced energy, p the impact parameter, and a the scattering length.
 
 The input file is included below:
 
