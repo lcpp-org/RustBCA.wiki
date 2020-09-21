@@ -5,28 +5,22 @@ This example demonstrates the ability of rustbca to include multiple interaction
 This is handled in the input file through interaction matrices. The interaction matrix for this rather artificial system is:
 
 ```
-[
-[other-other: Kr-C, other-H: LJ-6.5-6],
-[H-other: LJ-6.5-6, other-other: Kr-C]
-]
+[[other-other: Kr-C, other-H: LJ-6.5-6],
+[H-other: LJ-6.5-6, other-other: Kr-C]]
 ```
 
 Since the interaction index of H is 1 and the interaction indices of all other species are 0. Other is one of: He, Ti, O, Al, Si. RustBCA can handle an arbitrary number of distinct interactions, but only two are used for this example. Since the LJ-6.5-6 potential requires the use of a non-Newton rootfinder, the rootfinder field of the input file is:
 
 ```
-[
-[Newton, Polynomial],
-[Polynomial, Newton]
-]
+[[Newton, Polynomial],
+[Polynomial, Newton]]
 ```
 
 and the scattering integral field is:
 
 ```
-[
-[Mendenhall-Weller, Gauss-Mehler],
-[Gauss-Mehler, Mendenhall-Weller]
-]
+[[Mendenhall-Weller, Gauss-Mehler],
+[Gauss-Mehler, Mendenhall-Weller]]
 ```
 
 It is apparent that the LJ potential results in many more large-angle scattering events than the Kr-C, especially for energies that exhibit the orbiting condition, where theta -> -infinity (see figures below).
