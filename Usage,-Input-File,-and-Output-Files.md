@@ -28,6 +28,16 @@ And the corresponding scattering integral and rootfinder fields:
 
 So He-W uses LJ 12-6 potential, the Polynomial rootfinder, and Gauss-Mehler quadrature, while W-W uses Kr-C, Newton-Raphson, and Mendenhall-Weller quadrature.
 
+For most simulations, however, one should use a screened Coulomb potential (Kr-C is recommended) with the Newton-Raphson rootfinder and Mendenhall-Weller quadrature:
+
+```
+[["KR_C"]]
+
+[[{"NEWTON"={max_iterations=100, tolerance=1E-6}}]]
+
+[["MENDENHALL_WELLER"]]
+```
+
 # Input File
 
 ****NOTE**: When writing floats, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points as valid floating point numbers. E.g., you must use `10.0` instead of `10.` when writing input files by hand. This is not an issue when writing input files with the toml Python library.**
