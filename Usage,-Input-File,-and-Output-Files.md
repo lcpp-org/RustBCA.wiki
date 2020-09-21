@@ -53,6 +53,9 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **suppress_deep_recoils** (bool): use Eckstein's empirical deep recoil suppression routine to speed up high energy sputtering simulations. See [1] for more details.
 * **high_energy_free_flight_paths** (bool): Use TRIM-style high-energy free flight paths between collisions to speed up high-energy simulations. Can only be used with Biersack-Varelas interpolated electronic stopping and without weak collisions. See [2] for more details.
 * **electronic_stopping_mode** (enum): mode of electronic stopping.
+* **num_threads** (int): number of threads. Recommended: number of cores on PC
+* **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
+* **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
 
   * `"INTERPOLATED"`: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
   * `"LOW_ENERGY_NONLOCAL"`: Lindhard-Scharff nonlocal[3] (< 25keV/nucleon)
@@ -69,7 +72,7 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 
     <img src="https://raw.githubusercontent.com/lcpp-org/RustBCA/master/docs/interactions/klf_2020-09-21_10-15_yASYjJ.600.png" alt="exponentially distributed mean-free-path" width="300"/>
 
-* **interaction_potential** NXN array(enum): atomic interaction potential. Recommended: Kr-C
+* **interaction_potential** NXN array(enum), where N is the number of distinct interactions: atomic interaction potential. Recommended: Kr-C
 
   * `"MOLIERE"`: Moliere[6]
   * `"KR_C"`: Kr-C[7]
@@ -87,22 +90,18 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 
     <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-02_GeOaam.600.png" alt="Morse" width="500"/>
 
-* **scattering_integral** NXN array((enum)): scattering angle calculation method. Recommended: Mendenhall-Weller
+* **scattering_integral** NXN array(enum), where N is the number of distinct interactions: scattering angle calculation method. Recommended: Mendenhall-Weller
 
   * `"MENDENHALL_WELLER"`: Mendenhall-Weller 4-point Gauss-Lobatto quadrature[10]
   * `"MAGIC"`: MAGIC[11]
   * `{"GAUSS_MEHLER"={n_points = 10}}`: Gauss-Mehler quadrature with n_points of integration
   * `"GAUSS_LEGENDRE"`: Gauss-Legendre 5-point quadrature
 
-* **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
-* **root_finder** NXN array(enum): Rootfinder for distance of closest approach determination. See the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
+* **root_finder** NXN array(enum), where N is the number of distinct interactions: Rootfinder for distance of closest approach determination. See the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
 
   * `{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}` with adjustable tolerance and max iterations
   * `{"POLYNOMIAL"={complex_threshold=1E-12}}` with adjustable threshold of imaginary component to ignore
   * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16, upper_bound_const=10.0}}` see the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR parameters. Upper bound const is the upper bound C to search for roots of the distance of closest approach function on the interval `[0., max(C*a, C*p)]` where a is the screening length and p is the impact parameter. Recommended: 10.0
-
-* **num_threads** (int): number of threads. Recommended: number of cores on PC
-* **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
 
 ## Material Parameters
 
