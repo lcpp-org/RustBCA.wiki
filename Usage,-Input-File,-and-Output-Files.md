@@ -1,6 +1,6 @@
 rustbca is configured through a toml-format input file, input.toml. An example input file is located at the bottom of each of the example pages: [2D Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-2D-Geometry), [Layered Targets](https://github.com/lcpp-org/RustBCA/wiki/Example:-Layered-Targets), and [Multiple Interaction Potentials](https://github.com/lcpp-org/RustBCA/wiki/Example:-Multiple-Interaction-Potentials). The code can be run from the command line by simply calling `./rustbca` on UNIX systems or `rustBCA.exe` on Windows; alternatively, one can run the code through cargo using `cargo run --release`, or to run with optional features, `cargo run --release --features cpr_rootfinder,hdf5_input`.
 
-rustBCA also accepts a single command line argument that allows the user to specify an input file named something other than input.toml. For example, one can run `./rustbca helium_on_tungsten.toml`.
+rustBCA alternatively accepts a single command line argument that allows the user to specify an input file named something other than input.toml. For example, one can run `./rustbca helium_on_tungsten.toml`.
 
 When using multiple interaction potentials, the root-finder, interaction potentials, and scattering integrals must be defined for every combination of species interaction. For example, for He on W, the He-He, He-W, W-He, and W-W interactions must be specified. This takes the following form of the matrix of interaction potentials, scattering integrals, and rootfinders for each interaction:
 
