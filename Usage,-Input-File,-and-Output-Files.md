@@ -61,11 +61,11 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 
 * **mean_free_path_model** (enum): how to determine mean-free-path distance.
 
-  * `"LIQUID"`: Liquid/ Amorphous Solid
+  * `"LIQUID"`: Liquid/Amorphous Solid: constant mean-free-path
 
     <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-13_mndJZo.600.png" alt="constant mean-free-path" width="150"/>
 
-  * `"GASEOUS"`: Gaseous
+  * `"GASEOUS"`: Gaseous: exponentially distributed mean-free-path 
 
     <img src="https://raw.githubusercontent.com/lcpp-org/RustBCA/master/docs/interactions/klf_2020-09-21_10-15_yASYjJ.600.png" alt="exponentially distributed mean-free-path" width="300"/>
 
