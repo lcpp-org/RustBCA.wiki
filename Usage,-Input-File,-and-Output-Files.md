@@ -158,10 +158,10 @@ Processing 20 ions...
 Initializing with 8 threads...
 [00:00:00] [####>-----------------------------------] 10%
 thread '<unnamed>' panicked at 'called `Result::unwrap()` on an `Err` value: Numerical error: CPR Rootfinder failed to converge when calculating distance of closest approach for Er = 1881.4633630066912 eV p = 0.6377656515934431 A using Morse potential with D = 0.14655064898407008 eV, alpha = 1.1836 1/A, and r0 = 3.73 A.
-```
 
 Caused by:
     Subdivision reached interval limit without converging. Consider relaxing epsilon or increasing N_max. F(a) = -0.569812751852526 F(b) = 0.9999999999999999
+```
 
 ## References
 
