@@ -15,9 +15,6 @@ Optional Dependencies:
   * build-essential
   * cmake
   * gfortran
-
-And may require the following to run:
-
   * liblapack-dev
   * libblas-dev
   * liblapacke-dev
