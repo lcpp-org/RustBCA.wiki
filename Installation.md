@@ -3,7 +3,7 @@ Without optional features, rustBCA should compile with cargo on Windows, MacOS, 
 # Installation
 
 Manual Dependences:
-* `rustup`, the Rust toolchain
+* [rustup](https://rustup.rs), the Rust toolchain (includes cargo, the Rust package manager, rustc, the Rust compiler, and more).
 
 Automatic Dependencies:
 * see [Cargo.toml](https://github.com/lcpp-org/RustBCA/blob/master/Cargo.toml) for a complete list
@@ -36,7 +36,7 @@ Ubuntu 18.04 LTS:
 - `git clone https://github.com/lcpp-org/rustBCA`
 - `cd rustBCA`
 - `cargo build --release`
-9. Optional: Build RustBCA with optional dependencies, rcpr & hdf5
+9. Optional: Build RustBCA with optional dependencies, rcpr and/or hdf5
  - `cargo build --release --features cpr_rootfinder,hdf5_input`
 10. input.toml is the input file -- see [Usage](https://github.com/lcpp-org/RustBCA/wiki/Usage,-Input-File,-and-Output-Files) for more information
 11. `cargo test` will run all required tests
