@@ -10,7 +10,15 @@ Automatic Dependencies:
 
 Optional Dependencies:
 * HDF5 libraries
-* `rcpr`: https://github.com/drobnyjt/rcpr (will be automatically installed when built with `--features cpr_rootfinder`)
+* `rcpr`: https://github.com/drobnyjt/rcpr the CPR and polynomial rootfinder, requires the following to be installed:
+  * gcc
+  * build-essential
+  * cmake
+  * gfortran
+And may require the following to run:
+  * liblapack-dev
+  * libblas-dev
+  * liblapacke-dev
 * Python 3.6+
 * Numpy, Matplotlib, toml, Shapely, scipy
 
