@@ -56,6 +56,8 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **num_threads** (int): number of threads. Recommended: number of cores on PC
 * **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
+* **track_displacements** (bool): whether or not to produce *displacements.output file.
+* **track_energy_losses** (bool): whether to produce *energy_loss.output file.
 
   * `"INTERPOLATED"`: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
   * `"LOW_ENERGY_NONLOCAL"`: Lindhard-Scharff nonlocal[3] (< 25keV/nucleon)
@@ -116,6 +118,7 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **interaction_index** (list(int)): index of interaction matrix to use for each species.
 * **electronic_stopping_correction_factor**: correction factor for low-energy electronic stopping in the material. Recommended: 1.0
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3)
+* **surface_binding_model**: which surface binding model to use. One of: `"INDIVIDUAL"`, `"TARGET"`, `"AVERAGE"`. INDIVIDUAL uses the individual surface binding energies for each particle regardless of composition. TARGET uses the concentration-weighted linear combination of target surface binding energies, except when either the material or particle surface binding energy is zero, in which case it is zero. AVERAGE uses the average of the previous linear combination, except when the surface binding energy of either the material or target is zero, in which case it is zero.
 
 ## Particle Parameters
 * **length_unit** (string): unit of length quantities in particle input section. Can be one of: ANGSTROM, NM, MICRON, CM, MM, M
@@ -159,6 +162,18 @@ This is a comma-delimited file that contains a row for each incident ion that st
 This is a comma-delimited file that contains a row for each incident ion that reflects from the material and leaves the simulation domain, with the following information:
 
 `M, Z, E, x, y, z, x-direction, y-direction, z-direction, number of collision events experienced`
+
+### <name>energy_loss.output
+
+This is a comma-delimited file that contains a row for each binary collision step (one collision and one particle motion step) with the nuclear energy loss and electronic energy loss of each incident particle at each step and the position of the particle at each step. This can be used for post-processing physics calculations, such as Bremsstrahlung photon production.
+
+`M, Z, E_nuclear, E_electronic, x, y, z`
+
+### <name>displacements.output
+
+This is a comma-delimited file that contains a row for each created recoil and their origin and the energy with which they were created, i.e., the recoil energy. This can be used for post-processing physics calculations, such as vacancy-interstitial pair production rates, by comparing the recoil energies with the displacement energies of the material.
+
+`M, Z, E_recoil, x, y, z`
 
 ## Error Messages
 
