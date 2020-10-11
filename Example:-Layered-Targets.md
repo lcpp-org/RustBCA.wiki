@@ -32,6 +32,8 @@ use_hdf5 = false
 root_finder = [[{"NEWTON"={max_iterations=100, tolerance=1E-6}}]]
 num_threads = 4
 num_chunks = 10
+track_displacements = false
+track_energy_losses = false
 
 [particle_parameters]
 length_unit = "MICRON"
@@ -67,6 +69,7 @@ m = [ 47.867, 15.9994, 26.98, 28.08553,]
 interaction_index = [0, 0, 0, 0]
 electronic_stopping_correction_factor = 1.0
 energy_barrier_thickness = 6.71e-5
+surface_binding_model = "TARGET"
 
 ```
 
