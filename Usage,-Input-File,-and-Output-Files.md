@@ -52,13 +52,13 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **weak_collision_order** (int): number of weak collisions to simulate every binary collision step to emulate many-body effects. Weak collision partners are located in the plane normal to the particle trajectory, at random azimuthal angles, within annuli of radii `sqrt(k + [0, 1))*p_max`, where k is the weak collision order and p_max is the maximum impact parameter. Recommended: 0, 1, 2 or 3
 * **suppress_deep_recoils** (bool): use Eckstein's empirical deep recoil suppression routine to speed up high energy sputtering simulations. See [1] for more details.
 * **high_energy_free_flight_paths** (bool): Use TRIM-style high-energy free flight paths between collisions to speed up high-energy simulations. Can only be used with Biersack-Varelas interpolated electronic stopping and without weak collisions. See [2] for more details.
-* **electronic_stopping_mode** (enum): mode of electronic stopping.
 * **num_threads** (int): number of threads. Recommended: number of cores on PC
 * **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
 * **track_displacements** (bool): whether or not to produce *displacements.output file.
 * **track_energy_losses** (bool): whether to produce *energy_loss.output file.
 
+* **electronic_stopping_mode** (enum): mode of electronic stopping. One of:
   * `"INTERPOLATED"`: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
   * `"LOW_ENERGY_NONLOCAL"`: Lindhard-Scharff nonlocal[3] (< 25keV/nucleon)
   * `"LOW_ENERGY_LOCAL"`: Oen-Robinson local[4] (<25 keV/nucleon)
