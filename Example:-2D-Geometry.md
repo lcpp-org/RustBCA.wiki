@@ -26,6 +26,8 @@ mean_free_path_model = "LIQUID"
 interaction_potential = [["KR_C"]]
 scattering_integral = [["MENDENHALL_WELLER"]]
 root_finder = [[{"NEWTON"={max_iterations=100, tolerance=1E-3}}]]
+track_displacements = false
+track_energy_losses = false
 
 [material_parameters]
 energy_unit = "EV"
@@ -39,6 +41,7 @@ m = [ 10.811, 14,]
 interaction_index = [0, 0]
 electronic_stopping_correction_factor = 1.0
 energy_barrier_thickness = 1.7645653881793786e-10
+surface_binding_model = "AVERAGE"
 
 [particle_parameters]
 length_unit = "MICRON"
