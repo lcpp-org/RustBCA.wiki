@@ -1,6 +1,6 @@
 ## Energy Losses
 
-Rustbca can track nuclear and electronic energy losses through [name]energy_loss.output spatially by using the `track_energy_losses `option in `[options]`. This data can be used as a visual aid, for example, to show the when nuclear or electronic interactions are dominant over the course of an ion trajectory. The figure below shows an example for H on Li, where the size of each circle corresponds to the nuclear energy loss at that location and the color of each circle corresponds to the electronic energy loss.
+Rustbca can track nuclear and electronic energy losses through [name]energy_loss.output spatially by using the `track_energy_losses `option in `[options]`. This data can be used as a visual aid, for example, to show the when nuclear or electronic interactions are dominant over the course of an ion trajectory. The figure below shows an example for H on Li, where the size of each circle corresponds to the nuclear energy loss at that location and the color of each circle corresponds to the electronic energy loss. It is obvious that large angles of deflection are associated with large nuclear energy transfer.
 
 ![H on Li 10 keV: 10 trajectories showing the size of nuclear energy losses and the magnitude of electronic energy losses with color](https://github.com/lcpp-org/RustBCA/blob/master/docs/h_b_1kev/10kev.png)
 
