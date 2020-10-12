@@ -20,14 +20,14 @@ Additionally, through [name]displacements.output, enabled by setting `track_disp
 
 Combining the results of all the output files of rustbca, one can plot the total effect of the ion-material interaction on the material - heating through electronic and nuclear stopping, displacement damage, and ion deposition.
 
+![Depth distributions of energy losses, displacements, and deposited H ions on B at 1 keV and 60 degrees.](https://github.com/lcpp-org/RustBCA/blob/master/docs/h_b_1kev/H_on_B_1keVall_depth_distributions.png)
+
 ## Origin of Sputtered Atoms
 
 Rustbca uses a static target, that is, the ion beam does not modify the target in a single simulation. However, cumulative effects of ion-material interactions such as sputtering causing changes to surface morphology can be modeled using repeated runs of rustbca allowing each simulation to converge (in the Monte Carlo sense) before proceeding to the next step. An example of such a usage would be to use the origin location of all sputtered atoms to find the distribution of locations from which atoms are sputtered to model surface morphology changes through removal of atoms by physical sputtering
 
-https://github.com/lcpp-org/RustBCA/blob/master/docs/h_b_1kev/H_on_B_1keVspt_o.png
+![Sputtered atom origin depth distribution for H on B at 1 keV and 60 degrees](https://github.com/lcpp-org/RustBCA/blob/master/docs/h_b_1kev/H_on_B_1keVspt_o.png)
 
 Sputtered atoms are often just one or two effective monolayers below the surface.
-
-![Depth distributions of energy losses, displacements, and deposited H ions on B at 1 keV and 60 degrees.](https://github.com/lcpp-org/RustBCA/blob/master/docs/h_b_1kev/H_on_B_1keVall_depth_distributions.png)
 
 [H on B 1 keV 60 degrees input file](https://github.com/lcpp-org/RustBCA/blob/master/docs/h_b_1kev/H_on_B_1keV.toml)
