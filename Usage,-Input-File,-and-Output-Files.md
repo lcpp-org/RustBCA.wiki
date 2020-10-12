@@ -55,7 +55,7 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **suppress_deep_recoils** (bool): use Eckstein's empirical deep recoil suppression routine to speed up high energy sputtering simulations. See [1] for more details.
 * **high_energy_free_flight_paths** (bool): Use TRIM-style high-energy free flight paths between collisions to speed up high-energy simulations. Can only be used with Biersack-Varelas interpolated electronic stopping and without weak collisions. See [2] for more details.
 * **num_threads** (int): number of threads. Recommended: number of cores on PC
-* **num_chunks** (int): number of chunks to split incident particles into. Recommended: 10
+* **num_chunks** (int): number of chunks to split incident particles into. Each chunk is processed in parallel and written to disk before proceeding to the next one. Recommended: 10
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
 
 * **electronic_stopping_mode** (enum): mode of electronic stopping. One of:
