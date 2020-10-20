@@ -117,7 +117,6 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **m** (list(float)): Atomic mass of each species in the material.
 * **interaction_index** (list(int)): index of interaction matrix to use for each species.
 * **electronic_stopping_correction_factor**: correction factor for low-energy electronic stopping in the material. Recommended: 1.0
-* **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3)
 * **surface_binding_model**: which surface binding model to use. One of: `"INDIVIDUAL"`, `"TARGET"`, `"AVERAGE"`. INDIVIDUAL uses the individual surface binding energies for each particle regardless of composition. TARGET uses the concentration-weighted linear combination of target surface binding energies, except when either the material or particle surface binding energy is zero, in which case it is zero. AVERAGE uses the average of the previous linear combination, except when the surface binding energy of either the material or target is zero, in which case it is zero.
 
 ## Particle Parameters
@@ -138,8 +137,9 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 ## Mesh2D Input
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M
+* **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
 * **coordinate_sets** (list((float, float, float))): x1, x2, x3, y1, y2, y3 for each triangle that makes up the mesh. **Note: triangles cannot have any sides of length zero**
-* **densities** (list(list(float)): list of number densities of each material species in each triangle
+* **densities** (list(list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
 * **boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material. These should be exactly the outermost boundary of the set of triangles in coordinate_sets, or there will be unexpected behaviour.
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
 
