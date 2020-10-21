@@ -112,7 +112,6 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **Eb** (list(float)): Bulk binding energy of each species in the material.
 * **Es** (list(float)): Surface binding energy of each species in the material.
 * **Ec** (list(float)): Cutoff energy for each species in the material; i.e., the energy below which particles are considered stopped. Recommended: 1.0 eV for most species
-* **n** (list(float)): Nominal number densities of each species in the material in reciprocal cubic meters.
 * **Z** (list(int)): Atomic number of each species in the material.
 * **m** (list(float)): Atomic mass of each species in the material.
 * **interaction_index** (list(int)): index of interaction matrix to use for each species.
