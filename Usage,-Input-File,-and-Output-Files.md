@@ -103,7 +103,7 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 
   * `{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}` with adjustable tolerance and max iterations
   * `{"POLYNOMIAL"={complex_threshold=1E-12}}` with adjustable threshold of imaginary component to ignore
-  * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16}}` see the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR parameters.
+  * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16, derivative_free=false}}` see the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR parameters. `derivative_free` option toggles between Newton-polishing (which requires a derivative of the doca function) and secant-polishing of roots.
 
 ## Material Parameters
 
