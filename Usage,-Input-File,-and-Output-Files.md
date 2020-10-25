@@ -82,15 +82,15 @@ scattering_integral = [["MENDENHALL_WELLER"]]
   * `"LENZ_JENSEN"`: Lenz-Jensen[9]
   * `{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}`, Lennard Jones 12-6 potential with sigma and epsilon adjustable parameters
 
-    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-01_hxagBa.600.png" alt="Lennard-Jones 12-6" width="500"/>
+    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-01_hxagBa.600.png" alt="Lennard-Jones 12-6" width="150"/>
 
   * `{"LENNARD_JONES_65_6"={sigma = 1E-10, epsilon = 1.6E-19}}` Lennard-Jones 6.5-6 potential with sigma and epsilon adjustable parameters
 
-    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-02_Eivwmh.600.png" alt="Lennard-Jones 6.5-6" width="500"/>
+    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-02_Eivwmh.600.png" alt="Lennard-Jones 6.5-6" width="150"/>
 
   * `{"MORSE"={D = 1.6E-19, alpha = 1E10, r0 = 1E-10}}` Morse potential with D, alpha and r0 adjustable parameters
 
-    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-02_GeOaam.600.png" alt="Morse" width="500"/>
+    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-02_GeOaam.600.png" alt="Morse" width="150"/>
 
 * **scattering_integral** NXN array(enum), where N is the number of distinct interactions: scattering angle calculation method. Recommended: Mendenhall-Weller
 
