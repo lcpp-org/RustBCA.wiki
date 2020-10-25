@@ -16,7 +16,7 @@ This figure shows the reflected helium angular distributions for a layered targe
 
 The input file for this simulation is located below:
 
-[boron_nitride.toml](https://github.com/lcpp-org/RustBCA/blob/master/examples/layered_geometry.toml)
+[layered_geometry.toml](https://github.com/lcpp-org/RustBCA/blob/master/examples/layered_geometry.toml)
 
 To run this input file, run `cargo run --release layered_geometry.toml` in the rustbca directory.
 [1] J. Drobny, et al. JNM (2017)
