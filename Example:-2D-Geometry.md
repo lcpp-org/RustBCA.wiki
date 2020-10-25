@@ -12,4 +12,4 @@ The input file for this simulation is located below:
 
 [boron_nitride.toml](https://github.com/lcpp-org/RustBCA/blob/master/examples/boron_nitride.toml)
 
-To run this input file, run `cargo run --release boron_nitride.toml` in the rustbca directory.
+To run this input file, run `cargo run --release examples/boron_nitride.toml` in the rustbca directory.
