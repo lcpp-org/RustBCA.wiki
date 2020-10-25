@@ -29,5 +29,3 @@ Rustbca uses a static target, that is, the ion beam does not modify the target i
 ![Sputtered atom origin depth distribution for H on B at 1 keV and 60 degrees](https://github.com/lcpp-org/RustBCA/blob/master/docs/h_b_1kev/H_on_B_1keVspt_o.png)
 
 Sputtered atoms are often just one or two effective monolayers below the surface.
-
-[H on B 1 keV 60 degrees input file](https://github.com/lcpp-org/RustBCA/blob/master/docs/h_b_1kev/H_on_B_1keV.toml)
