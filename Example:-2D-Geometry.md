@@ -8,4 +8,8 @@ This figure shows the cross-section of a boron-nitride dust grain exposed to a m
 
 # Input File
 
+The input file for this simulation is located below:
+
 [boron_nitride.toml](https://github.com/lcpp-org/RustBCA/blob/master/examples/boron_nitride.toml)
+
+To run this input file, run `cargo run --release boron_nitride.toml` in the rustbca directory.
