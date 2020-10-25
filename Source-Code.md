@@ -1,3 +1,9 @@
+# Docs
+
+Rustbca includes doc comments. Documentation for the source code can be built using `cargo docs --no-deps` and with the flag `--all-features` if one wants to build documentation for HDF5 input or the CPR rootfinder.
+
+Once built with `cargo docs`, documentation can be found in `target/docs/rustBCA/index.html`.
+
 # Code Structure
 
 RustBCA is structured, wherever possible, to enhance readability, especially compared to legacy codes that precede it. It is broken up into several modules: `main.rs,` `particle.rs`, `material.rs`, `mesh.rs`, `bca.rs`, `interactions.rs`, and `tests.rs`. Each of these modules is relatively self contained. Functions that can fail use the [anyhow](https://crates.io/crates/anyhow) crate to return `Result`s, so that error handling is precise and explanatory. 
