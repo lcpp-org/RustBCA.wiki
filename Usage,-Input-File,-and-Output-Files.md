@@ -118,6 +118,18 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **electronic_stopping_correction_factor**: correction factor for low-energy electronic stopping in the material. Recommended: 1.0
 * **surface_binding_model**: which surface binding model to use. One of: `"INDIVIDUAL"`, `"TARGET"`, `"AVERAGE"`. INDIVIDUAL uses the individual surface binding energies for each particle regardless of composition. TARGET uses the concentration-weighted linear combination of target surface binding energies, except when either the material or particle surface binding energy is zero, in which case it is zero. AVERAGE uses the average of the previous linear combination, except when the surface binding energy of either the material or target is zero, in which case it is zero.
 
+### Surface Binding Energy
+
+![Diagram of surface binding energy calculation](https://github.com/lcpp-org/RustBCA/blob/master/docs/input/surface_binding.png)
+
+The surface binding energy is the interaction energy of a particle with the surface, modeled as a planar, step potential in rustbca. When a particle approaches the energy barrier from the outside, if the surface binding energy is nonzero, it is accelerated slightly towards the surface, and refracted towards steeper angles of incidence. If a particle approaches the energy barrier from the material side, it will reflect back into the material if the perpendicular component of the kinetic energy is less than the surface binding energy. If it is greater, it will be refracted towards shallower exit angles. Particles outside the energy barrier will not be stopped until they either reenter the material or leave the simulation boundary. In other words, particles can only be deposited within the energy barrier, but may be deposited between the energy barrier and the material, analogous to deposition on the surface.
+
+### Bulk Binding Energy
+
+![Diagram of bulk binding energy in rustbca](https://github.com/lcpp-org/RustBCA/blob/master/docs/input/bulk_binding.png)
+
+The bulk binding energy is the average energy required to remove a material atom from the lattice. In the BCA, it is applied as a one-time energy loss to atoms moved from their original locations in the material.
+
 ## Particle Parameters
 * **length_unit** (string): unit of length quantities in particle input section. Can be one of: ANGSTROM, NM, MICRON, CM, MM, M
 * **energy_unit** (string): unit of energy quantities in particle input section. Can be one of: EV, J
@@ -141,6 +153,12 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **densities** (list(list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
 * **boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material. These should be exactly the outermost boundary of the set of triangles in coordinate_sets, or there will be unexpected behaviour.
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
+
+### 2D Mesh in rustbca
+
+![Example mesh in rustbca](https://github.com/lcpp-org/RustBCA/blob/master/docs/input/mesh.png)
+
+The geometry in rustbca is modeled as a series of triangles, each of which has its own composition. Additionally, the total material boundary must be defined, since rustbca cannot build that surface automatically. Once a particle leaves the simulation boundary, it is considered sputtered or reflected as appropriate.
 
 ## Output Files
 
