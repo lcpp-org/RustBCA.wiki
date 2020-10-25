@@ -2,7 +2,7 @@ rustbca is configured through a TOML-format input file, input.toml. An example i
 
 rustBCA alternatively accepts a single command line argument that allows the user to specify an input file named something other than `input.toml`. For example, one can run `./rustbca helium_on_tungsten.toml`.
 
-When using multiple interaction potentials, the root-finder, interaction potentials, and scattering integrals must be defined for every combination of species interaction. For example, for He on W, the He-He, He-W, W-He, and W-W interactions must be specified. This takes the following form of the matrix of interaction potentials, scattering integrals, and rootfinders for each interaction:
+When using multiple interaction potentials, the root-finder, interaction potentials, and scattering integrals must be defined for every combination of ion and material species for which there is a distinct potential. For example, for He on W, the He-He, He-W, W-He, and W-W interactions must be specified. This takes the following form of the matrix of interaction potentials, scattering integrals, and rootfinders for each interaction:
 
 ```
 [[He-He, He-W],
