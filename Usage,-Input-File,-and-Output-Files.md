@@ -168,17 +168,23 @@ This is a comma-delimited file that contains a row for each sputtered particle w
 
 `M, Z, E, x, y, z, x-direction, y-direction, z-direction, number of collision events experienced, x-origin, y-origin, z-origin`
 
+Note that the collision event number only tracks so-called strong collisions; if `weak_collisions_order > 0`, very low energy simulations may record 0 strong collisions.
+
 ### [name]deposited.output
 
 This is a comma-delimited file that contains a row for each incident ion that stops in the material with the following information:
 
 `M, Z, x, y, z, number of collision events experienced`
 
+Note that the collision event number only tracks so-called strong collisions; if `weak_collisions_order > 0`, very low energy simulations may record 0 strong collisions.
+
 ### [name]reflected.output
 
 This is a comma-delimited file that contains a row for each incident ion that reflects from the material and leaves the simulation domain, with the following information:
 
 `M, Z, E, x, y, z, x-direction, y-direction, z-direction, number of collision events experienced`
+
+Note that the collision event number only tracks so-called strong collisions; if `weak_collisions_order > 0`, very low energy simulations may record 0 strong collisions.
 
 ### [name]energy_loss.output
 
