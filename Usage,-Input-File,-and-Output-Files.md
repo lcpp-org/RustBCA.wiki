@@ -194,9 +194,9 @@ This is a comma-delimited file that contains a row for each binary collision ste
 
 ### [name]displacements.output
 
-This is a comma-delimited file that contains a row for each created recoil and their origin and the energy with which they were created, i.e., the recoil energy. This can be used for post-processing physics calculations, such as vacancy-interstitial pair production rates, by comparing the recoil energies with the displacement energies of the material.
+This is a comma-delimited file that contains a row for each created recoil and their origin and the energy with which they were created, i.e., the recoil energy, along with the origin of the recoil and its final position. This can be used for post-processing physics calculations, such as vacancy-interstitial pair production rates or ion-driven material mixing.
 
-`M, Z, E_recoil, x, y, z`
+`M, Z, E_recoil, x_origin, y_origin, z_origin, x_final, y_final, z_final`
 
 ### [name]trajectories.output
 
