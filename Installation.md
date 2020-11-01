@@ -21,7 +21,7 @@ Optional Dependencies:
 * Python 3.6+
 * Numpy, Matplotlib, toml, Shapely, scipy
 
-Ubuntu 18.04 LTS:
+## Ubuntu 18.04 LTS:
 
 1. Install curl, `apt-get install curl`
 2. Install rustup, the Rust toolchain (includes rustc, the compiler, and cargo, the package manager) from https://rustup.rs/
