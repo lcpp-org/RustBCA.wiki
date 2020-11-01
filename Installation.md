@@ -22,24 +22,25 @@ Optional Dependencies:
 * Numpy, Matplotlib, toml, Shapely, scipy
 
 Ubuntu 18.04 LTS:
-1. Optional: install Python 3.6+ (this comes natively in Ubuntu 18.04)
-2. Install curl, `apt-get install curl`
-3. Install rustup, the Rust toolchain (includes rustc, the compiler, and cargo, the package manager) from https://rustup.rs/
-4. Optional: Install pip for Python-3, `apt-get install python3-pip`
-5. Optional: Install Python libraries for making input files, `python3 -m pip install numpy matplotlib shapely scipy`
-6. Optional: Install Python toml library from source:
+
+1. Install curl, `apt-get install curl`
+2. Install rustup, the Rust toolchain (includes rustc, the compiler, and cargo, the package manager) from https://rustup.rs/
+3. Build RustBCA
+- `git clone https://github.com/lcpp-org/rustBCA`
+- `cd rustBCA`
+- `cargo build --release` will build the code with optimizations in `target/release/`
+4. input.toml is the default input file -- see [Usage](https://github.com/lcpp-org/RustBCA/wiki/Usage,-Input-File,-and-Output-Files) for more information
+5. `cargo test` will run all required tests
+6. `cargo run --release examples/layered_target.toml` will run a basic simulation of 2 keV helium on a layered TiO2-Al-Si target.
+
+7. Optional: install Python 3.6+ (this comes natively in Ubuntu 18.04) for manipulating input files
+8. Optional: Install pip for Python-3, `apt-get install python3-pip` to install the Python package manager
+9. Optional: Install Python libraries for making/manipulating rustbca input files, `python3 -m pip install numpy matplotlib shapely scipy`
+10. Optional: Install Python toml library from source, because the current version on PyPi doesn't include the numpy encoder/decoder.
 - `git clone https://github.com/uiri/toml.git`
 - `cd toml`
 - `python3 setup.py install`
-7. Install Cargo, `apt install cargo`
-8. Build RustBCA
-- `git clone https://github.com/lcpp-org/rustBCA`
-- `cd rustBCA`
-- `cargo build --release`
-9. Optional: Build RustBCA with optional dependencies, hdf5 and/or rcpr (with your choice of backed: openblas, netlib, or intel-mkl):
+11. Optional: Build RustBCA with optional dependencies, hdf5 and/or rcpr (with your choice of backed: openblas, netlib, or intel-mkl):
  - `cargo build --release --features cpr_rootfinder_netlib,hdf5_input`
  - `cargo build --release --features cpr_rootfinder_openblas,hdf5_input`
- - `cargo build --release --features cpr_rootfinder_intel_mkl,hdf5_input`
-10. input.toml is the input file -- see [Usage](https://github.com/lcpp-org/RustBCA/wiki/Usage,-Input-File,-and-Output-Files) for more information
-11. `cargo test` will run all required tests
 12. Optional: `cargo test --features cpr_rootfinder_*` will run all required and optional tests for desired backend *
