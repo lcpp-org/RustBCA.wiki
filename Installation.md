@@ -33,6 +33,8 @@ Ubuntu 18.04 LTS:
 5. `cargo test` will run all required tests
 6. `cargo run --release examples/layered_target.toml` will run a basic simulation of 2 keV helium on a layered TiO2-Al-Si target.
 
+### Optional dependencies
+
 7. Optional: install Python 3.6+ (this comes natively in Ubuntu 18.04) for manipulating input files
 8. Optional: Install pip for Python-3, `apt-get install python3-pip` to install the Python package manager
 9. Optional: Install Python libraries for making/manipulating rustbca input files, `python3 -m pip install numpy matplotlib shapely scipy`
