@@ -50,7 +50,7 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **track_recoil_trajectories** (bool): include atomic recoils in trajectory output files. `track_recoils` must be on.
 * **track_displacements** (bool): whether or not to produce [name]displacements.output file.
 * **track_energy_losses** (bool): whether to produce [name]energy_loss.output file.
-* **stream_size** (int): size of streaming write buffer in bytes. Recommended: 8000
+* **write_buffer_size** (int): size of streaming write buffer in bytes. Recommended: 8000
 * **weak_collision_order** (int): number of weak collisions to simulate every binary collision step to emulate many-body effects. Weak collision partners are located in the plane normal to the particle trajectory, at random azimuthal angles, within annuli of radii `sqrt(k + [0, 1))*p_max`, where k is the weak collision order and p_max is the maximum impact parameter. Recommended: 0, 1, 2 or 3
 * **suppress_deep_recoils** (bool): use Eckstein's empirical deep recoil suppression routine to speed up high energy sputtering simulations. See [1] for more details.
 * **high_energy_free_flight_paths** (bool): Use TRIM-style high-energy free flight paths between collisions to speed up high-energy simulations. Can only be used with Biersack-Varelas interpolated electronic stopping and without weak collisions. See [2] for more details.
@@ -115,7 +115,6 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 * **Z** (list(int)): Atomic number of each species in the material.
 * **m** (list(float)): Atomic mass of each species in the material.
 * **interaction_index** (list(int)): index of interaction matrix to use for each species.
-* **electronic_stopping_correction_factor**: correction factor for low-energy electronic stopping in the material. Recommended: 1.0
 * **surface_binding_model**: which surface binding model to use. One of: `"INDIVIDUAL"`, `"TARGET"`, `"AVERAGE"`. INDIVIDUAL uses the individual surface binding energies for each particle regardless of composition. TARGET uses the concentration-weighted linear combination of target surface binding energies, except when either the material or particle surface binding energy is zero, in which case it is zero. AVERAGE uses the average of the previous linear combination, except when the surface binding energy of either the material or target is zero, in which case it is zero.
 
 ### Surface Binding Energy
@@ -149,10 +148,11 @@ The bulk binding energy is the average energy required to remove a material atom
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
-* **coordinate_sets** (list((float, float, float))): x1, x2, x3, y1, y2, y3 for each triangle that makes up the mesh. **Note: triangles cannot have any sides of length zero**
+* **triangles**: (list((float, float, float))): x1, x2, x3, y1, y2, y3 for each triangle that makes up the mesh. **Note: triangles cannot have any sides of length zero**
 * **densities** (list(list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
-* **boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material. These should be exactly the outermost boundary of the set of triangles in coordinate_sets, or there will be unexpected behaviour.
+* **material_boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material. These should be exactly the outermost boundary of the set of triangles, or there may be unexpected behavior; currently the code panics and aborts if a point is inside the material boundary but not inside any triangle.
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
+* **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
 
 ### 2D Mesh in rustbca
 
