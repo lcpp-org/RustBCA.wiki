@@ -24,8 +24,8 @@ Optional Dependencies:
  ## Instructions for Ubuntu 18.04 LTS:
 
 1. Install curl, `apt-get install curl`
-2. Install rustup, the Rust toolchain (includes rustc, the compiler, and cargo, the package manager) from https://rustup.rs/
-3. Build RustBCA
+2. Install rustup, the Rust toolchain (includes rustc, the compiler, and cargo, the package manager) from https://rustup.rs/, by running: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh` and following onscreen instructions
+3. Build RustBCA:
 - `git clone https://github.com/lcpp-org/rustBCA`
 - `cd rustBCA`
 - `cargo build --release` will build the code with optimizations in `target/release/`
