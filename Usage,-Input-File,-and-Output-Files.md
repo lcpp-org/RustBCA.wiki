@@ -148,7 +148,7 @@ The bulk binding energy is the average energy required to remove a material atom
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
-* **triangles**: (list((float, float, float))): x1, x2, x3, y1, y2, y3 for each triangle that makes up the mesh. **Note: triangles cannot have any sides of length zero**
+* **triangles**: (list((float, float, float, float, float, float))): x1, x2, x3, y1, y2, y3 for each triangle that makes up the mesh. **Note: triangles cannot have any sides of length zero**
 * **densities** (list(list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
 * **material_boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material. These should be exactly the outermost boundary of the set of triangles, or there may be unexpected behavior; currently the code panics and aborts if a point is inside the material boundary but not inside any triangle.
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
