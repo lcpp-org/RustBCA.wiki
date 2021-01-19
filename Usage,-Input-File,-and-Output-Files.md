@@ -2,42 +2,6 @@ rustbca is configured through a TOML-format input file, input.toml. An example i
 
 rustBCA accepts a single command line argument that allows the user to specify an input file named something other than `input.toml`. For example, one can run `./rustbca helium_on_tungsten.toml`, or `./rustbca examples/boron_nitride.toml`.
 
-When using multiple interaction potentials, the root-finder, interaction potentials, and scattering integrals must be defined for every combination of ion and material species for which there is a distinct potential. For example, for He on W, the He-He, He-W, W-He, and W-W interactions must be specified. This takes the form of matrices of interaction potentials, scattering integrals, and root-finders for each combination:
-
-```
-[[He-He, He-W],
-[W-He, W-W]]
-```
-
-So, the interaction_potential field may be:
-
-```
-[["KR_C", {"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}],
-[{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}, "KR_C",]]
-```
-
-And the corresponding scattering integral and rootfinder fields:
-
-```
-[["MENDENHALL_WELLER", {"GAUSS_MEHLER"={n_points=10}}],
-[{"GAUSS_MEHLER"={n_points=10}}, "MENDENHALL_WELLER"]]
-
-[[{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}, {"POLYNOMIAL"={complex_threshold=1E-12}}],
-[{"POLYNOMIAL"={complex_threshold=1E-12}}, {"NEWTON"={max_iterations = 100, tolerance = 1E-6}}]]
-```
-
-So He-W uses LJ 12-6 potential, the Polynomial rootfinder, and Gauss-Mehler quadrature, while W-W uses Kr-C, Newton-Raphson, and Mendenhall-Weller quadrature.
-
-For most simulations, however, unless one has specific knowledge of the interaction potential, one should use a "universal" screened Coulomb potential for all species (Kr-C is recommended) with the Newton-Raphson rootfinder and Mendenhall-Weller quadrature:
-
-```
-interaction_potential = [["KR_C"]]
-
-root_finder = [[{"NEWTON"={max_iterations=100, tolerance=1E-6}}]]
-
-scattering_integral = [["MENDENHALL_WELLER"]]
-```
-
 # Input File
 
 ****NOTE**: When writing floats, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points as valid floating point numbers. E.g., you must use `10.0` instead of `10.` when writing input files by hand. This is not an issue when writing input files with the toml Python library.**
@@ -207,6 +171,44 @@ This is a comma-delimited file that contains a row for each binary collision ste
 ### [name]trajectory_data.output
 
 This is a comma delimited file that contains a row for each particle in the simulation and an integer, which is the number of rows of [name]trajectories.output belong to that particle. This can be used to organize the particle trajectories to plot them as line segments instead of scatter plots.
+
+## Multiple interaction potentials
+
+When using multiple interaction potentials, the root-finder, interaction potentials, and scattering integrals must be defined for every combination of ion and material species for which there is a distinct potential. For example, for He on W, the He-He, He-W, W-He, and W-W interactions must be specified. This takes the form of matrices of interaction potentials, scattering integrals, and root-finders for each combination:
+
+```
+[[He-He, He-W],
+[W-He, W-W]]
+```
+
+So, the interaction_potential field may be:
+
+```
+[["KR_C", {"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}],
+[{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}, "KR_C",]]
+```
+
+And the corresponding scattering integral and rootfinder fields:
+
+```
+[["MENDENHALL_WELLER", {"GAUSS_MEHLER"={n_points=10}}],
+[{"GAUSS_MEHLER"={n_points=10}}, "MENDENHALL_WELLER"]]
+
+[[{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}, {"POLYNOMIAL"={complex_threshold=1E-12}}],
+[{"POLYNOMIAL"={complex_threshold=1E-12}}, {"NEWTON"={max_iterations = 100, tolerance = 1E-6}}]]
+```
+
+So He-W uses LJ 12-6 potential, the Polynomial rootfinder, and Gauss-Mehler quadrature, while W-W uses Kr-C, Newton-Raphson, and Mendenhall-Weller quadrature.
+
+For most simulations, however, unless one has specific knowledge of the interaction potential, one should use a "universal" screened Coulomb potential for all species (Kr-C is recommended) with the Newton-Raphson rootfinder and Mendenhall-Weller quadrature:
+
+```
+interaction_potential = [["KR_C"]]
+
+root_finder = [[{"NEWTON"={max_iterations=100, tolerance=1E-6}}]]
+
+scattering_integral = [["MENDENHALL_WELLER"]]
+```
 
 ## Error Messages
 
