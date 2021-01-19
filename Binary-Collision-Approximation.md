@@ -5,7 +5,7 @@ The binary-collision approximation (BCA) is a set of assumptions that tremendous
 * Nuclear collisions occur at mean-free-path distances
 * Between collisions, particles travel in straight line, asymptotic-trajectory paths along which nonlocal electronic stopping is applied
 * Binary collisions are calculated by solving the classical scattering integral for a chosen interatomic potential; local electronic stopping is applied following each collision
-* Material atoms are allowed to transfer momentum to tracked collision partners following any collision, but only collisions that transfer an energy greater than the displacement energy are removed from their original locations
+* Material atoms are allowed to transfer momentum to tracked collision partners following any collision, but only collisions that transfer an energy greater than the displacement energy are considered removed from their original locations
 * Particles are stopped when their kinetic energy drops below a cutoff energy in the material, or when they leave the simulation boundary outside of the material
 * Particles leaving the material experience a locally planar surface binding potential
 
