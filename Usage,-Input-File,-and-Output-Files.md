@@ -58,15 +58,15 @@ rustBCA accepts a single command line argument that allows the user to specify a
 
 * **scattering_integral** NXN array(enum), where N is the number of distinct interactions: scattering angle calculation method. Recommended: Mendenhall-Weller
 
-  * `"MENDENHALL_WELLER"`: Mendenhall-Weller 4-point Gauss-Lobatto quadrature[10]
-  * `"MAGIC"`: MAGIC[11]
+  * `"MENDENHALL_WELLER"`: Mendenhall-Weller 4-point Gauss-Lobatto quadrature[10]. Only usable with purely repulsive potentials.
+  * `"MAGIC"`: MAGIC[11] algorithm. Only usable with purely repulsive potentials.
   * `{"GAUSS_MEHLER"={n_points = 10}}`: Gauss-Mehler quadrature with n_points of integration
   * `"GAUSS_LEGENDRE"`: Gauss-Legendre 5-point quadrature
 
 * **root_finder** NXN array(enum), where N is the number of distinct interactions: Rootfinder for distance of closest approach determination. See the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR options. Must build with `--features cpr_rootfinder` to use CPR and Polynomial rootfinders.
 
-  * `{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}` with adjustable tolerance and max iterations
-  * `{"POLYNOMIAL"={complex_threshold=1E-12}}` with adjustable threshold of imaginary component to ignore
+  * `{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}` with adjustable tolerance and max iterations. Only usable with purely repulsive potentials.
+  * `{"POLYNOMIAL"={complex_threshold=1E-12}}` with adjustable threshold of imaginary component to ignore. Only usable with interaction potentials with a valid polynomial form.
   * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16, derivative_free=false}}` see the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR parameters. `derivative_free` option toggles between Newton-polishing (which requires a derivative of the doca function) and secant-polishing of roots.
 
 ## Material Parameters
