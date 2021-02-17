@@ -79,7 +79,7 @@ rustBCA accepts a single command line argument that allows the user to specify a
 * **Z** (list(int)): Atomic number of each species in the material.
 * **m** (list(float)): Atomic mass of each species in the material.
 * **interaction_index** (list(int)): index of interaction matrix to use for each species.
-* **surface_binding_model**: which surface binding model to use. One of: `"INDIVIDUAL"`, `"TARGET"`, `"AVERAGE"`. INDIVIDUAL uses the individual surface binding energies for each particle regardless of composition. TARGET uses the concentration-weighted linear combination of target surface binding energies, except when either the material or particle surface binding energy is zero, in which case it is zero. AVERAGE uses the average of the previous linear combination, except when the surface binding energy of either the material or target is zero, in which case it is zero.
+* **surface_binding_model**: which surface binding model to use. One of: `"INDIVIDUAL"`, `"TARGET"`, `"AVERAGE"`. INDIVIDUAL uses the individual surface binding energies for each particle regardless of composition. TARGET uses the concentration-weighted linear combination of target surface binding energies, except when either the material or particle surface binding energy is zero, in which case it is zero. AVERAGE uses the average of the previous linear combination and the particle surface binding energy, except when the surface binding energy of either the material or target is zero, in which case it is zero.
 
 ### Surface Binding Energy
 
