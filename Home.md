@@ -6,7 +6,7 @@ BCA codes are valid for incident ion energies between approximately 10 eV to sev
 
 ![Sputtering yields of silicon for helium, beryllium, oxygen, neon, aluminum, silicon, argon, titanium, copper, krypton, xenon, ytterbium, tungsten, gold, lead, and uranium ions.](https://github.com/lcpp-org/RustBCA/blob/master/paper/corrected_yields.png)
 
-Sputtering yields for various ions on silicon show how RustBCA performs well compared to both F-TRIDYN and experimental data compiled by Wittmaack (2004). Comparison to SRIM shows how that code exhibits anomalous light ion sputtering. Comparison to Yamamura for varying values of the free parameter Q show that it underestimates sputtering yields for high ion-target mass ratios.
+Sputtering yields for various ions on silicon show how RustBCA performs well compared to both F-TRIDYN and experimental data compiled by Wittmaack (2004). Comparison to SRIM shows how that code exhibits anomalous light ion sputtering. Comparison to Yamamura for varying values of the free parameter Q show that it underestimates sputtering yields for high ion-target mass ratios. Reflection coefficients are also shown, but near-zero for M1 > M2.
 
 ![Sputtering curves compared to F-TRIDYN, Yamamura, and Bohdansky for several ion-target combinations.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/sputtering.png)
 
