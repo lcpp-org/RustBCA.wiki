@@ -22,16 +22,6 @@ rustBCA accepts a single command line argument that allows the user to specify a
 * **num_chunks** (int): number of chunks to split incident particles into. Each chunk is processed in parallel and written to disk before proceeding to the next one. Recommended: 10
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
 
-The following options are used to customize histogram output if the code is built with `--features distributions`:
-
-* ** ** ():
-* ** ** ():
-* ** ** ():
-* ** ** ():
-* ** ** ():
-* ** ** ():
-* ** ** ():
-
 * **electronic_stopping_mode** (enum): mode of electronic stopping. One of:
   * `"INTERPOLATED"`: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
   * `"LOW_ENERGY_NONLOCAL"`: Lindhard-Scharff nonlocal[3] (< 25keV/nucleon)
@@ -78,6 +68,24 @@ The following options are used to customize histogram output if the code is buil
   * `{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}` with adjustable tolerance and max iterations. Only usable with purely repulsive potentials.
   * `{"POLYNOMIAL"={complex_threshold=1E-12}}` with adjustable threshold of imaginary component to ignore. Only usable with interaction potentials with a valid polynomial form.
   * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16, derivative_free=false}}` see the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR parameters. `derivative_free` option toggles between Newton-polishing (which requires a derivative of the doca function) and secant-polishing of roots.
+
+The following options in the `[options]` block are used to customize histogram output if the code is built with `--features distributions`:
+
+* **energy_min** (float): minimum energy value for binned distribution output
+* **energy_max** (float): maximum energy value for binned  distribution output
+* **energy_num** (int): number of energy bins
+* **angle_min** (float): minimum angle for binned distribution output
+* **angle_max** (float): maximum angle for binned distribution output
+* **angle_num** (float): number of angle bins
+* **x_min** (float): minimum x value for binned distribution output
+* **y_min** (float): minimum y value for binned distribution output
+* **z_min** (float): minimum z value for binned distribution output
+* **x_max** (float): maximum x value for binned distribution output
+* **y_max** (float): maximum y value for binned distribution output
+* **z_max** (float): maximum z value for binned distribution output
+* **x_num** (int): number of x bins
+* **y_num** (int): number of y bins
+* **z_num** (int): number of z bins
 
 ## Material Parameters
 
