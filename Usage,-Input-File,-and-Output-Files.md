@@ -22,6 +22,16 @@ rustBCA accepts a single command line argument that allows the user to specify a
 * **num_chunks** (int): number of chunks to split incident particles into. Each chunk is processed in parallel and written to disk before proceeding to the next one. Recommended: 10
 * **use_hdf5** (bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`
 
+The following options are used to customize histogram output if the code is built with `--features distributions`:
+
+* ** ** ():
+* ** ** ():
+* ** ** ():
+* ** ** ():
+* ** ** ():
+* ** ** ():
+* ** ** ():
+
 * **electronic_stopping_mode** (enum): mode of electronic stopping. One of:
   * `"INTERPOLATED"`: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
   * `"LOW_ENERGY_NONLOCAL"`: Lindhard-Scharff nonlocal[3] (< 25keV/nucleon)
