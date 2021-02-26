@@ -144,6 +144,24 @@ The geometry in rustbca is modeled as a series of triangles, each of which has i
 
 ## Output Files
 
+**Note:** list output files, such as deposited ions or trajectories, can become very large. To suppress the creation of these output files, build with  `--features no_list_output`. To additionally enable distribution output (see below), build with `--features no_list_output,distributions`
+
+### [name]summary.output
+This is a comma-delimited file that contains a row for each species in the simulation and the atomic mass, number of reflected ions of that species, number of deposited/implanted ions of that species, and number of sputtered atoms of that species.
+
+Example summary output file:
+```
+mass, reflected, sputtered, deposited
+4.002602, 24526, 0, 75474
+16.0, 0, 17820, 0
+47.867, 0, 6059, 0
+26.98, 0, 0, 0
+28.08553, 0, 0, 0
+```
+
+### [name]distributions.output
+This toml-formatted output file is only created when RustBCA is built with the `distributions` feature. It contains energy-angle distributions of reflected ions and sputtered ions, as well as x-, y-, and z-distributions of implanted ions.
+
 ### [name]sputtered.output
 
 This is a comma-delimited file that contains a row for each sputtered particle with the following information, using the length-, mass-, and energy-units specified in the particle parameters section of the input file:
