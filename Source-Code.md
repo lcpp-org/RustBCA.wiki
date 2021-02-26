@@ -14,6 +14,14 @@ RustBCA is structured, wherever possible, to enhance readability, especially com
 
 `main.rs` includes the core code loop, I/O, error handling on input (e.g., making sure that incompatible interaction potentials and root-finders are not used together), constants and imports, enums for controlling various code options, and the data structures `Vector` and `Vector4`.
 
+## Input
+
+`input.rs` handles the processing of the toml-format input file and creates the Material and Particle array.
+
+## Output
+
+`output.rs` includes the routines for creating output files, processing particles to produce, e.g., sputtered energy distributions, and printing the processed particle data to file.
+
 ## Particle
 
 `particle.rs` includes the `Particle` struct, used for tracking ions and atoms in the code. Functions for rotation, advancement in space, and refraction of particles at material surfaces are also included.
