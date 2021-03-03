@@ -30,9 +30,9 @@ RustBCA is structured, wherever possible, to enhance readability, especially com
 
 `material.rs` contains the `Material` struct and associated functions. Material includes methods for determining the electronic stopping power, pulling information from the mesh, and determining whether points are inside or outside of the material.
 
-## Mesh
+## Geometry
 
-`mesh.rs` contains the `Mesh2D` struct and associated data structures and functions for handling inhomogeneous composition of materials.
+`geometry.rs` contains the `Geometry` and `GeometryElement` traits and the `Mesh0D`, `Mesh1D`, and `Mesh2D` structs and associated data structures and functions for handling inhomogeneous composition of materials.
 
 ## BCA
 
@@ -44,4 +44,8 @@ RustBCA is structured, wherever possible, to enhance readability, especially com
 
 ## Tests
 
-`tests.rs` contains all testing routines, including both unit tests and integration tests. Writing tests for rustbca is a work in progress. Currently, the code checks that momentum is conserved during an entire BCA step, that the numerical quadratures agree with one another, that the distance of closest approach algorithms agree with one another, and that the mesh correctly handles distances and inside/outside checks on the mesh.
+`tests.rs` contains all testing routines, including both unit tests and integration tests. Writing tests for rustbca is a work in progress. Currently, the code checks that momentum is conserved during an entire BCA step, that the numerical quadratures agree with one another, that the distance of closest approach algorithms agree with one another, and that the geometry correctly handles distances and inside/outside checks on the various geometry types.
+
+## Enums, Consts, Structs
+
+These hold simulation-wide enums, constants, and structs (such as Vector).
