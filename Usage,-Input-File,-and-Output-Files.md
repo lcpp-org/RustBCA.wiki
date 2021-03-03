@@ -1,6 +1,6 @@
-RustBCA is configured through a TOML-format input file, input.toml. An example input file is located at the bottom of each of the example pages: [2D Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-2D-Geometry), [Layered Targets](https://github.com/lcpp-org/RustBCA/wiki/Example:-Layered-Targets), [Distributions](https://github.com/lcpp-org/RustBCA/wiki/Example:-Distributions), and [Multiple Interaction Potentials](https://github.com/lcpp-org/RustBCA/wiki/Example:-Multiple-Interaction-Potentials), as well as some additional examples in the repository under `rustbca/examples/`. The code can be run from the command line by simply calling `./rustbca` on UNIX systems or `rustBCA.exe` on Windows; alternatively, one can run the code through cargo using `cargo run --release`, or to run with optional features, `cargo run --release --features cpr_rootfinder,hdf5_input`.
+RustBCA is configured through a TOML-format input file, input.toml. An example input file is located at the bottom of each of the example pages: [2D Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-2D-Geometry), [Layered Targets](https://github.com/lcpp-org/RustBCA/wiki/Example:-Layered-Targets), [Distributions](https://github.com/lcpp-org/RustBCA/wiki/Example:-Distributions), and [Multiple Interaction Potentials](https://github.com/lcpp-org/RustBCA/wiki/Example:-Multiple-Interaction-Potentials), as well as some additional examples in the repository under `rustbca/examples/`. The code can be run from the command line by simply calling `./rustbca` on UNIX systems or `rustBCA.exe` on Windows; in this case, RustBCA will default to `input.toml` as the input file. Alternatively, one can run the code through cargo using `cargo run --release`, or to run with optional features, `cargo run --release --features cpr_rootfinder,hdf5_input,distributions`.
 
-RustBCA accepts up to two command line argument that allows the user to specify an input file named something other than `input.toml` and specify the geometry. If one gives RustBCA no command line arguments, it assumes a 2D Mesh input file and uses `input.toml`. One command line argument lets the user specify the input file: `./RustBCA input_file.toml`. Using two command line arguments allows the user to specify both the input file and the geometry type (current options: 0D, 1D, or 2D meshes): `./RustBCA 1D input_file_1D.toml`.
+RustBCA accepts up to two command line arguments that allow the user to specify an input file named something other than `input.toml` and to specify the type of geometry. If one gives RustBCA no command line arguments, it assumes a 2D Mesh input file and uses `input.toml`. One command line argument lets the user specify the input file: `./RustBCA input_file.toml`. Using two command line arguments allows the user to specify both the input file and the geometry type (current options: 0D, 1D, or 2D meshes): `./RustBCA 1D input_file_1D.toml`.
 
 # Input File
 
@@ -37,6 +37,8 @@ RustBCA accepts up to two command line argument that allows the user to specify 
   * `"GASEOUS"`: Gaseous: exponentially distributed mean-free-path 
 
     <img src="https://raw.githubusercontent.com/lcpp-org/RustBCA/master/docs/interactions/klf_2020-09-21_10-15_yASYjJ.600.png" alt="exponentially distributed mean-free-path" width="300"/>
+
+  * `"THRESHOLD{density = (float)}"`: Exponentially distributed mean-free-path for geometry elements with a total number density less than the threshold density, constant mean-free-path otherwise; allows for the simulation of targets with some gaseous and some solid geometry elements.
 
 * **interaction_potential** NXN array(enum), where N is the number of distinct interactions: atomic interaction potential. Recommended: Kr-C
 
@@ -155,9 +157,7 @@ Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
 * **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
 
-
-
-### 2D Mesh in rustbca
+#### 2D Mesh in rustbca
 
 ![Example mesh in rustbca](https://github.com/lcpp-org/RustBCA/blob/master/docs/input/mesh.png)
 
