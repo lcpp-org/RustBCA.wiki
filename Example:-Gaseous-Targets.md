@@ -14,6 +14,6 @@ Note that two species of lithium are used - one, for the gas layer, has 0 bulk a
 
 The input file (Mesh1D format) for this simulation is located below:
 
-[lithium_vapor_sheild.toml](https://github.com/lcpp-org/RustBCA/blob/master/examples/lithium_vapor_shield.toml)
+[lithium_vapor_shield.toml](https://github.com/lcpp-org/RustBCA/blob/master/examples/lithium_vapor_shield.toml)
 
 To run this input file, run `cargo run 1D --release examples/lithium_vapor_shield.toml` in the rustbca directory.
