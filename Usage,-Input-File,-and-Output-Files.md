@@ -1,6 +1,6 @@
 rustbca is configured through a TOML-format input file, input.toml. An example input file is located at the bottom of each of the example pages: [2D Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-2D-Geometry), [Layered Targets](https://github.com/lcpp-org/RustBCA/wiki/Example:-Layered-Targets), and [Multiple Interaction Potentials](https://github.com/lcpp-org/RustBCA/wiki/Example:-Multiple-Interaction-Potentials), as well as in the repository under `rustbca/examples/`. The code can be run from the command line by simply calling `./rustbca` on UNIX systems or `rustBCA.exe` on Windows; alternatively, one can run the code through cargo using `cargo run --release`, or to run with optional features, `cargo run --release --features cpr_rootfinder,hdf5_input`.
 
-rustBCA accepts a single command line argument that allows the user to specify an input file named something other than `input.toml`. For example, one can run `./rustbca helium_on_tungsten.toml`, or `./rustbca examples/boron_nitride.toml`.
+RustBCA accepts up to two command line argument that allows the user to specify an input file named something other than `input.toml` and specify the geometry. If one gives RustBCA no command line arguments, it assumes a 2D Mesh input file and uses `input.toml`. One command line argument lets the user specify the input file: `./RustBCA input_file.toml`. Using two command line arguments allows the user to specify both the input file and the geometry type (current options: 0D, 1D, or 2D meshes): `./RustBCA 1D input_file_1D.toml`.
 
 # Input File
 
@@ -126,7 +126,26 @@ The bulk binding energy is the average energy required to remove a material atom
 * **dir** (list((float, float, float)): Initial x-, y-, and z-direction of incident ions. **Note: x-direction cannot be equal to zero or exactly equal to 1.0 to avoid gimbal lock**
 * **particle_input_filename** (string): name of HDF5 input file (optional)
 
-## Mesh2D Input
+## Geometry Input
+
+### Mesh0D
+
+Mesh 0D is a homogeneous target that begins at x = 0 with infinite width in y and z and infinite depth in x. For Mesh0D, the energy barrier thickness is set automatically.
+
+* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
+* **electronic_stopping_correction_factor** (float): correction factor for electronic stopping. Default 1.0
+* **densities** (list(float)): number densities for each species in material_parameters that make up the homogeneous target.
+
+### Mesh1D
+
+Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y and z and finite depth in x. For Mesh1D, the energy barrier thickness is set automatically.
+
+* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
+* **electronic_stopping_correction_factors** (list(float)): correction factor for electronic stopping in each layer. Default 1.0
+* **layer_thicknesses** (list(float)): list of the thicknesses of each layer. The top layer starts at x = 0.
+* **densities** (list(list(float))): number densities in `1/length_unit^3` for each each species in `[material_parameters]` for each layer.
+
+### Mesh2D
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
@@ -135,6 +154,8 @@ The bulk binding energy is the average energy required to remove a material atom
 * **material_boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material. These should be exactly the outermost boundary of the set of triangles, or there may be unexpected behavior; currently the code panics and aborts if a point is inside the material boundary but not inside any triangle.
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
 * **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
+
+
 
 ### 2D Mesh in rustbca
 
