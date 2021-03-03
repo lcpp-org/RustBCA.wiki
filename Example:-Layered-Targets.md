@@ -20,6 +20,10 @@ The input file(s) for this simulation is located below:
 
 [layered_geometry_1D.toml](https://github.com/lcpp-org/RustBCA/blob/master/examples/layered_geometry_1D.toml)
 
-To run this input file, run `cargo run --release examples/layered_geometry.toml` or `cargo run --release 1D examples/layered_geometry_1D.toml` in the rustbca directory.
+To run this input file, run the 2D version:
+`cargo run --release examples/layered_geometry.toml`
+
+Or run the 1D version:
+`cargo run --release 1D examples/layered_geometry_1D.toml` in the rustbca directory.
 
 [1] J. Drobny, et al. JNM (2017)
