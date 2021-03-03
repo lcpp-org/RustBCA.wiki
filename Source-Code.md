@@ -12,7 +12,7 @@ RustBCA is structured, wherever possible, to enhance readability, especially com
 
 ## Main
 
-`main.rs` includes the core code loop, I/O, error handling on input (e.g., making sure that incompatible interaction potentials and root-finders are not used together), constants and imports, enums for controlling various code options, and the data structures `Vector` and `Vector4`.
+`main.rs` includes the core code loop.
 
 ## Input
 
