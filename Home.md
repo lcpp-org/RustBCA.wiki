@@ -19,8 +19,8 @@ Sputtering yields for various ions on silicon show how RustBCA performs well com
 # Features
 
 * Ion-solid interactions for all combinations of incident ion and target species
-* 2D geometry with triangular-mesh-based inhomogeneous composition
-* Amorphous solid/liquid and gaseous targets
+* 0D (infinite, homogeneous target), 1D (finite depth layered target), and 2D geometry (triangular-mesh-based inhomogeneous composition)
+* Amorphous solid/liquid and gaseous targets, including targets with both gaseous and liquid elements
 * Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition forms; Includes Biersack-Varelas interpolation to extend electronic stopping validity up to ~1 GeV/nucleon
 * Biersack-Haggmark high-energy free-flight paths to greatly speed up high-energy simulations by neglecting very small angle scattering
 * Includes Kr-C, ZBL, Lenz-Jensen, and Moliere screened-Coulomb potentials; Includes Lennard-Jones 12-6, Lennard-Jones 6.5-6, and Morse attractive-repulsive interaction potentials
@@ -32,6 +32,7 @@ Sputtering yields for various ions on silicon show how RustBCA performs well com
 * User-friendly error messages pinpoint the cause of errors and suggest fixes to the user
 * Output of energies and directions of emitted particles (reflected ions and sputtered atoms)
 * Output of final positions of implanted ions
-* Output of full trajectory tracking for incident ions and target atoms
+* Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements
+* Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
 
 ![Trajectories of helium ions on titanium.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/he_ti.png)
