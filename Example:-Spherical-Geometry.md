@@ -9,6 +9,11 @@ Note that the trajectories exit the sphere from all directions, as opposed to th
 
 ![Trajectories of hydrogen on a boron nitride spherical dust grain.](https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/spherical_geometry.png)
 
+
+In the figure below, red spheres are reflected hydrogen atoms, grey spheres are sputtered boron or nitrogen, and black spheres are deposited hydrogen. It is clear that most sputtered atoms happen at or near the point of beam impact. Reflection/transmission is biased towards the opposite side of the sphere from the impact point.
+
+![Reflected, sputtered, and deposited ions/atoms in a spherical boron nitride dust grain.](https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/spherical_geometry.png)
+
 # Input file
 
 The input file for this simulation is located below:
