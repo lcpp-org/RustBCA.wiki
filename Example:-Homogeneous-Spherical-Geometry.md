@@ -1,0 +1,20 @@
+# Boron Nitride Spherical Dust Grain
+
+RustBCA includes a homogeneous spherical target option. One can use this as such: `./rustBCA SPHERE input_file_spherical.toml`. This example reproduces the boron nitride 2D geometry case but in 3D. Due to the homoegeneous spherical geometry being mathematically defined as opposed to mesh-based, this case runs faster than [Example: 2D Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-2D-Geometry).
+
+Run the example using:
+`cargo run --release SPHERE examples/boron_nitride_sphere.toml`
+
+Note that the trajectories exit the sphere from all directions, as opposed to the 2D geometry case which is effectively an infinite cylinder.
+
+![Trajectories of hydrogen on a boron nitride spherical dust grain.](https://github.com/lcpp-org/RustBCA/blob/spherical_geometry/docs/spherical_geometry/spherical_geometry.png)
+
+# Input file
+
+The input file for this simulation is located below:
+
+[boron_nitride_sphere.toml](https://github.com/lcpp-org/RustBCA/blob/master/examples/boron_nitride_sphere.toml)
+
+To run this input file, run `cargo run --release examples/boron_nitride_sphere.toml` in the rustbca directory.
+
+
