@@ -5,7 +5,7 @@ RustBCA includes a homogeneous spherical target option. One can use this as such
 Run the example using:
 `cargo run --release SPHERE examples/boron_nitride_sphere.toml`
 
-Note that the trajectories exit the sphere from all directions, as opposed to the 2D geometry case which is effectively an infinite cylinder.
+Note that the trajectories exit the sphere from all directions, as opposed to the 2D geometry case which is effectively an infinite cylinder. Sputtered atoms leave star markers when they leave. A backreflected sputtered atom that did not have sufficient energy to leave the surface binding energy barrier is visible near the bottom of the sphere.
 
 ![Trajectories of hydrogen on a boron nitride spherical dust grain.](https://github.com/lcpp-org/RustBCA/blob/spherical_geometry/docs/spherical_geometry/spherical_geometry.png)
 
