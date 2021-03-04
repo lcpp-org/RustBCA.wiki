@@ -131,6 +131,15 @@ The bulk binding energy is the average energy required to remove a material atom
 
 ## Geometry Input
 
+### Sphere
+
+Sphere is a homoegeneous spherical target with a user-defined radius with a center at the origin. For Sphere, the energy barrier thickness is set automatically.
+
+* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
+* **electronic_stopping_correction_factor** (float): correction factor for electronic stopping. Default 1.0
+* **densities** (list(float)): number densities for each species in material_parameters that make up the homogeneous target.
+* **radius** (float): the sphere's radius.
+
 ### Mesh0D
 
 Mesh 0D is a homogeneous target that begins at x = 0 with infinite width in y and z and infinite depth in x. For Mesh0D, the energy barrier thickness is set automatically.
