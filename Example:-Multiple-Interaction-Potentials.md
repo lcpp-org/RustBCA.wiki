@@ -37,4 +37,4 @@ Distances of closest approach through a Lennard-Jones 6.5-6 potential. Epsilon i
 
 [multiple_interaction_potentials.toml](https://github.com/lcpp-org/RustBCA/blob/master/examples/multiple_interaction_potentials.toml)
 
-To run this input file, run `cargo run --release examples/multiple_interaction_potentials.toml` in the rustbca directory.
+To run this input file, run `cargo run --release --features cpr_rootfinder_netlib  examples/multiple_interaction_potentials.toml` in the rustbca directory.
