@@ -7,7 +7,7 @@ Run the example using:
 
 Note that the trajectories exit the sphere from all directions, as opposed to the 2D geometry case which is effectively an infinite cylinder. Sputtered atoms leave star markers when they leave. A backreflected sputtered atom that did not have sufficient energy to leave the surface binding energy barrier is visible near the bottom of the sphere.
 
-![Trajectories of hydrogen on a boron nitride spherical dust grain.](https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/spherical_geometry.png)
+![Trajectories of hydrogen on a boron nitride spherical dust grain.](https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/mayavi_sphere.png)
 
 
 In the figure below, red spheres are reflected hydrogen atoms, grey spheres are sputtered boron or nitrogen, and black spheres are deposited hydrogen. It is clear that most sputtered atoms happen at or near the point of beam impact. Reflection/transmission is biased towards the opposite side of the sphere from the impact point.
