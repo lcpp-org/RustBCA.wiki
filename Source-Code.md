@@ -12,7 +12,7 @@ RustBCA is structured, wherever possible, to enhance readability, especially com
 
 ## Main
 
-`main.rs` includes the core code loop.
+`main.rs` includes the core code loop, including the core physics loop. `main()` contains the geometry match arms that take command line input.
 
 ## Input
 
@@ -33,6 +33,10 @@ RustBCA is structured, wherever possible, to enhance readability, especially com
 ## Geometry
 
 `geometry.rs` contains the `Geometry` and `GeometryElement` traits and the `Mesh0D`, `Mesh1D`, and `Mesh2D` structs and associated data structures and functions for handling inhomogeneous composition of materials.
+
+## Sphere
+
+`sphere.rs` contains the implementation of the `Geometry` trait for the Sphere geometry type.
 
 ## BCA
 
