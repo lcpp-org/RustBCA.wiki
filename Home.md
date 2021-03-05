@@ -8,6 +8,10 @@ BCA codes are valid for incident ion energies between approximately 10 eV to sev
 
 Sputtering yields for various ions on silicon show how RustBCA performs well compared to both F-TRIDYN and experimental data compiled by Wittmaack (2004). Comparison to SRIM shows how that code exhibits anomalous light ion sputtering. Comparison to Yamamura for varying values of the free parameter Q show that it underestimates sputtering yields for high ion-target mass ratios. Reflection coefficients are also shown, but near-zero for M1 > M2.
 
+![Spherical geometry example - hydrogen on boron nitride dust grain.](https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/sphere_trajectories_2.png)
+
+RustBCA has multiple geometry types, including spherical geometries. In the above example, a boron nitride dust grain is exposed to a hydrogen beam.
+
 ![Reflection coefficient of helium on neon.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/reflection.png)
 
 +Close and Yarwood (1967)
