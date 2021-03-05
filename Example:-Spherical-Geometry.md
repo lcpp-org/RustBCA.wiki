@@ -5,11 +5,11 @@ RustBCA includes a homogeneous spherical target option. One can use this as such
 Run the example using:
 `cargo run --release SPHERE examples/boron_nitride_sphere.toml`
 
-Note that the trajectories exit the sphere from all directions, as opposed to the 2D geometry case which is effectively an infinite cylinder. Sputtered atoms leave star markers when they leave. A backreflected sputtered atom that did not have sufficient energy to leave the surface binding energy barrier is visible near the bottom of the sphere.
+In the figure below, trajectories of hydrogen (medium blue) in a boron nitride dust grain can be seen. In the upper right of the image, a backreflected hydrogen ion can be seen - that is, it did not have sufficient energy to escape the local surface binding potential, so it was trapped on the surface. Sputtered atoms can be seen exiting the sphere.
 
 <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/sphere_trajectories_2.png" alt="Spherical geometry example - hydrogen on boron nitride dust grain." width="500"/>
 
-In the figure below, red spheres are reflected hydrogen atoms, grey spheres are sputtered boron or nitrogen, and black spheres are deposited hydrogen. The particle data is shown only for y > 0. The red traces are hydrogen trajectories in the boron nitride dust grain. It is clear that most sputtered atoms happen at or near the point of beam impact. Reflection/transmission is biased towards the opposite side of the sphere from the impact point. 
+Note that the trajectories exit the sphere from all directions, as opposed to the 2D geometry case which is effectively an infinite cylinder. Sputtered atoms leave star markers when they leave. A backreflected sputtered atom that did not have sufficient energy to leave the surface binding energy barrier is visible near the bottom of the sphere.
 
 ![Reflected, sputtered, and deposited ions/atoms in a spherical boron nitride dust grain.](https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/spherical_geometry.png)
 
