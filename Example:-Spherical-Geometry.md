@@ -9,7 +9,7 @@ In the figure below, trajectories of hydrogen (medium blue) in a boron nitride d
 
 <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/sphere_trajectories_2.png" alt="Spherical geometry example - hydrogen on boron nitride dust grain." width="500"/>
 
-Note that the trajectories exit the sphere from all directions, as opposed to the 2D geometry case which is effectively an infinite cylinder. Sputtered atoms leave star markers when they leave. A backreflected sputtered atom that did not have sufficient energy to leave the surface binding energy barrier is visible near the bottom of the sphere.
+Note that the trajectories exit the sphere from all directions, as opposed to the 2D geometry case which is effectively an infinite cylinder.
 
 ![Reflected, sputtered, and deposited ions/atoms in a spherical boron nitride dust grain.](https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/spherical_geometry.png)
 
