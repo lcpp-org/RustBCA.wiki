@@ -4,7 +4,7 @@ RustBCA accepts up to two command line arguments that allow the user to specify 
 
 # Input File
 
-****NOTE**: When writing floats, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points as valid floating point numbers. E.g., you must use `10.0` instead of `10.` when writing input files by hand. This is not an issue when writing input files with the toml Python library, so long as the specific numpy encoder is used (one must install toml from source to use the numpy encoder, as it is not available on the PyPi version).** 
+****NOTE**: When writing floats by hand, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points as valid floating point numbers. E.g., you must use `10.0` instead of `10.` when writing input files by hand. This is not an issue when writing input files with the toml Python library, so long as the specific numpy encoder is used (one must install toml from source to use the numpy encoder, as it is not available on the PyPi version at time of writing).** 
 
 ## Options
 
@@ -150,7 +150,7 @@ Mesh 0D is a homogeneous target that begins at x = 0 with infinite width in y an
 
 ### Mesh1D
 
-Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y and z and finite depth in x. For Mesh1D, the energy barrier thickness is set automatically.
+Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y and z and finite depth in x. For Mesh1D, the energy barrier thickness is set automatically. User provides individual layer thicknesses; the maximum depth is the sum of all the layer thicknesses.
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
 * **electronic_stopping_correction_factors** (list(float)): correction factor for electronic stopping in each layer. Default 1.0
@@ -171,7 +171,7 @@ Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y
 
 ![Example mesh in rustbca](https://github.com/lcpp-org/RustBCA/blob/master/docs/input/mesh.png)
 
-The geometry in rustbca is modeled as a series of triangles, each of which has its own composition. Additionally, the total material boundary must be defined, since rustbca cannot build that surface automatically. Once a particle leaves the simulation boundary, it is considered sputtered or reflected as appropriate.
+The Mesh2D geometry in rustbca is modeled as a series of triangles, each of which has its own composition. Additionally, the total material boundary must be defined, since rustbca cannot build that surface automatically from the triangles alone. Once a particle leaves the simulation boundary, it is considered sputtered or reflected as appropriate.
 
 ## Output Files
 
