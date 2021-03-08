@@ -1,4 +1,4 @@
-# rustBCA
+# RustBCA
 
 A Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust!
 
