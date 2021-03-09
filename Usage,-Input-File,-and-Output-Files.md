@@ -91,8 +91,8 @@ The following options in the `[options]` block are used to customize histogram o
 
 ## Material Parameters
 
-* **energy_unit** (string): unit of energy quantities in material input section. Can be one of: J, EV, KEV, MEV, or an arbitrary float, e.g. "1e-6"
-* **mass_unit** (string): unit of mass quantities in material input section. Can be one of: AMU, KG, or an arbitrary float, e.g. "1e-6"
+* **energy_unit** (string): unit of energy quantities in material input section. Can be one of: J, EV, KEV, MEV, or an arbitrary float, e.g. "1e-6", for a value in Joules
+* **mass_unit** (string): unit of mass quantities in material input section. Can be one of: AMU, KG, or an arbitrary float, e.g. "1e-6", for a value in kilograms
 * **Eb** (list(float)): Bulk binding energy of each species in the material.
 * **Es** (list(float)): Surface binding energy of each species in the material.
 * **Ec** (list(float)): Cutoff energy for each species in the material; i.e., the energy below which particles are considered stopped. Recommended: 1.0 eV for most species
@@ -115,9 +115,9 @@ The surface binding energy is the interaction energy of a particle with the surf
 The bulk binding energy is the average energy required to remove a material atom from the lattice. In the BCA, it is applied as a one-time energy loss to atoms moved from their original locations in the material.
 
 ## Particle Parameters
-* **length_unit** (string): unit of length quantities in particle input section. Can be one of: ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
-* **energy_unit** (string): unit of energy quantities in particle input section. Can be one of: EV, J, or an arbitrary float, e.g. "1e-6"
-* **mass_unit** (string): unit of mass quantities in particle input section. Can be one of: AMU, KG, or an arbitrary float, e.g. "1e-6"
+* **length_unit** (string): unit of length quantities in particle input section. Can be one of: ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
+* **energy_unit** (string): unit of energy quantities in particle input section. Can be one of: EV, J, or an arbitrary float, e.g. "1e-6", for a value in Joules
+* **mass_unit** (string): unit of mass quantities in particle input section. Can be one of: AMU, KG, or an arbitrary float, e.g. "1e-6", for a value in kilograms
 * **N** (list(int)): number of incident ions to simulate 
 * **m** (list(float)): Atomic mass of incident ions 
 * **Z** (list(int)): Atomic number of incident ions
@@ -135,7 +135,7 @@ The bulk binding energy is the average energy required to remove a material atom
 
 Sphere is a homoegeneous spherical target with a user-defined radius with a center at the origin. For Sphere, the energy barrier thickness is set automatically.
 
-* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
+* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
 * **electronic_stopping_correction_factor** (float): correction factor for electronic stopping. Default 1.0
 * **densities** (list(float)): number densities for each species in material_parameters that make up the homogeneous target.
 * **radius** (float): the sphere's radius.
@@ -144,7 +144,7 @@ Sphere is a homoegeneous spherical target with a user-defined radius with a cent
 
 Mesh 0D is a homogeneous target that begins at x = 0 with infinite width in y and z and infinite depth in x. For Mesh0D, the energy barrier thickness is set automatically.
 
-* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
+* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
 * **electronic_stopping_correction_factor** (float): correction factor for electronic stopping. Default 1.0
 * **densities** (list(float)): number densities for each species in material_parameters that make up the homogeneous target.
 
@@ -152,14 +152,14 @@ Mesh 0D is a homogeneous target that begins at x = 0 with infinite width in y an
 
 Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y and z and finite depth in x. For Mesh1D, the energy barrier thickness is set automatically. User provides individual layer thicknesses; the maximum depth is the sum of all the layer thicknesses.
 
-* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
+* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
 * **electronic_stopping_correction_factors** (list(float)): correction factor for electronic stopping in each layer. Default 1.0
 * **layer_thicknesses** (list(float)): list of the thicknesses of each layer. The top layer starts at x = 0.
 * **densities** (list(list(float))): number densities in `1/length_unit^3` for each each species in `[material_parameters]` for each layer.
 
 ### Mesh2D
 
-* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6"
+* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
 * **triangles**: (list((float, float, float, float, float, float))): x1, x2, x3, y1, y2, y3 for each triangle that makes up the mesh. **Note: triangles cannot have any sides of length zero**
 * **densities** (list(list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
