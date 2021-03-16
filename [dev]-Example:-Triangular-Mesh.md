@@ -1,4 +1,4 @@
-#Triangular Meshes for Homogeneous Composition, Complex Objects
+# Triangular Meshes for Homogeneous Composition, Complex Objects
 
 Using [parry3d](https://parry.rs), RustBCA has an experimental feature to use full 3D triangular meshes. These are currently limited to homogeneous, single-mesh targets, but compound objects and inhomogeneity are planned features for triangular meshes.
 
