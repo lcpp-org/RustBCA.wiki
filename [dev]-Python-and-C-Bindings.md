@@ -1,0 +1,51 @@
+RustBCA currently features an experimental set of functions with C and Python bindings for calling BCA routines in-memory from other codes.
+
+# Python Bindings
+
+First, the Python bindings require the following Python3 modules to be installed:
+* `setuptools_rust`
+* `testresources`
+And the Rust compiler, `rustc`, must be available on your system PATH.
+
+Running:
+`python3 setup.py install`
+
+Will compile RustBCA as a library, construct the Python bindings, and build a python module, libRustBCA.pybca, that can be immediately imported into any Python script:
+
+```
+import numpy as np
+import matplotlib.pyplot as plt
+from libRustBCA.pybca import simple_bca_py, simple_bca_list_py
+
+...
+
+particles_out = simple_bca_py(x, y, z, ux, uy, uz, E, Z1, M1, Ec1, Es1, Z2, M2, Ec2, Es2, n2, Eb2)
+```
+
+# C++ Bindings
+
+C bindings are also provided by libRustBCA. Building libRustBCA with:
+`cargo build --release --lib`
+
+Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings. Using RustBCA's library is as simple as:
+
+Build with:
+`g++ RustBCA.c liblibRustBCA.so -I/usr/include/python3.8 -lpython3.8`
+
+`RustBCA.c`
+```
+#include "RustBCA.h"
+#include <iostream>
+#include <vector>
+
+int main() {
+  OutputBCA output;
+
+  output = simple_bca_c(0., 0., 0., 0.5, 0.5, 0.00, 2000.0, 2.0, 4.0, 1.0, 0.0, 74.0, 184.0, 1.0, 8.79, 0.06306, 0.0);
+
+  std::cout << output.len;
+  std::cout << output.particles[1][0];
+
+  return 0.;
+}
+```
