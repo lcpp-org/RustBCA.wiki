@@ -27,9 +27,9 @@ particles_out = simple_bca_py(x, y, z, ux, uy, uz, E, Z1, M1, Ec1, Es1, Z2, M2, 
 C bindings are also provided by libRustBCA. Building libRustBCA with:
 `cargo build --release --lib`
 
-Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings. Using RustBCA's library is as simple as:
+Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings.
 
-First, ensure you have updated Python libraries (on linux: `apt-get install python3-dev`). Then, make sure the RustBCA shared library is accessible to g++. Then, build with:
+To use RustBCA's libraries, first, ensure you have updated Python libraries (on linux: `apt-get install python3-dev`). Then, make sure the RustBCA shared library is accessible to g++. Then, build with:
 `g++ RustBCA.c liblibRustBCA.so -I/usr/include/python3.8 -lpython3.8`
 
 `RustBCA.c`
