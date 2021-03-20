@@ -24,7 +24,7 @@ particles_out = simple_bca_py(x, y, z, ux, uy, uz, E, Z1, M1, Ec1, Es1, Z2, M2, 
 
 # C++ Bindings
 
-C bindings are also provided by libRustBCA. Building libRustBCA with:
+C++ bindings are also provided by libRustBCA. Pure C bindings can be provided with `cbindgen`, but the `RustBCA.h` file automatically generated frmo `cbindgen` needs to manually have the math constants added, as those don't transliterate directly between Rust and C. Building libRustBCA with:
 `cargo build --release --lib`
 
 Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings.
