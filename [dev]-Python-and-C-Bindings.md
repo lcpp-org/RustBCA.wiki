@@ -29,7 +29,7 @@ C bindings are also provided by libRustBCA. Building libRustBCA with:
 
 Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings. Using RustBCA's library is as simple as:
 
-Build with:
+First, ensure you have updated Python libraries (on linux: `apt-get install python3-dev`). Then, make sure the RustBCA shared library is accessible to g++. Then, build with:
 `g++ RustBCA.c liblibRustBCA.so -I/usr/include/python3.8 -lpython3.8`
 
 `RustBCA.c`
