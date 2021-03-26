@@ -50,8 +50,7 @@ int main() {
 }
 ```
 
-The output of OutputBCA is these parameters
+The output of OutputBCA is these parameters:
 ```
 Z, M, E, x, y, z, ux, uy, uz
-
 ```
