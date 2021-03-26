@@ -49,3 +49,9 @@ int main() {
   return 0.;
 }
 ```
+
+The output of OutputBCA is these parameters
+```
+Z, M, E, x, y, z, ux, uy, uz
+
+```
