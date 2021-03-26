@@ -52,5 +52,6 @@ int main() {
 
 The output of OutputBCA is these parameters:
 ```
-Z, M, E, x, y, z, ux, uy, uz
+len: number of particles in OutputBCA
+Z, M, E, x, y, z, ux, uy, uz: atomic number, atomic mass (amu) energy (eV), position (angstrom), direction
 ```
