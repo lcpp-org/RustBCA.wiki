@@ -23,19 +23,19 @@ particles_out = simple_bca_py(x, y, z, ux, uy, uz, E, Z1, M1, Ec1, Es1, Z2, M2, 
 
 # Parameters
 
-x, y, z: starting position in angstroms (Recommended: 0, 0, 0)
-ux, uy, uz: initial direction
-E: energy in eV
-Z1: atomic number of incident ion
-M1: atomic mass of incident ion (amu)
-Ec1: cutoff energy of incident ion (eV)
-Es1: surface binding energy of incident ion (eV)
-Z2: atomic number of material
-M2: atomic mass of material (amu)
-Ec2: cutoff energy of material (eV)
-Es2: surface binding energy of material (eV)
-n2: number density of material (1/angstrom^3)
-Eb2: bulk binding energy of material (eV)
+ - x, y, z: starting position in angstroms (Recommended: 0, 0, 0)
+ - ux, uy, uz: initial direction
+ - E: energy in eV
+ - Z1: atomic number of incident ion
+ - M1: atomic mass of incident ion (amu)
+ - Ec1: cutoff energy of incident ion (eV)
+ - Es1: surface binding energy of incident ion (eV)
+ - Z2: atomic number of material
+ - M2: atomic mass of material (amu)
+ - Ec2: cutoff energy of material (eV)
+ - Es2: surface binding energy of material (eV)
+ - n2: number density of material (1/angstrom^3)
+ - Eb2: bulk binding energy of material (eV)
 
 # C++ Bindings
 
