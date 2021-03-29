@@ -56,10 +56,30 @@ To use RustBCA's libraries, first, ensure you have updated Python libraries (on 
 int main() {
   OutputBCA output;
 
+  double velocities[2][3] = {{5000.0, 0.1, 0.0}, {5000.0, 0.1, 0.0}};
+
+  InputSimpleBCA input = {
+      2,
+      velocities,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      74.0,
+      184.0,
+      0.06306,
+      1.0,
+      8.79,
+      0.0
+    };
+
   output = simple_bca_c(0., 0., 0., 0.5, 0.5, 0.00, 2000.0, 2.0, 4.0, 1.0, 0.0, 74.0, 184.0, 1.0, 8.79, 0.06306, 0.0);
 
-  std::cout << output.len;
+  output = simple_bca_list_c(input);
+
+  std::cout << output.particles[0][0];
   std::cout << output.particles[1][0];
+  std::cout << output.particles[2][0];
 
   return 0.;
 }
