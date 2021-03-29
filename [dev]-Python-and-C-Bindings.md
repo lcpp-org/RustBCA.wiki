@@ -21,7 +21,7 @@ from libRustBCA.pybca import simple_bca_py, simple_bca_list_py
 particles_out = simple_bca_py(x, y, z, ux, uy, uz, E, Z1, M1, Ec1, Es1, Z2, M2, Ec2, Es2, n2, Eb2)
 ```
 
-# Parameters
+# Parameters for Simple BCA (Py and C)
 
  - x, y, z: starting position in angstroms (Recommended: 0, 0, 0)
  - ux, uy, uz: initial direction
@@ -64,6 +64,32 @@ int main() {
   return 0.;
 }
 ```
+
+## InputSimpleBCA
+
+Input simple BCA is a struct for passing data from a PIC to RustBCA. It has the following structure:
+
+```
+struct InputSimpleBCA {
+  uintptr_t len;
+  // vx vy vz [m/s]
+  double (*velocities)[3];
+  double Z1;
+  double m1;
+  double Ec1;
+  double Es1;
+  double Z2;
+  double m2;
+  double n2;
+  double Ec2;
+  double Es2;
+  double Eb2;
+};
+```
+
+Where `len` is the number of particles, `velocities` is a list of incident ion velocities, and the material and ion parameters are as stated previously.
+
+## OutputBCA
 
 The output of OutputBCA is these parameters:
 ```
