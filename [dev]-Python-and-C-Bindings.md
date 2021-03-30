@@ -47,6 +47,51 @@ Creates the appropriate shared object library, in this case `liblibRustBCA.so`, 
 To use RustBCA's libraries, first, ensure you have updated Python libraries (on linux: `apt-get install python3-dev`). Then, make sure the RustBCA shared library is accessible to g++. Then, build with:
 `g++ RustBCA.c liblibRustBCA.so -I/usr/include/python3.8 -lpython3.8`
 
+## InputSimpleBCA
+
+Input simple BCA is a struct for passing data from a PIC to RustBCA. It has the following structure:
+
+```
+struct InputSimpleBCA {
+  uintptr_t len;
+  // vx vy vz [m/s]
+  double (*velocities)[3];
+  // atomic number of incident ion(s)
+  double Z1;
+  // atomic mass of incident ion(s) [AMU]
+  double m1;
+  // cutoff energy of incident ion(s) [eV]
+  double Ec1;
+  // surface binding energy of incident ion(s) [eV]
+  double Es1;
+  // atomic number of target
+  double Z2;
+  // atomic mass of target [amu]
+  double m2;
+  // number density of target [1/angstrom^3]
+  double n2;
+  // cutoff energy of target [eV]
+  double Ec2;
+  // surface binding energy of target [eV]
+  double Es2;
+  // bulk binding energy of target [eV]
+  double Eb2;
+};
+```
+
+Where `len` is the number of particles, `velocities` is a list of incident ion velocities, and the material and ion parameters are as stated previously.
+
+## OutputBCA
+
+The output of OutputBCA is these parameters:
+```
+len: number of particles in OutputBCA
+Z, M, E, x, y, z, ux, uy, uz: atomic number, atomic mass (amu) energy (eV), position (angstrom), direction
+```
+
+
+# Example of C++ Bindings in Use
+
 `RustBCA.c`
 ```
 #include "RustBCA.h"
@@ -56,7 +101,7 @@ To use RustBCA's libraries, first, ensure you have updated Python libraries (on 
 int main() {
   OutputBCA output;
 
-  double velocities[2][3] = {{5000.0, 0.1, 0.0}, {5000.0, 0.1, 0.0}};
+  double velocities[2][3] = {{500000.0, 0.1, 0.0}, {500000.0, 0.1, 0.0}};
 
   InputSimpleBCA input = {
       2,
@@ -73,46 +118,27 @@ int main() {
       0.0
     };
 
-  output = simple_bca_c(0., 0., 0., 0.5, 0.5, 0.00, 2000.0, 2.0, 4.0, 1.0, 0.0, 74.0, 184.0, 1.0, 8.79, 0.06306, 0.0);
+  //output = simple_bca_c(0., 0., 0., 0.5, 0.5, 0.00, 2000.0, 2.0, 4.0, 1.0, 0.0, 74.0, 184.0, 1.0, 8.79, 0.06306, 0.0);
 
   output = simple_bca_list_c(input);
 
+  std::cout << "Particle 1 Z: ";
   std::cout << output.particles[0][0];
+  std::cout << std::endl;
+
+  std::cout << "Particle 1 E [eV]: ";
+  std::cout << output.particles[0][2];
+  std::cout << std::endl;
+
+  std::cout << "Particle 2 Z: ";
   std::cout << output.particles[1][0];
-  std::cout << output.particles[2][0];
+  std::cout << std::endl;
+
+  std::cout << "Particle 2 E [eV]: ";
+  std::cout << output.particles[1][2];
+  std::cout << std::endl;
+
 
   return 0.;
 }
-```
-
-## InputSimpleBCA
-
-Input simple BCA is a struct for passing data from a PIC to RustBCA. It has the following structure:
-
-```
-struct InputSimpleBCA {
-  uintptr_t len;
-  // vx vy vz [m/s]
-  double (*velocities)[3];
-  double Z1;
-  double m1;
-  double Ec1;
-  double Es1;
-  double Z2;
-  double m2;
-  double n2;
-  double Ec2;
-  double Es2;
-  double Eb2;
-};
-```
-
-Where `len` is the number of particles, `velocities` is a list of incident ion velocities, and the material and ion parameters are as stated previously.
-
-## OutputBCA
-
-The output of OutputBCA is these parameters:
-```
-len: number of particles in OutputBCA
-Z, M, E, x, y, z, ux, uy, uz: atomic number, atomic mass (amu) energy (eV), position (angstrom), direction
 ```
