@@ -31,12 +31,6 @@ Plasma-Material Interactions in the PIC-BCA method. Phenomena modelled include: 
 
 Various formulations of electronic stopping for protons on silicon. Medvedev-Volkov[3] PSTAR[4] Biersack-Varelas[5] Lindhard-Scharff[6]  Bethe[7]. rustbca includes Biersack-Varelas, Lindhard-Scharff, and (not shown) Oen-Robinson electronic stopping. At energies below ~25 keV/nucleon, Lindhard-Scharff or Oen Robinson are the preferred formulations of electronic stopping. At intermediate and higher energies, Biersack-Varelas implements a semi-empirical interpolation between Lindhard-Scharff and Bethe stopping, allowing for rustbca simulations to adequately model incident ion energies up to ~ 1 GeV/nucleon.
 
-## Global coordinates in BCA
-
-![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/global_angles.png)
-
-Coordinate system in the BCA as implemented in rustbca. Alpha, beta, and gamma correspond to the directional cosine angles in the x-, y-, and z-directions respectively.
-
 ## References
 
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_ (1991)
