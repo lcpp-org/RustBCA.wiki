@@ -1,4 +1,6 @@
+<p align="center">
 <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/testlogo.png" alt="RustBCA Logo showing arrows representing an ion beam, a reflected portion, a sputtered beam, and an implanted and eventually transmitted beam on a solid cube exposed to plasma." width="300"/>
+</p>
 
 RustBCA is a Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust!
 
