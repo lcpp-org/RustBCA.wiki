@@ -1,6 +1,6 @@
-# RustBCA
+<img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/testlogo.png" alt="RustBCA Logo showing arrows representing an ion beam, a reflected portion, a sputtered beam, and an implanted and eventually transmitted beam on a solid cube exposed to plasma." width="250"/>
 
-A Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust!
+RustBCA is a Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust!
 
 BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage. rustBCA models the material amorphously, and cannot capture phenomena such as ion channeling. BCA codes are zero-temperature and typically do not include temperature effects. RustBCA has been extensively benchmarked against F-TRIDYN (Drobny et al., 2017), (semi-)empirical formulas such as Yamamura and Bohdansky for sputtering yields, Thomas for reflection coefficients, molecular dynamics simulations, and experimental data (where available).
 
