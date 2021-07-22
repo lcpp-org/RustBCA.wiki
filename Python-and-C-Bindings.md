@@ -79,6 +79,28 @@ struct InputSimpleBCA {
 };
 ```
 
+## InputCompoundBCA
+
+InputCompoundBCA is for multi-component targets, but one species of incident ion. It has the structure:
+```
+struct InputCompoundBCA {
+  uintptr_t len;
+  /// vx, vy, vz
+  double (*velocities)[3];
+  double Z1;
+  double m1;
+  double Ec1;
+  double Es1;
+  uintptr_t num_species_target;
+  double *Z2;
+  double *m2;
+  double *n2;
+  double *Ec2;
+  double *Es2;
+  double *Eb2;
+};
+```
+
 Where `len` is the number of particles, `velocities` is a list of incident ion velocities, and the material and ion parameters are as stated previously.
 
 ## OutputBCA
@@ -102,25 +124,32 @@ int main() {
   OutputBCA output;
 
   double velocities[2][3] = {{500000.0, 0.1, 0.0}, {500000.0, 0.1, 0.0}};
+  double Z[1] = {74.0};
+  double m[1] = {184.0};
+  double n[1] = {0.06306};
+  double Ec[1] = {1.0};
+  double Es[1] = {8.79};
+  double Eb[1] = {0.0};
 
-  InputSimpleBCA input = {
+  InputCompoundBCA input = {
       2,
       velocities,
       1.0,
       1.0,
       1.0,
       1.0,
-      74.0,
-      184.0,
-      0.06306,
-      1.0,
-      8.79,
-      0.0
+      1,
+      Z,
+      m,
+      n,
+      Ec,
+      Es,
+      Eb
     };
 
   //output = simple_bca_c(0., 0., 0., 0.5, 0.5, 0.00, 2000.0, 2.0, 4.0, 1.0, 0.0, 74.0, 184.0, 1.0, 8.79, 0.06306, 0.0);
 
-  output = simple_bca_list_c(input);
+  output = compound_bca_list_c(input);
 
   std::cout << "Particle 1 Z: ";
   std::cout << output.particles[0][0];
