@@ -2,7 +2,7 @@ RustBCA currently features an experimental set of functions with C and Python bi
 
 # Python Bindings
 
-## Note: PyO3 May not build on MacOS.
+## Note: PyO3 May not build correctly on MacOS.
 
 First, the Python bindings require the following Python3 modules to be installed:
 * `setuptools_rust`
