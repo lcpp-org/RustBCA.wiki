@@ -9,6 +9,7 @@ Automatic Dependencies:
 * see [Cargo.toml](https://github.com/lcpp-org/RustBCA/blob/master/Cargo.toml) for a complete list
 
 Optional Dependencies:
+* PyO3
 * HDF5 libraries
 * `rcpr`: https://github.com/drobnyjt/rcpr the CPR and polynomial rootfinder, required for using attractive-repulsive interaction potentials such as Lennard-Jones or Morse, may require the following to be installed, depending on the system:
   * gcc
@@ -42,7 +43,8 @@ Optional Dependencies:
 - `git clone https://github.com/uiri/toml.git`
 - `cd toml`
 - `python3 setup.py install`
-11. Optional: Build RustBCA with optional dependencies, hdf5 and/or rcpr (with your choice of backed: openblas, netlib, or intel-mkl):
+11. Optional: Build RustBCA with optional dependencies: python bindings, hdf5, and/or rcpr (with your choice of backed: openblas, netlib, or intel-mkl):
  - `cargo build --release --features cpr_rootfinder_netlib,hdf5_input`
  - `cargo build --release --features cpr_rootfinder_openblas,hdf5_input`
+ - `cargo build --release --features python`
 12. Optional: `cargo test --features cpr_rootfinder_*` will run all required and optional tests for desired backend *
