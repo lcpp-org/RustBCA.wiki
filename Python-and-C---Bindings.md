@@ -2,6 +2,8 @@ RustBCA currently features an experimental set of functions with C and Python bi
 
 # Python Bindings
 
+## Note: PyO3 May not build on MacOS.
+
 First, the Python bindings require the following Python3 modules to be installed:
 * `setuptools_rust`
 * `testresources`
@@ -45,7 +47,10 @@ C++ bindings are also provided by libRustBCA. Pure C bindings can be provided wi
 Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings.
 
 To use RustBCA's libraries, first, ensure you have updated Python libraries (on linux: `apt-get install python3-dev`). Then, make sure the RustBCA shared library is accessible to g++. Then, build with:
-`g++ RustBCA.c liblibRustBCA.so -I/usr/include/python3.8 -lpython3.8`
+`g++ RustBCA.c`
+
+If you've built with the python bindings (`--features python`), include the python libraries to build:
+`g++ RustBCA.c -I/usr/include/python3.8 -lpython3.8`
 
 ## InputSimpleBCA
 
