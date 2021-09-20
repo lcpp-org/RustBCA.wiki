@@ -1,6 +1,6 @@
 Through a combination of Rust-C/C++ interop and Fortran-C/C++ interop, the RustBCA library can be called from Fortran.
 
-This requires some different handling of the functions, so specific functions for Fortran-Rust coupling have been written, and a Fortran wrapper `rustbca.f90` is included with appropriate interface statements so that RustBCA library functions can be called relatively simply from Fortran codes.
+This requires functions to be handled a little differently, so specific functions for Fortran-Rust coupling have been written, and a Fortran wrapper `rustbca.f90` is included with appropriate interface statements so that RustBCA library functions can be called relatively simply from Fortran codes.
 
 ## Full BCA in Fortran
 
