@@ -1,0 +1,47 @@
+Through a combination of Rust-C/C++ interop and Fortran-C/C++ interop, the RustBCA library can be called from Fortran.
+
+This requires some different handling of the functions, so specific functions for Fortran-Rust coupling have been written, and a Fortran wrapper `rustbca.f90` is included with appropriate interface statements so that RustBCA library functions can be called relatively simply from Fortran codes.
+
+## Full BCA in Fortran
+
+The `compound_bca_list_fortran` function gives nearly complete access to a homogeneous, flat target BCA simulation with two lines of code.
+
+### Arguments
+
+N_ions (integer(c_int)): number of incident ions
+track_recoils (logical(c_bool)): whether to generate recoils or not - turn off to disable sputtering
+ux, uy, uz (real(c_double), dimension(:)): ion direction unit vector
+E1 (real(c_double), dimension(:)): ion energy (eV)
+Z1 (real(c_double), dimension(:)): ion atomic numbers
+m1 (real(c_double), dimension(:)): ion masses (amu)
+Ec1 (real(c_double), dimension(:)): ion cutoff energies (eV)
+Es1 (real(c_double), dimension(:)): ion surface binding energies (eV)
+num_species_target (integer(c_int)): number of target species
+Z2 (real(c_double), dimension(:)): target atomic numbers
+m2 (real(c_double), dimension(:)): target masses (amu)
+Ec2 (real(c_double), dimension(:)): target cutoff energies (eV)
+Es2 (real(c_double), dimension(:)): target surface binding energies (eV)
+Eb2 (real(c_double), dimension(:)): target bulk binding energies (eV)
+n2 (real(c_double), dimension(:)): target number densities (1/Angstrom^3)
+num_emitted_particles (integer(c_int)): **NOTE: OUTPUT** number of emitted particles
+
+### Returns
+
+bca_output (real(c_double), dimension(:,6)): Z, m (amu), E (eV), ux, uy, uz
+
+### Usage
+
+```
+use rustbca
+use, intrinsic :: iso_binding_c
+
+...
+
+bca_output_c = compound_bca_list_fortran(N_ions, track_recoils, ux, uy, uz, E, &
+    Z1, m1, Ec1, Es1, &
+    num_species_target, Z2, m2, Ec2, Es2, Eb2, n2, &
+    num_emitted_particles)
+
+!Convert the C pointer (which has been forgotten by the Rust library) to a Fortran pointer
+call c_f_pointer(bca_output_c, bca_output_f, [num_emitted_particles, 6])
+```
