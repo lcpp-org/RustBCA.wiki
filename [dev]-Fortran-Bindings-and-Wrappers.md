@@ -32,6 +32,7 @@ bca_output (real(c_double), dimension(:,6)): Z, m (amu), E (eV), ux, uy, uz
 ### Usage
 
 ```
+!rustbca.f90 includes interface statements that allow Rust/Fortran interop via C/C++ FFI
 use rustbca
 use, intrinsic :: iso_binding_c
 
