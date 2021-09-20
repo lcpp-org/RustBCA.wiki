@@ -8,26 +8,26 @@ The `compound_bca_list_fortran` function gives nearly complete access to a homog
 
 ### Arguments
 
-N_ions (integer(c_int)): number of incident ions
-track_recoils (logical(c_bool)): whether to generate recoils or not - turn off to disable sputtering
-ux, uy, uz (real(c_double), dimension(:)): ion direction unit vector
-E1 (real(c_double), dimension(:)): ion energy (eV)
-Z1 (real(c_double), dimension(:)): ion atomic numbers
-m1 (real(c_double), dimension(:)): ion masses (amu)
-Ec1 (real(c_double), dimension(:)): ion cutoff energies (eV)
-Es1 (real(c_double), dimension(:)): ion surface binding energies (eV)
-num_species_target (integer(c_int)): number of target species
-Z2 (real(c_double), dimension(:)): target atomic numbers
-m2 (real(c_double), dimension(:)): target masses (amu)
-Ec2 (real(c_double), dimension(:)): target cutoff energies (eV)
-Es2 (real(c_double), dimension(:)): target surface binding energies (eV)
-Eb2 (real(c_double), dimension(:)): target bulk binding energies (eV)
-n2 (real(c_double), dimension(:)): target number densities (1/Angstrom^3)
-num_emitted_particles (integer(c_int)): **NOTE: OUTPUT** number of emitted particles
+* N_ions (integer(c_int)): number of incident ions
+* track_recoils (logical(c_bool)): whether to generate recoils or not - turn off to disable sputtering
+* ux, uy, uz (real(c_double), dimension(:)): ion direction unit vector
+* E1 (real(c_double), dimension(:)): ion energy (eV)
+* Z1 (real(c_double), dimension(:)): ion atomic numbers
+* m1 (real(c_double), dimension(:)): ion masses (amu)
+* Ec1 (real(c_double), dimension(:)): ion cutoff energies (eV)
+* Es1 (real(c_double), dimension(:)): ion surface binding energies (eV)
+* num_species_target (integer(c_int)): number of target species
+* Z2 (real(c_double), dimension(:)): target atomic numbers
+* m2 (real(c_double), dimension(:)): target masses (amu)
+* Ec2 (real(c_double), dimension(:)): target cutoff energies (eV)
+* Es2 (real(c_double), dimension(:)): target surface binding energies (eV)
+* Eb2 (real(c_double), dimension(:)): target bulk binding energies (eV)
+* n2 (real(c_double), dimension(:)): target number densities (1/Angstrom^3)
+* num_emitted_particles (integer(c_int)): **NOTE: OUTPUT** number of emitted particles
 
 ### Returns
 
-bca_output (real(c_double), dimension(:,6)): Z, m (amu), E (eV), ux, uy, uz
+* bca_output (real(c_double), dimension(:,6)): Z, m (amu), E (eV), ux, uy, uz
 
 ### Usage
 
