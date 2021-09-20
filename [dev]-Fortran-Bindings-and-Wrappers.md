@@ -4,7 +4,7 @@ This requires functions to be handled a little differently, so specific function
 
 ## Full BCA in Fortran
 
-The `compound_bca_list_fortran` function gives nearly complete access to a homogeneous, flat target BCA simulation with two lines of code.
+The `compound_bca_list_fortran` function gives nearly complete access to a homogeneous, flat target BCA simulation with two lines of code. First, the function is called. Note that, in order to overcome a lack of easily sharing structs between Fortran and C, and additionally the inability for functions to output multiple objects in both Fortran and Rust, this function does mutate a single argument as part of the output - the number of emitted particles after the simulation. Note also that the function returns a C pointer - the second line of code is used to convert the C pointer to the output data to a Fortran pointer (which contains size and shape information, so that the resulting Fortran pointer can be accessed like a normal Fortran array).
 
 ### Arguments
 
