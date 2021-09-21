@@ -2,6 +2,27 @@ Through a combination of Rust-C/C++ interop and Fortran-C/C++ interop, the RustB
 
 This requires functions to be handled a little differently, so specific functions for Fortran-Rust coupling have been written, and a Fortran wrapper `rustbca.f90` is included with appropriate interface statements so that RustBCA library functions can be called relatively simply from Fortran codes.
 
+## Ion Reflection routine
+
+The `reflect_single_ion` routine takes an incident ion and runs that ion through a single BCA trajectory in a flat, homogeneous, compound target with no recoils (which means no sputtered atoms). The energy and direction of the incident ion are passed by reference and modified in place.
+
+### Arguments
+
+`num_species_target` (integer(c_int)): number of species in target
+`ux` (real(c_double)): x-direction - modified in place after run is complete to new direction
+`uy` (real(c_double)): y-direction - modified in place after run is complete to new direction
+`uz` (real(c_double)): z-direction - modified in place after run is complete to new direction
+`E1` (real(c_double)): Energy (eV) - modified in place after run is complete to new energy; if E = 0, ion was implanted in target, not reflected
+`Z1` (real(c_double)): atomic number of incident ion
+`m1` (real(c_double)): atomic mass of incident ion (amu)
+`Ec1` (real(c_double)): cutoff energy of incident ion (eV)
+`Es1` (real(c_double)): surface binding energy of incident ion (eV)
+`Z2` (real(c_double), dimension(:)): atomic numbers of target species
+`m2` (real(c_double), dimension(:)): atomic masses of target species (amu)
+`Ec2` (real(c_double), dimension(:)): cutoff energies of target species (eV)
+`Es2` (real(c_double), dimension(:)): surface binding energies of target species (eV)
+`Eb2` (real(c_double), dimension(:)): bulk binding energies of target species (eV)
+
 ## Full BCA in Fortran
 
 The `compound_bca_list_fortran` function gives nearly complete access to a homogeneous, flat target BCA simulation with two lines of code. First, the function is called. Note that, in order to overcome a lack of easily sharing structs between Fortran and C, and additionally the inability for functions to output multiple objects in both Fortran and Rust, this function does mutate a single argument as part of the output - the number of emitted particles after the simulation. Note also that the function returns a C pointer - the second line of code is used to convert the C pointer to the output data to a Fortran pointer (which contains size and shape information, so that the resulting Fortran pointer can be accessed like a normal Fortran array).
