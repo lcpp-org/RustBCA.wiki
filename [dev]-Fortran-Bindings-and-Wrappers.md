@@ -8,20 +8,20 @@ The `reflect_single_ion` routine takes an incident ion and runs that ion through
 
 ### Arguments
 
-`num_species_target` (integer(c_int)): number of species in target
-`ux` (real(c_double)): x-direction - modified in place after run is complete to new direction
-`uy` (real(c_double)): y-direction - modified in place after run is complete to new direction
-`uz` (real(c_double)): z-direction - modified in place after run is complete to new direction
-`E1` (real(c_double)): Energy (eV) - modified in place after run is complete to new energy; if E = 0, ion was implanted in target, not reflected
-`Z1` (real(c_double)): atomic number of incident ion
-`m1` (real(c_double)): atomic mass of incident ion (amu)
-`Ec1` (real(c_double)): cutoff energy of incident ion (eV)
-`Es1` (real(c_double)): surface binding energy of incident ion (eV)
-`Z2` (real(c_double), dimension(:)): atomic numbers of target species
-`m2` (real(c_double), dimension(:)): atomic masses of target species (amu)
-`Ec2` (real(c_double), dimension(:)): cutoff energies of target species (eV)
-`Es2` (real(c_double), dimension(:)): surface binding energies of target species (eV)
-`Eb2` (real(c_double), dimension(:)): bulk binding energies of target species (eV)
+* `num_species_target` (integer(c_int)): number of species in target
+* `ux` (real(c_double)): x-direction - modified in place after run is complete to new direction
+* `uy` (real(c_double)): y-direction - modified in place after run is complete to new direction
+* `uz` (real(c_double)): z-direction - modified in place after run is complete to new direction
+* `E1` (real(c_double)): Energy (eV) - modified in place after run is complete to new energy; if E = 0, ion was implanted in target, not reflected
+* `Z1` (real(c_double)): atomic number of incident ion
+* `m1` (real(c_double)): atomic mass of incident ion (amu)
+* `Ec1` (real(c_double)): cutoff energy of incident ion (eV)
+* `Es1` (real(c_double)): surface binding energy of incident ion (eV)
+* `Z2` (real(c_double), dimension(:)): atomic numbers of target species
+* `m2` (real(c_double), dimension(:)): atomic masses of target species (amu)
+* `Ec2` (real(c_double), dimension(:)): cutoff energies of target species (eV)
+* `Es2` (real(c_double), dimension(:)): surface binding energies of target species (eV)
+* `Eb2` (real(c_double), dimension(:)): bulk binding energies of target species (eV)
 
 ## Full BCA in Fortran
 
