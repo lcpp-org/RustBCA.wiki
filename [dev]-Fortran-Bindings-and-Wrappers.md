@@ -22,6 +22,7 @@ The `reflect_single_ion` routine takes an incident ion and runs that ion through
 * `Ec2` (real(c_double), dimension(:)): cutoff energies of target species (eV)
 * `Es2` (real(c_double), dimension(:)): surface binding energies of target species (eV)
 * `Eb2` (real(c_double), dimension(:)): bulk binding energies of target species (eV)
+* `n2` (real(c_double), dimension(:)): number densities of target species (1/A^3)
 
 ## Full BCA in Fortran
 
