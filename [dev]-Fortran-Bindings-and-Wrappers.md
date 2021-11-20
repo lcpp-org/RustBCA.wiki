@@ -2,6 +2,26 @@ Through a combination of Rust-C/C++ interop and Fortran-C/C++ interop, the RustB
 
 This requires functions to be handled a little differently, so specific functions for Fortran-Rust coupling have been written, and a Fortran wrapper `rustbca.f90` is included with appropriate interface statements so that RustBCA library functions can be called relatively simply from Fortran codes.
 
+## Example
+
+`test_rustbca.f90` is located in the `examples` directory. It can be built and tested with the following series of commands:
+```
+#Build the library
+cargo build --release --lib
+cp examples/test_rustbca.f90
+#Build the RustBCA Fortran wrappers
+gfortran -c rustbca.f90 target/release/liblibRustBCA.so
+#Build test_rustbca
+gfortran test_rustbca.f90 target/release/liblibRustBCA.so
+./a.out
+```
+The code should output:
+```
+ Elapsed time in seconds per ion per eV:    8.08222978E-07
+ Elapsed time in ions per eV per s:    8.22675304E-07
+```
+With timing dependent on your specific machine.
+
 ## Ion Reflection routine
 
 The `reflect_single_ion` routine takes an incident ion and runs that ion through a single BCA trajectory in a flat, homogeneous, compound target with no recoils (which means no sputtered atoms). The energy and direction of the incident ion are passed by reference and modified in place.
