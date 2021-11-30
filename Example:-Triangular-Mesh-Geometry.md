@@ -14,9 +14,9 @@ from scripts.rustbca import *
 do_trajectory_plot_3d('tungsten_twist_', input_file='examples/tungsten_twist_trimesh.toml')
 ```
 
-![Helium trajectories on a twisted and extruded tungsten shape](https://github.com/lcpp-org/RustBCA/blob/dev/docs/triangular_mesh/tungsten_twist.png)
+![Helium trajectories on a twisted and extruded tungsten shape](https://github.com/lcpp-org/RustBCA/blob/main/docs/triangular_mesh/tungsten_twist.png)
 
-![Hydrogen trajectories on castellated, ITER-like tungsten tiles in 3D](https://github.com/lcpp-org/RustBCA/blob/dev/docs/triangular_mesh/castellated.png)
+![Hydrogen trajectories on castellated, ITER-like tungsten tiles in 3D](https://github.com/lcpp-org/RustBCA/blob/main/docs/triangular_mesh/castellated.png)
 
 ## Notes
 
