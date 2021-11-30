@@ -1,10 +1,10 @@
 It is possible to add custom interaction potentials to rustBCA. In the future, a special user-defined interaction type will be implemented, that can handle any potential of the form P(r) + Q(r), where P(r) is an inverse power-series in r:
 
-![polynomial in inverse monomial form: P(r) = \sum_{i=0}^N\frac{a_i}{r^i}](https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-20_17-28_P50748.600.png)
+![polynomial in inverse monomial form: P(r) = \sum_{i=0}^N\frac{a_i}{r^i}](https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-20_17-28_P50748.600.png)
 
 and Q(r) is an exponential inverse-polynomial of the form:
 
-![Exponential polynomial of the form: Q(r)=\sum_{j=0}^M\frac{b_j}{r_j}\sum_{k=0}^Le^{-c_kr}](https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-20_18-31_l50748.600.png)
+![Exponential polynomial of the form: Q(r)=\sum_{j=0}^M\frac{b_j}{r_j}\sum_{k=0}^Le^{-c_kr}](https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-20_18-31_l50748.600.png)
 
 For now, implementing a potential in rustBCA consists of the following steps:
 
