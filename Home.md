@@ -1,24 +1,24 @@
 <p align="center">
-<img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/testlogo.png" alt="RustBCA Logo showing arrows representing an ion beam, a reflected portion, a sputtered beam, and an implanted and eventually transmitted beam on a solid cube exposed to plasma." width="300"/>
+<img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/testlogo.png" alt="RustBCA Logo showing arrows representing an ion beam, a reflected portion, a sputtered beam, and an implanted and eventually transmitted beam on a solid cube exposed to plasma." width="300"/>
 </p>
 
 RustBCA is a Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust!
 
 BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage. rustBCA models the material amorphously, and cannot capture phenomena such as ion channeling. BCA codes are zero-temperature and typically do not include temperature effects. RustBCA has been extensively benchmarked against F-TRIDYN (Drobny et al., 2017), (semi-)empirical formulas such as Yamamura and Bohdansky for sputtering yields, Thomas for reflection coefficients, molecular dynamics simulations, and experimental data (where available).
 
-![Sputtering yields of silicon for helium, beryllium, oxygen, neon, aluminum, silicon, argon, titanium, copper, krypton, xenon, ytterbium, tungsten, gold, lead, and uranium ions.](https://github.com/lcpp-org/RustBCA/blob/master/paper/corrected_yields.png)
+![Sputtering yields of silicon for helium, beryllium, oxygen, neon, aluminum, silicon, argon, titanium, copper, krypton, xenon, ytterbium, tungsten, gold, lead, and uranium ions.](https://github.com/lcpp-org/RustBCA/blob/main/paper/corrected_yields.png)
 
 Sputtering yields for various ions on silicon show how RustBCA performs well compared to both F-TRIDYN and experimental data compiled by Wittmaack (2004). Comparison to SRIM shows how that code exhibits anomalous light ion sputtering. Comparison to Yamamura for varying values of the free parameter Q show that it underestimates sputtering yields for high ion-target mass ratios. Reflection coefficients are also shown, but near-zero for M1 > M2.
 
-<img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/spherical_geometry/sphere_trajectories_2.png" alt="Spherical geometry example - hydrogen on boron nitride dust grain." width="500"/>
+<img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/spherical_geometry/sphere_trajectories_2.png" alt="Spherical geometry example - hydrogen on boron nitride dust grain." width="500"/>
 
 RustBCA has multiple geometry types, including spherical geometries. In the above example, a boron nitride dust grain is exposed to a hydrogen beam.
 
-![Reflection coefficient of helium on neon.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/reflection.png)
+![Reflection coefficient of helium on neon.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/reflection.png)
 
 +Close and Yarwood (1967)
 
-![Implantation profiles of rustBCA and F-TRIDYN on a layered target.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/B4c.png)
+![Implantation profiles of rustBCA and F-TRIDYN on a layered target.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/B4c.png)
 
 # Features
 
@@ -39,4 +39,4 @@ RustBCA has multiple geometry types, including spherical geometries. In the abov
 * Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements
 * Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
 
-![Trajectories of helium ions on titanium.](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/he_ti.png)
+![Trajectories of helium ions on titanium.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/he_ti.png)
