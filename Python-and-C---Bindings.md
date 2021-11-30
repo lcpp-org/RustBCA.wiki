@@ -10,7 +10,7 @@ First, the Python bindings require the following Python3 modules to be installed
 * And the Rust compiler, `rustc`, must be available on your system PATH.
 
 Running:
-`python3 setup.py install`
+`python3 -m pip install .`
 
 Will compile RustBCA as a library, construct the Python bindings, and build a python module, libRustBCA.pybca, that can be immediately imported into any Python script:
 
