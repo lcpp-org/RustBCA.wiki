@@ -32,11 +32,11 @@ RustBCA accepts up to two command line arguments that allow the user to specify 
 
   * `"LIQUID"`: Liquid/Amorphous Solid: constant mean-free-path
 
-    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-13_mndJZo.600.png" alt="constant mean-free-path" width="150"/>
+    <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-13_mndJZo.600.png" alt="constant mean-free-path" width="150"/>
 
   * `"GASEOUS"`: Gaseous: exponentially distributed mean-free-path 
 
-    <img src="https://raw.githubusercontent.com/lcpp-org/RustBCA/master/docs/interactions/klf_2020-09-21_10-15_yASYjJ.600.png" alt="exponentially distributed mean-free-path" width="300"/>
+    <img src="https://raw.githubusercontent.com/lcpp-org/RustBCA/main/docs/interactions/klf_2020-09-21_10-15_yASYjJ.600.png" alt="exponentially distributed mean-free-path" width="300"/>
 
   * `"THRESHOLD{density = (float)}"`: Exponentially distributed mean-free-path for geometry elements with a total number density less than the threshold density, constant mean-free-path otherwise; allows for the simulation of targets with some gaseous and some solid geometry elements.
 
@@ -48,15 +48,15 @@ RustBCA accepts up to two command line arguments that allow the user to specify 
   * `"LENZ_JENSEN"`: Lenz-Jensen[9]
   * `{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}`, Lennard Jones 12-6 potential with sigma and epsilon adjustable parameters
 
-    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-01_hxagBa.600.png" alt="Lennard-Jones 12-6" width="250"/>
+    <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-01_hxagBa.600.png" alt="Lennard-Jones 12-6" width="250"/>
 
   * `{"LENNARD_JONES_65_6"={sigma = 1E-10, epsilon = 1.6E-19}}` Lennard-Jones 6.5-6 potential with sigma and epsilon adjustable parameters
 
-    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-02_Eivwmh.600.png" alt="Lennard-Jones 6.5-6" width="250"/>
+    <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-02_Eivwmh.600.png" alt="Lennard-Jones 6.5-6" width="250"/>
 
   * `{"MORSE"={D = 1.6E-19, alpha = 1E10, r0 = 1E-10}}` Morse potential with D, alpha and r0 adjustable parameters
 
-    <img src="https://github.com/lcpp-org/RustBCA/blob/master/docs/interactions/klf_2020-09-21_10-02_GeOaam.600.png" alt="Morse" width="250"/>
+    <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-02_GeOaam.600.png" alt="Morse" width="250"/>
 
 * **scattering_integral** NXN array(enum), where N is the number of distinct interactions: scattering angle calculation method. Recommended: Mendenhall-Weller
 
@@ -104,13 +104,13 @@ The following options in the `[options]` block are used to customize histogram o
 
 ### Surface Binding Energy
 
-![Diagram of surface binding energy calculation](https://github.com/lcpp-org/RustBCA/blob/master/docs/input/surface_binding.png)
+![Diagram of surface binding energy calculation](https://github.com/lcpp-org/RustBCA/blob/main/docs/input/surface_binding.png)
 
 The surface binding energy is the interaction energy of a particle with the surface, modeled as a planar, step potential in rustbca. When a particle approaches the energy barrier from the outside, if the surface binding energy is nonzero, it is accelerated slightly towards the surface, and refracted towards steeper angles of incidence. If a particle approaches the energy barrier from the material side, it will reflect back into the material if the perpendicular component of the kinetic energy is less than the surface binding energy. If it is greater, it will be refracted towards shallower exit angles. Particles outside the energy barrier will not be stopped until they either reenter the material or leave the simulation boundary. In other words, particles can only be deposited within the energy barrier, but may be deposited between the energy barrier and the material, analogous to deposition on the surface.
 
 ### Bulk Binding Energy
 
-![Diagram of bulk binding energy in rustbca](https://github.com/lcpp-org/RustBCA/blob/master/docs/input/bulk_binding.png)
+![Diagram of bulk binding energy in rustbca](https://github.com/lcpp-org/RustBCA/blob/main/docs/input/bulk_binding.png)
 
 The bulk binding energy is the average energy required to remove a material atom from the lattice. In the BCA, it is applied as a one-time energy loss to atoms moved from their original locations in the material.
 
@@ -169,7 +169,7 @@ Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y
 
 #### 2D Mesh in rustbca
 
-![Example mesh in rustbca](https://github.com/lcpp-org/RustBCA/blob/master/docs/input/mesh.png)
+![Example mesh in rustbca](https://github.com/lcpp-org/RustBCA/blob/main/docs/input/mesh.png)
 
 The Mesh2D geometry in rustbca is modeled as a series of triangles, each of which has its own composition. Additionally, the total material boundary must be defined, since rustbca cannot build that surface automatically from the triangles alone. Once a particle leaves the simulation boundary, it is considered sputtered or reflected as appropriate.
 
@@ -281,7 +281,7 @@ scattering_integral = [["MENDENHALL_WELLER"]]
 
 rustBCA uses the anyhow crate to add context to error messages produced by the code so that the cause of the error can be located by and explained to the user. For example, if the absolute tolerance of the CPR rootfinder is set too fine, the code will produce the following error message:
 
-![Processing 20 ions... Initializing with 8 threads... [00:00:00] [####>-----------------------------------] 10% thread '<unnamed>' panicked at 'called `Result::unwrap()` on an `Err` value: Numerical error: CPR Rootfinder failed to converge when calculating distance of closest approach for Er = 1881.4633630066912 eV p = 0.6377656515934431 A using Morse potential with D = 0.14655064898407008 eV, alpha = 1.1836 1/A, and r0 = 3.73 A.  Caused by:     Subdivision reached interval limit without converging. Consider relaxing epsilon or increasing N_max. F(a) = -0.569812751852526 F(b) = 0.9999999999999999](https://github.com/lcpp-org/RustBCA/blob/master/docs/home/error_message.png)
+![Processing 20 ions... Initializing with 8 threads... [00:00:00] [####>-----------------------------------] 10% thread '<unnamed>' panicked at 'called `Result::unwrap()` on an `Err` value: Numerical error: CPR Rootfinder failed to converge when calculating distance of closest approach for Er = 1881.4633630066912 eV p = 0.6377656515934431 A using Morse potential with D = 0.14655064898407008 eV, alpha = 1.1836 1/A, and r0 = 3.73 A.  Caused by:     Subdivision reached interval limit without converging. Consider relaxing epsilon or increasing N_max. F(a) = -0.569812751852526 F(b) = 0.9999999999999999](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/error_message.png)
 ```
 Processing 20 ions...
 Initializing with 8 threads...
