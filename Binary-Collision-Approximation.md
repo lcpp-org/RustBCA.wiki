@@ -11,23 +11,23 @@ The binary-collision approximation (BCA) is a set of assumptions that tremendous
 
 For an overview of the BCA, see Eckstein[1] or Robinson[2].
 
-![Diagram of scattering in the CoM frame.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/scattering.png)
+![Diagram of scattering in the CoM frame.](https://github.com/lcpp-org/RustBCA/blob/main/docs/binary_collision_approximation/scattering.png)
 
 Scattering of two atoms/ions in the CoM frame. Theta is the scattering angle, p the impact parameter, and r0 the distance of closest approach (which is a function of the CoM energy and impact parameter).
 
-![Diagram of scattering in the lab frame.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/scattering_lab.png)
+![Diagram of scattering in the lab frame.](https://github.com/lcpp-org/RustBCA/blob/main/docs/binary_collision_approximation/scattering_lab.png)
 
 Scattering of two atoms/ions in the lab frame. The impacting atom is deflected by Psi, and the atom at rest is set into motion at an angle Psi_recoil away from the incident atom/ion direction.
 
 ## BCA for Plasma-Material Interactions
 
-![BCA for plasma-material interactions](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/PMI_4.png)
+![BCA for plasma-material interactions](https://github.com/lcpp-org/RustBCA/blob/main/docs/binary_collision_approximation/PMI_4.png)
 
 Plasma-Material Interactions in the PIC-BCA method. Phenomena modelled include: (a) sputtering, (b) ion-driven mixing, (c) vacancy production, (d) implantation, (e) layered composition, (f) ionization and redeposition, (g) reflection as neutrals. Regions of the plasma, including (i) the plasma presheath, (ii) the magnetic presheath, and (iii) the debye or electrostatic sheath are marked along the 1D PIC field axis.
 
 ## Electronic Stopping
 
-![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/master/docs/binary_collision_approximation/elstop.png)
+![Local and global coordinates in the binary-collision approximation.](https://github.com/lcpp-org/RustBCA/blob/main/docs/binary_collision_approximation/elstop.png)
 
 Various formulations of electronic stopping for protons on silicon. Medvedev-Volkov[3] PSTAR[4] Biersack-Varelas[5] Lindhard-Scharff[6]  Bethe[7]. rustbca includes Biersack-Varelas, Lindhard-Scharff, and (not shown) Oen-Robinson electronic stopping. At energies below ~25 keV/nucleon, Lindhard-Scharff or Oen Robinson are the preferred formulations of electronic stopping. At intermediate and higher energies, Biersack-Varelas implements a semi-empirical interpolation between Lindhard-Scharff and Bethe stopping, allowing for rustbca simulations to adequately model incident ion energies up to ~ 1 GeV/nucleon.
 
