@@ -6,7 +6,7 @@ Manual Dependences:
 * [rustup](https://rustup.rs), the Rust toolchain (includes cargo, the Rust package manager, rustc, the Rust compiler, and more).
 
 Automatic Dependencies:
-* see [Cargo.toml](https://github.com/lcpp-org/RustBCA/blob/master/Cargo.toml) for a complete list
+* see [Cargo.toml](https://github.com/lcpp-org/RustBCA/blob/main/Cargo.toml) for a complete list
 
 Optional Dependencies:
 * PyO3
