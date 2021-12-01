@@ -167,7 +167,7 @@ Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
 * **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
 
-#### 3D Mesh in RustBCA
+### TriMesh
 
 The TriMesh geometry in RustBCA is a triangular mesh. 3D geometry is handled using the [parry3d](https://docs.rs/parry3d/latest/parry3d/) crate.
 
@@ -177,7 +177,6 @@ The TriMesh geometry in RustBCA is a triangular mesh. 3D geometry is handled usi
 * **indices**: (list(int, int, int)): indices of vertex 1, vertex2, vertex3 for each triangle that makes up the mesh.
 * **densities** (list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
 * **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
-
 
 #### 3D Mesh in RustBCA
 
