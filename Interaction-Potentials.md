@@ -1,3 +1,22 @@
+Interaction potentials are specified in the input file using the **interaction_potential** field, which is an NXN array(enum), where N is the number of distinct interactions: atomic interaction potential. Kr-C is a widely used universal screened Coulomb potential, and is recommended. Other options include:
+
+  * `"MOLIERE"`: Moliere[6]
+  * `"KR_C"`: Kr-C[7]
+  * `"ZBL"`: ZBL[8]
+  * `"LENZ_JENSEN"`: Lenz-Jensen[9]
+  * `{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}`, Lennard Jones 12-6 potential with sigma and epsilon adjustable parameters
+
+    <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-01_hxagBa.600.png" alt="Lennard-Jones 12-6" width="250"/>
+
+  * `{"LENNARD_JONES_65_6"={sigma = 1E-10, epsilon = 1.6E-19}}` Lennard-Jones 6.5-6 potential with sigma and epsilon adjustable parameters
+
+    <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-02_Eivwmh.600.png" alt="Lennard-Jones 6.5-6" width="250"/>
+
+  * `{"MORSE"={D = 1.6E-19, alpha = 1E10, r0 = 1E-10}}` Morse potential with D, alpha and r0 adjustable parameters
+
+    <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-02_GeOaam.600.png" alt="Morse" width="250"/>
+
+
 ## Multiple interaction potentials
 
 When using multiple interaction potentials, the root-finder, interaction potentials, and scattering integrals must be defined for every combination of ion and material species for which there is a distinct potential. For example, for He on W, the He-He, He-W, W-He, and W-W interactions must be specified. This takes the form of matrices of interaction potentials, scattering integrals, and root-finders for each combination:
