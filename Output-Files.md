@@ -63,21 +63,3 @@ This is a comma-delimited file that contains a row for each binary collision ste
 ### [name]trajectory_data.output
 
 This is a comma delimited file that contains a row for each particle in the simulation and an integer, which is the number of rows of [name]trajectories.output belong to that particle. This can be used to organize the particle trajectories to plot them as line segments instead of scatter plots.
-
-## References
-
-[1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 94-95** (1991)
-
-[2] J.P. Biersack & L.G. Haggmark, _A Monte Carlo Computer Program for the Transport of Energetic Ions in Amorphous Targets_, Nuc. Inst. & Meth. 174 (1980) **Eqs. 27-33**
-
-[3] J. Lindhard & Scharff, _Energy Dissipation by Ions in the keV Region_, Phys Rev., 124, 128 (1961)
-
-[4] O.S. Oen & M.T. Robinson, _Computer studies of the reflection of light ions from solids_, Nucl. Inst. and Meth., 132 (1976)
-
-[5] J. Lindhard & A. Winther, _Stopping Power of Electron Gas and Equipartition Rule_, Mat. Fys. Medd. Dan. Vid. Selsk. 34 4 (1964)
-
-[6-9] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 40-62** (1991)
-
-[10] M.H. Mendenhall, R.A. Weller, _Algorithms for the rapid computation of classical cross sections for screened Coulomb collisions_, Nucl. Inst. Meth. Phys (1991)
-
-[11] J.F. Ziegler, J.P. Biersack, and M.D. Ziegler, _SRIM_ (2012)
