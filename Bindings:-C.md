@@ -1,20 +1,5 @@
-# Parameters for Simple BCA (Py and C)
 
- - x, y, z: starting position in angstroms (Recommended: 0, 0, 0)
- - ux, uy, uz: initial direction
- - E: energy in eV
- - Z1: atomic number of incident ion
- - M1: atomic mass of incident ion (amu)
- - Ec1: cutoff energy of incident ion (eV)
- - Es1: surface binding energy of incident ion (eV)
- - Z2: atomic number of material
- - M2: atomic mass of material (amu)
- - Ec2: cutoff energy of material (eV)
- - Es2: surface binding energy of material (eV)
- - n2: number density of material (1/angstrom^3)
- - Eb2: bulk binding energy of material (eV)
-
-# C++ Bindings
+# C/C++ Bindings
 
 C++ bindings are also provided by libRustBCA. Pure C bindings can be provided with `cbindgen`, but the `RustBCA.h` file automatically generated frmo `cbindgen` needs to manually have the math constants added, as those don't transliterate directly between Rust and C. Building libRustBCA with:
 `cargo build --release --lib`
@@ -151,3 +136,19 @@ int main() {
   return 0.;
 }
 ```
+
+# Parameters for Simple BCA (Py and C)
+
+ - x, y, z: starting position in angstroms (Recommended: 0, 0, 0)
+ - ux, uy, uz: initial direction
+ - E: energy in eV
+ - Z1: atomic number of incident ion
+ - M1: atomic mass of incident ion (amu)
+ - Ec1: cutoff energy of incident ion (eV)
+ - Es1: surface binding energy of incident ion (eV)
+ - Z2: atomic number of material
+ - M2: atomic mass of material (amu)
+ - Ec2: cutoff energy of material (eV)
+ - Es2: surface binding energy of material (eV)
+ - n2: number density of material (1/angstrom^3)
+ - Eb2: bulk binding energy of material (eV)
