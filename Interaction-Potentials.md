@@ -1,4 +1,4 @@
-Interaction potentials are specified in the input file using the **interaction_potential** field, which is an NXN array(enum), where N is the number of distinct interactions: atomic interaction potential. Kr-C is a widely used universal screened Coulomb potential, and is recommended. Other options include:
+Interaction potentials are specified in the input file using the **interaction_potential** field, which is an NXN array(enum), where N is the number of distinct interactions: atomic interaction potential. Kr-C (`"KR_C"`) is a widely used universal screened Coulomb potential, and is recommended. Other options include:
 
   * `"MOLIERE"`: Moliere[6]
   * `"KR_C"`: Kr-C[7]
