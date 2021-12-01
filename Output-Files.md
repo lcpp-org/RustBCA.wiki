@@ -1,5 +1,3 @@
-## Output Files
-
 **Note:** list output files, such as deposited ions or trajectories, can become very large. To suppress the creation of these output files, build with  `--features no_list_output`. To additionally enable distribution output (see below), build with `--features no_list_output,distributions`
 
 ### [name]summary.output
