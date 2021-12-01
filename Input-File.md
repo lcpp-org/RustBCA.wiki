@@ -167,11 +167,15 @@ Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
 * **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
 
-#### 2D Mesh in rustbca
+#### 2D Mesh in RustBCA
 
 ![Example mesh in rustbca](https://github.com/lcpp-org/RustBCA/blob/main/docs/input/mesh.png)
 
 The Mesh2D geometry in rustbca is modeled as a series of triangles, each of which has its own composition. Additionally, the total material boundary must be defined, since rustbca cannot build that surface automatically from the triangles alone. Once a particle leaves the simulation boundary, it is considered sputtered or reflected as appropriate.
+
+#### 3D Mesh in RustBCA
+
+The TriMesh is a homogeneous composition, arbitrary geometry triangular mesh. TriMeshes are specified using a list of 3D vertex coordinates (`vertices`) and a list of indices of the vertices that make up each triangle. See the separate[Wiki page on the TriMesh feature](https://github.com/lcpp-org/RustBCA/wiki/Example:-Triangular-Mesh-Geometry)for more information and examples.
 
 ## References
 
