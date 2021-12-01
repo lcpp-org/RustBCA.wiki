@@ -175,6 +175,8 @@ The Mesh2D geometry in rustbca is modeled as a series of triangles, each of whic
 
 #### 3D Mesh in RustBCA
 
+![Helium trajectories on a twisted and extruded tungsten shape](https://github.com/lcpp-org/RustBCA/blob/main/docs/triangular_mesh/tungsten_twist.png)
+
 The TriMesh is a homogeneous composition, arbitrary geometry triangular mesh. TriMeshes are specified using a list of 3D vertex coordinates (`vertices`) and a list of indices of the vertices that make up each triangle. See the separate[Wiki page on the TriMesh feature](https://github.com/lcpp-org/RustBCA/wiki/Example:-Triangular-Mesh-Geometry)for more information and examples.
 
 ## References
