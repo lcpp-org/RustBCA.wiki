@@ -2,7 +2,7 @@
 
 Using [parry3d](https://parry.rs), RustBCA has an experimental feature to use full 3D triangular meshes. These are currently limited to homogeneous, single-mesh targets, but compound objects and inhomogeneity are planned features for triangular meshes.
 
-To use this feature, make sure you are on the `dev` branch. Then, run one of the included examples:
+To use this feature, run one of the examples below:
 
 - `cargo run --release --features parry3d TRIMESH examples/tungsten_twist_trimesh.toml`
 - `cargo run --release --features parry3d TRIMESH examples/tungsten_tiles.toml`
