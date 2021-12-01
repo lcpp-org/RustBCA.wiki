@@ -126,7 +126,7 @@ The bulk binding energy is the average energy required to remove a material atom
 * **Es** (list(float)): Surface binding energy of incident ions
 * **interaction_index** (list(int)): index of interaction matrix to use for this species.
 * **pos** (list((float, float, float)): Initial x, y, and z of incident ions
-* **dir** (list((float, float, float)): Initial x-, y-, and z-direction of incident ions. **Note: x-direction cannot be equal to zero or exactly equal to 1.0 to avoid gimbal lock**
+* **dir** (list((float, float, float)): Initial x-, y-, and z-direction of incident ions. **Note: x-direction cannot be equal to zero or exactly equal to 1.0 to avoid gimbal lock. On initialization, dir is normalized to a unit vector, so there must be a non-zero y or z component.**
 * **particle_input_filename** (string): name of HDF5 input file (optional)
 
 ## Geometry Input
