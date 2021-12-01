@@ -4,18 +4,17 @@ Interaction potentials are specified in the input file using the **interaction_p
   * `"KR_C"`: Kr-C[7] universal screened Coulomb potential
   * `"ZBL"`: ZBL[8] universal screened Coulomb potential
   * `"LENZ_JENSEN"`: Lenz-Jensen[9] screeened Coulomb potential
-  * `{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}`, Lennard Jones 12-6 potential with sigma and epsilon adjustable parameters
+  * `{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}`, Lennard Jones 12-6 potential with sigma and epsilon adjustable parameters. To use any attractive repulsive potential, you must use the polynomial rootfinder (when applicable) or the computationally expensive ACPRAS rootfinder (for any case).
 
     <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-01_hxagBa.600.png" alt="Lennard-Jones 12-6" width="250"/>
 
-  * `{"LENNARD_JONES_65_6"={sigma = 1E-10, epsilon = 1.6E-19}}` Lennard-Jones 6.5-6 potential with sigma and epsilon adjustable parameters
+  * `{"LENNARD_JONES_65_6"={sigma = 1E-10, epsilon = 1.6E-19}}` Lennard-Jones 6.5-6 potential with sigma and epsilon adjustable parameters. To use any attractive repulsive potential, you must use the polynomial rootfinder (when applicable) or the computationally expensive ACPRAS rootfinder (for any case).
 
     <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-02_Eivwmh.600.png" alt="Lennard-Jones 6.5-6" width="250"/>
 
-  * `{"MORSE"={D = 1.6E-19, alpha = 1E10, r0 = 1E-10}}` Morse potential with D, alpha and r0 adjustable parameters
+  * `{"MORSE"={D = 1.6E-19, alpha = 1E10, r0 = 1E-10}}` Morse potential with D, alpha and r0 adjustable parameters. To use any attractive repulsive potential, you must use the polynomial rootfinder (when applicable) or the computationally expensive ACPRAS rootfinder (for any case).
 
     <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-02_GeOaam.600.png" alt="Morse" width="250"/>
-
 
 ## Multiple interaction potentials
 
