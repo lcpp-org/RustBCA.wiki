@@ -167,17 +167,23 @@ Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
 * **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
 
-#### 2D Mesh in RustBCA
+#### 3D Mesh in RustBCA
 
-![Example mesh in rustbca](https://github.com/lcpp-org/RustBCA/blob/main/docs/input/mesh.png)
+The TriMesh geometry in RustBCA is a triangular mesh. 3D geometry is handled using the [parry3d](https://docs.rs/parry3d/latest/parry3d/) crate.
 
-The Mesh2D geometry in rustbca is modeled as a series of triangles, each of which has its own composition. Additionally, the total material boundary must be defined, since rustbca cannot build that surface automatically from the triangles alone. Once a particle leaves the simulation boundary, it is considered sputtered or reflected as appropriate.
+* **length_unit** (string): unit of length quantities in TriMesh input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
+* **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
+* **vertices**: (list((float, float, float))): x, y, x for each vertex that makes up the mesh.
+* **indices**: (list(int, int, int)): indices of vertex 1, vertex2, vertex3 for each triangle that makes up the mesh.
+* **densities** (list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
+* **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
+
 
 #### 3D Mesh in RustBCA
 
 ![Helium trajectories on a twisted and extruded tungsten shape](https://github.com/lcpp-org/RustBCA/blob/main/docs/triangular_mesh/tungsten_twist.png)
 
-The TriMesh is a homogeneous composition, arbitrary geometry triangular mesh. TriMeshes are specified using a list of 3D vertex coordinates (`vertices`) and a list of indices of the vertices that make up each triangle. See the separate[Wiki page on the TriMesh feature](https://github.com/lcpp-org/RustBCA/wiki/Example:-Triangular-Mesh-Geometry)for more information and examples.
+The TriMesh is a homogeneous composition, arbitrary geometry triangular mesh. TriMeshes are specified using a list of 3D vertex coordinates (`vertices`) and a list of indices of the vertices that make up each triangle. See the separate[Wiki page on the TriMesh feature](https://github.com/lcpp-org/RustBCA/wiki/Example:-Triangular-Mesh-Geometry) for more information and examples.
 
 ## References
 
