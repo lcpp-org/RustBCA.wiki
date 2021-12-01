@@ -1,9 +1,9 @@
 Interaction potentials are specified in the input file using the **interaction_potential** field, which is an NXN array(enum), where N is the number of distinct interactions: atomic interaction potential. Kr-C (`"KR_C"`) is a widely used universal screened Coulomb potential, and is recommended. Other options include:
 
-  * `"MOLIERE"`: Moliere[6]
-  * `"KR_C"`: Kr-C[7]
-  * `"ZBL"`: ZBL[8]
-  * `"LENZ_JENSEN"`: Lenz-Jensen[9]
+  * `"MOLIERE"`: Moliere[6] universal screened Coulomb potential
+  * `"KR_C"`: Kr-C[7] universal screened Coulomb potential
+  * `"ZBL"`: ZBL[8] universal screened Coulomb potential
+  * `"LENZ_JENSEN"`: Lenz-Jensen[9] screeened Coulomb potential
   * `{"LENNARD_JONES_12_6"={sigma = 1E-10, epsilon = 1.6E-19}}`, Lennard Jones 12-6 potential with sigma and epsilon adjustable parameters
 
     <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/interactions/klf_2020-09-21_10-01_hxagBa.600.png" alt="Lennard-Jones 12-6" width="250"/>
