@@ -37,6 +37,8 @@ particles_out = simple_bca_py(x, y, z, ux, uy, uz, E, Z1, M1, Ec1, Es1, Z2, M2, 
 
 # Output format
 
-The output of `simple_bca_list_py `is a list of lists with the following parameters:
+The output of `simple_bca_list_py `is a list of output particles with the following parameters:
 
 `[[Z, m (amu), E (eV) x (Angstrom), y (Angstrom), z (Angstrom), ux, uy, uz], ...]`
+
+Note that this includes implanted particles (with E = 0), reflected particles, and sputtered particles.
