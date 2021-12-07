@@ -69,7 +69,7 @@ int main() {
 }
 ```
 
-## InputSimpleBCA
+# InputSimpleBCA
 
 Input simple BCA is a struct for passing data from a PIC to RustBCA. It has the following structure:
 
@@ -101,7 +101,7 @@ struct InputSimpleBCA {
 };
 ```
 
-## InputCompoundBCA
+# InputCompoundBCA
 
 InputCompoundBCA is for multi-component targets, but one species of incident ion. It has the structure:
 ```
@@ -125,7 +125,7 @@ struct InputCompoundBCA {
 
 Where `len` is the number of particles, `velocities` is a list of incident ion velocities, and the material and ion parameters are as stated previously.
 
-## OutputBCA
+# OutputBCA
 
 The output of OutputBCA is these parameters:
 ```
@@ -133,7 +133,7 @@ len: number of particles in OutputBCA
 Z, M, E, x, y, z, ux, uy, uz: atomic number, atomic mass (amu) energy (eV), position (angstrom), direction
 ```
 
-## Parameters for Simple BCA (Py and C)
+# Parameters for Simple BCA (Py and C)
 
  - x, y, z: starting position in angstroms (Recommended: 0, 0, 0)
  - ux, uy, uz: initial direction
