@@ -34,3 +34,8 @@ particles_out = simple_bca_py(x, y, z, ux, uy, uz, E, Z1, M1, Ec1, Es1, Z2, M2, 
  - Es2: surface binding energy of material (eV)
  - n2: number density of material (1/angstrom^3)
  - Eb2: bulk binding energy of material (eV)
+
+# Output format
+
+The output of `simple_bca_list_py `is a list of lists with the following parameters:
+`[Z, m (amu), E (eV) x (Angstrom), y (Angstrom), z (Angstrom), ux, uy, uz]`
