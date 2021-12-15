@@ -38,6 +38,7 @@ Sputtering yields for various ions on silicon show how RustBCA performs well com
 ![Reflection coefficient of neon on tungsten.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/reflection.png)
 
 Reflection coefficients of neon on tungsten, compared to experiment, the empirical Thomas reflection coefficient, and F-TRIDYN simulations.
+
 +Close and Yarwood (1967)
 
 # Multiple Geometry Types
@@ -49,6 +50,8 @@ RustBCA has multiple geometry types, including spherical geometries. In the abov
 # Implantation
 
 ![Implantation profiles of rustBCA and F-TRIDYN on a layered target.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/B4c.png)
+
+Implantation distributions for a layered target compared to F-TRIDYN.
 
 # Trajectories
 ![Trajectories of helium ions on titanium.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/he_ti.png)
