@@ -2,28 +2,39 @@
 <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/testlogo.png" alt="RustBCA Logo showing arrows representing an ion beam, a reflected portion, a sputtered beam, and an implanted and eventually transmitted beam on a solid cube exposed to plasma." width="300"/>
 </p>
 
+# RustBCA
+
 RustBCA is a Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust! Please see the sidebar for links to other pages on the Wiki. Most important being the pages describing [how to install RustBCA](https://github.com/lcpp-org/RustBCA/wiki/Installation), the [input file format](https://github.com/lcpp-org/RustBCA/wiki/Input-File), and the [output file formats](https://github.com/lcpp-org/RustBCA/wiki/Output-Files).
 
 BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage. rustBCA models the material amorphously, and cannot capture phenomena such as ion channeling. BCA codes are zero-temperature and typically do not include temperature effects. RustBCA has been extensively benchmarked against F-TRIDYN (Drobny et al., 2017), (semi-)empirical formulas such as Yamamura and Bohdansky for sputtering yields, Thomas for reflection coefficients, molecular dynamics simulations, and experimental data (where available).
+
+# Sputtering
 
 ![Sputtering yields of silicon for helium, beryllium, oxygen, neon, aluminum, silicon, argon, titanium, copper, krypton, xenon, ytterbium, tungsten, gold, lead, and uranium ions.](https://github.com/lcpp-org/RustBCA/blob/main/paper/corrected_yields.png)
 
 Sputtering yields for various ions on silicon show how RustBCA performs well compared to both F-TRIDYN and experimental data compiled by Wittmaack (2004). Comparison to SRIM shows how that code exhibits anomalous light ion sputtering. Comparison to Yamamura for varying values of the free parameter Q show that it underestimates sputtering yields for high ion-target mass ratios. Reflection coefficients are also shown, but near-zero for M1 > M2.
 
+# Reflection
+
+![Reflection coefficient of neon on tungsten.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/reflection.png)
+
+Reflection coefficients of neon on tungsten, compared to experiment, the empirical Thomas reflection coefficient, and F-TRIDYN simulations.
++Close and Yarwood (1967)
+
+# Multiple Geometry Types
+
 <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/spherical_geometry/sphere_trajectories_2.png" alt="Spherical geometry example - hydrogen on boron nitride dust grain." width="500"/>
 
 RustBCA has multiple geometry types, including spherical geometries. In the above example, a boron nitride dust grain is exposed to a hydrogen beam.
 
-![Reflection coefficient of helium on neon.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/reflection.png)
-
-+Close and Yarwood (1967)
+# Implantation
 
 ![Implantation profiles of rustBCA and F-TRIDYN on a layered target.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/B4c.png)
 
 # Features
 
 * Ion-solid interactions for all combinations of incident ion and target species
-* 0D (infinite, homogeneous target), 1D (finite depth layered target), and 2D geometry (triangular-mesh-based inhomogeneous composition)
+* 0D (infinite, homogeneous target), 1D (finite depth layered target), 2D geometry (triangular-mesh-based inhomogeneous composition), homogeneous spherical geometry, and homogeneous triangular mesh geometry
 * Amorphous solid/liquid and gaseous targets, including targets with both gaseous and liquid elements
 * Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition forms; Includes Biersack-Varelas interpolation to extend electronic stopping validity up to ~1 GeV/nucleon
 * Biersack-Haggmark high-energy free-flight paths to greatly speed up high-energy simulations by neglecting very small angle scattering
@@ -39,4 +50,7 @@ RustBCA has multiple geometry types, including spherical geometries. In the abov
 * Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements
 * Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
 
+# Trajectories
 ![Trajectories of helium ions on titanium.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/he_ti.png)
+
+Trajectories of helium ions incident on a titanium target.
