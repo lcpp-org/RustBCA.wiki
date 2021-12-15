@@ -11,6 +11,7 @@ BCA codes are valid for incident ion energies between approximately 10 eV to sev
 # Features
 
 * Ion-solid interactions for all combinations of incident ion and target species
+* Bindings for including ion-material interactions (sputtering, reflection, and implantation) in codes written in C/C++, Python, and Fortran
 * 0D (infinite, homogeneous target), 1D (finite depth layered target), 2D geometry (triangular-mesh-based inhomogeneous composition), homogeneous spherical geometry, and homogeneous triangular mesh geometry
 * Amorphous solid/liquid and gaseous targets, including targets with both gaseous and liquid elements
 * Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition forms; Includes Biersack-Varelas interpolation to extend electronic stopping validity up to ~1 GeV/nucleon
