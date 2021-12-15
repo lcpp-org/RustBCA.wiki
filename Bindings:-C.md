@@ -133,7 +133,7 @@ len: number of particles in OutputBCA
 Z, M, E, x, y, z, ux, uy, uz: atomic number, atomic mass (amu) energy (eV), position (angstrom), direction
 ```
 
-# Parameters for Simple BCA (Py and C)
+# Parameters for Simple BCA
 
  - x, y, z: starting position in angstroms (Recommended: 0, 0, 0)
  - ux, uy, uz: initial direction
