@@ -1,4 +1,4 @@
-RustBCA has an experimental feature to output reflected ion and sputtered atom energy-angle distributions, as well as implanted x-, y-, and z-distributions. To enable this feature, build with `--features distributions`. Optionally, build with `--features distributions,no_list_output` to also disable the particle list output.
+RustBCA includes a feature to output reflected ion and sputtered atom energy-angle distributions, as well as implanted x-, y-, and z-distributions. To enable this feature, build with `--features distributions`. Optionally, build with `--features distributions,no_list_output` to also disable the particle list output.
 
 In order to use this, you must add the following to the `[options]` block of your input file:
 ```
