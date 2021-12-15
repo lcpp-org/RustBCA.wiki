@@ -10,3 +10,5 @@ thread '<unnamed>' panicked at 'called `Result::unwrap()` on an `Err` value: Num
 Caused by:
     Subdivision reached interval limit without converging. Consider relaxing epsilon or increasing N_max. F(a) = -0.569812751852526 F(b) = 0.9999999999999999
 ```
+
+If you encounter an error message that you do not understand or need help resolving, please open an issue and fill out the issue template for bugs.
