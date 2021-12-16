@@ -52,8 +52,8 @@ RustBCA has multiple geometry types, including [spherical ](https://github.com/l
 * Multiple interaction potentials can be used in a single simulation - for example, the He-W interaction can be specified as a Lennard-Jones 12-6 while the W-W interaction can be specified as a Kr-C, for any number of potentials or species. See the page on [interaction potentials](https://github.com/lcpp-org/RustBCA/wiki/Interaction-Potentials) for more details.
 * Includes Gauss-Mehler quadrature, Gauss-Legendre quadrature, Mendenall-Weller quadrature, and the MAGIC algorithm to calculate the scattering integral
 * Full trajectory tracking of ions and target atoms
-* Human-readable input file using the TOML format
-* User-friendly error messages pinpoint the cause of errors and suggest fixes to the user
+* [Human-readable TOML-formatted input file ](https://github.com/lcpp-org/RustBCA/wiki/Input-File)
+* [Simple error messages with context to guide the reader towards solutions](https://github.com/lcpp-org/RustBCA/wiki/Error-Messages)
 * Output of energies and directions of emitted particles (reflected ions and sputtered atoms)
 * Output of final positions of implanted ions
 * Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements
