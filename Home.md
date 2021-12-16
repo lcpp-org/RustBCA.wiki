@@ -37,7 +37,7 @@ Trajectories of helium ions incident on a titanium target.
 
 <img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/spherical_geometry/sphere_trajectories_2.png" alt="Spherical geometry example - hydrogen on boron nitride dust grain." width="500"/>
 
-RustBCA has multiple geometry types, including spherical geometries. In the above example, a boron nitride dust grain is exposed to a hydrogen beam.
+RustBCA has multiple geometry types, including [spherical ](https://github.com/lcpp-org/RustBCA/wiki/Example:-Spherical-Geometry) and [triangular mesh](https://github.com/lcpp-org/RustBCA/wiki/Example:-Triangular-Mesh-Geometry) geometries. In the above example, a boron nitride dust grain is exposed to a hydrogen beam.
 
 # Features
 
