@@ -42,7 +42,7 @@ RustBCA has multiple geometry types, including [spherical ](https://github.com/l
 # Features
 
 * Ion-solid interactions for all combinations of incident ion and target species
-* Bindings for including ion-material interactions (sputtering, reflection, and implantation) in codes written in C/C++, Python, and Fortran
+* Bindings for including ion-material interactions (sputtering, reflection, and implantation) in codes written in [C/C++](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-C), [Fortran](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-Fortran), and [Python](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-Python).
 * 0D (infinite, homogeneous target), 1D (finite depth layered target), [2D geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-2D-Geometry) (triangular-mesh-based inhomogeneous composition), homogeneous [spherical geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-Spherical-Geometry), and homogeneous [triangular mesh](https://github.com/lcpp-org/RustBCA/wiki/Example:-Triangular-Mesh-Geometry) geometry
 * Amorphous solid/liquid and gaseous targets, including targets with both gaseous and liquid elements. See the page on [gaseous targets](https://github.com/lcpp-org/RustBCA/wiki/Example:-Gaseous-Targets) for more details.
 * Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition forms; Includes Biersack-Varelas interpolation to extend electronic stopping validity up to ~1 GeV/nucleon
@@ -54,7 +54,7 @@ RustBCA has multiple geometry types, including [spherical ](https://github.com/l
 * Full trajectory tracking of ions and target atoms
 * [Human-readable TOML-formatted input file ](https://github.com/lcpp-org/RustBCA/wiki/Input-File)
 * [Simple error messages with context to guide the reader towards solutions](https://github.com/lcpp-org/RustBCA/wiki/Error-Messages)
-* Output of energies and directions of emitted particles (reflected ions and sputtered atoms)
-* Output of final positions of implanted ions
-* Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements
+* Output of energies and directions of emitted particles (reflected ions and sputtered atoms). See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
+* Output of final positions of implanted ions. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
+* Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
 * Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
