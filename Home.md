@@ -22,12 +22,6 @@ Reflection coefficients of neon on tungsten, compared to experiment, the empiric
 
 +Close and Yarwood (1967)
 
-# Multiple Geometry Types
-
-<img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/spherical_geometry/sphere_trajectories_2.png" alt="Spherical geometry example - hydrogen on boron nitride dust grain." width="500"/>
-
-RustBCA has multiple geometry types, including spherical geometries. In the above example, a boron nitride dust grain is exposed to a hydrogen beam.
-
 # Implantation
 
 ![Implantation profiles of rustBCA and F-TRIDYN on a layered target.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/B4c.png)
@@ -38,6 +32,12 @@ Implantation distributions for a layered target compared to F-TRIDYN.
 ![Trajectories of helium ions on titanium.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/he_ti.png)
 
 Trajectories of helium ions incident on a titanium target.
+
+# Geometry
+
+<img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/spherical_geometry/sphere_trajectories_2.png" alt="Spherical geometry example - hydrogen on boron nitride dust grain." width="500"/>
+
+RustBCA has multiple geometry types, including spherical geometries. In the above example, a boron nitride dust grain is exposed to a hydrogen beam.
 
 # Features
 
