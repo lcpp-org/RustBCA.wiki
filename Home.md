@@ -8,26 +8,6 @@ RustBCA is a Binary Collision Approximation (BCA) code for ion-material interact
 
 BCA codes are valid for incident ion energies between approximately 10 eV to several GeV. By discretizing the collision cascade into a sequence of binary collisions, BCA codes can accurately and efficiently model reflection, implantation, sputtering, transmission, and displacement damage. rustBCA models the material amorphously, and cannot capture phenomena such as ion channeling. BCA codes are zero-temperature and typically do not include temperature effects. RustBCA has been extensively benchmarked against F-TRIDYN (Drobny et al., 2017), (semi-)empirical formulas such as Yamamura and Bohdansky for sputtering yields, Thomas for reflection coefficients, molecular dynamics simulations, and experimental data (where available).
 
-# Features
-
-* Ion-solid interactions for all combinations of incident ion and target species
-* Bindings for including ion-material interactions (sputtering, reflection, and implantation) in codes written in C/C++, Python, and Fortran
-* 0D (infinite, homogeneous target), 1D (finite depth layered target), 2D geometry (triangular-mesh-based inhomogeneous composition), homogeneous spherical geometry, and homogeneous triangular mesh geometry
-* Amorphous solid/liquid and gaseous targets, including targets with both gaseous and liquid elements
-* Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition forms; Includes Biersack-Varelas interpolation to extend electronic stopping validity up to ~1 GeV/nucleon
-* Biersack-Haggmark high-energy free-flight paths to greatly speed up high-energy simulations by neglecting very small angle scattering
-* Includes Kr-C, ZBL, Lenz-Jensen, and Moliere screened-Coulomb potentials; Includes Lennard-Jones 12-6, Lennard-Jones 6.5-6, and Morse attractive-repulsive interaction potentials using the experimental Adaptive Chebyshev Proxy Rootfinder with Adaptive Subdivision
-* Includes Newton-Raphson for simple root-finding and optionally includes Adaptive Chebyshev Proxy Rootfinder with Automatic Subdivision and Polynomial root-finding algorithms through the [rcpr](https://github.com/drobnyjt/rcpr) crate for solving the distance-of-closest-approach problem
-* Multiple interaction potentials can be used in a single simulation - for example, the He-W interaction can be specified as a Lennard-Jones 12-6 while the W-W interaction can be specified as a Kr-C, for any number of potentials or species
-* Includes Gauss-Mehler quadrature, Gauss-Legendre quadrature, Mendenall-Weller quadrature, and the MAGIC algorithm to calculate the scattering integral
-* Full trajectory tracking of ions and target atoms
-* Human-readable input file using the TOML format
-* User-friendly error messages pinpoint the cause of errors and suggest fixes to the user
-* Output of energies and directions of emitted particles (reflected ions and sputtered atoms)
-* Output of final positions of implanted ions
-* Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements
-* Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
-
 # Sputtering
 
 ![Sputtering yields of silicon for helium, beryllium, oxygen, neon, aluminum, silicon, argon, titanium, copper, krypton, xenon, ytterbium, tungsten, gold, lead, and uranium ions.](https://github.com/lcpp-org/RustBCA/blob/main/paper/corrected_yields.png)
@@ -58,3 +38,23 @@ Implantation distributions for a layered target compared to F-TRIDYN.
 ![Trajectories of helium ions on titanium.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/he_ti.png)
 
 Trajectories of helium ions incident on a titanium target.
+
+# Features
+
+* Ion-solid interactions for all combinations of incident ion and target species
+* Bindings for including ion-material interactions (sputtering, reflection, and implantation) in codes written in C/C++, Python, and Fortran
+* 0D (infinite, homogeneous target), 1D (finite depth layered target), 2D geometry (triangular-mesh-based inhomogeneous composition), homogeneous spherical geometry, and homogeneous triangular mesh geometry
+* Amorphous solid/liquid and gaseous targets, including targets with both gaseous and liquid elements
+* Low energy (<25 keV/nucleon) electronic stopping modes include local (Oen-Robinson), nonlocal (Lindhard-Scharff), and equipartition forms; Includes Biersack-Varelas interpolation to extend electronic stopping validity up to ~1 GeV/nucleon
+* Biersack-Haggmark high-energy free-flight paths to greatly speed up high-energy simulations by neglecting very small angle scattering
+* Includes Kr-C, ZBL, Lenz-Jensen, and Moliere screened-Coulomb potentials; Includes Lennard-Jones 12-6, Lennard-Jones 6.5-6, and Morse attractive-repulsive interaction potentials using the experimental Adaptive Chebyshev Proxy Rootfinder with Adaptive Subdivision
+* Includes Newton-Raphson for simple root-finding and optionally includes Adaptive Chebyshev Proxy Rootfinder with Automatic Subdivision and Polynomial root-finding algorithms through the [rcpr](https://github.com/drobnyjt/rcpr) crate for solving the distance-of-closest-approach problem
+* Multiple interaction potentials can be used in a single simulation - for example, the He-W interaction can be specified as a Lennard-Jones 12-6 while the W-W interaction can be specified as a Kr-C, for any number of potentials or species
+* Includes Gauss-Mehler quadrature, Gauss-Legendre quadrature, Mendenall-Weller quadrature, and the MAGIC algorithm to calculate the scattering integral
+* Full trajectory tracking of ions and target atoms
+* Human-readable input file using the TOML format
+* User-friendly error messages pinpoint the cause of errors and suggest fixes to the user
+* Output of energies and directions of emitted particles (reflected ions and sputtered atoms)
+* Output of final positions of implanted ions
+* Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements
+* Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
