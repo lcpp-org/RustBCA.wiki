@@ -1,4 +1,4 @@
-RustBCA has implemented default options for many of the options that are likely not useful to the average user. The default options are the following:
+RustBCA has implemented default options for many of the options that are likely not useful to the average user. As an example of a minimal input file, see the [0D Boron Nitride example input file](https://github.com/lcpp-org/RustBCA/blob/dev/examples/boron_nitride_0D.toml). The default options are the following:
 
 # Options
 
