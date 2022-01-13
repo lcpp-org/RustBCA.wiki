@@ -17,8 +17,15 @@ RustBCA has implemented default options for many of the options that are likely 
 * `use_hdf5`: `false`
 * `track_displacements`: `false` displacements file is very large.
 * `track_energy_losses`: `false` energy loss file is very large.
+* `num_threads`: Defaults to 1 cpu thread.
+* `num_chunks`: Defaults to 1. This parameter is only meaningful for very, very large simulations that don't fit into RAM in their entirety.
 
 # Material Parameters
 
 * `surface_binding_model`: Planar, target-averaged
 * `bulk_binding_model`: Average
+* `interaction_index`: Nearly all simulations will use a universal screened Coulomb potential - so by default, the interaction potential is the same for all particles in the simulation.
+
+# Particle Parameters
+
+* `interaction_index`: Nearly all simulations will use a universal screened Coulomb potential - so by default, the interaction potential is the same for all particles in the simulation.
