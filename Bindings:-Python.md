@@ -1,5 +1,7 @@
 ### Note: PyO3 May not build correctly on MacOS. See Issue [#143](https://github.com/lcpp-org/RustBCA/issues/143)
 
+### Note: an Anaconda user has reported errors attempting to install the RustBCA Python bindings. See Issue [#173](https://github.com/lcpp-org/RustBCA/issues/173) for the most up-to-date information on this unresolved issue.
+
 First, the Python bindings require the following Python3 modules to be installed:
 * `setuptools_rust`
 * `testresources`
