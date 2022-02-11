@@ -47,17 +47,19 @@ Energy distribution of tungsten sputtered by helium at 1 keV
 
 # Parameters for Simple BCA (Py and C)
 
- - `x, y, z`: starting position in angstroms (Recommended: 0, 0, 0) Note: not used for simple_bca_list_py
- - `ux, uy, uz`: initial direction Note: ux cannot be exactly 0 due to gimbal lock.
- - `E`: energy in eV
- - `Z1`: atomic number of incident ion
- - `M1`: atomic mass of incident ion (amu)
- - `Ec1`: cutoff energy of incident ion (eV)
- - `Es1`: surface binding energy of incident ion (eV)
+`simple_bca_py` and `simple_bca_list_py` can be used for simple targets (that is, targets made of one species instead of compound targets).
+
+ - `x, y, z`: starting position in angstroms (Recommended: 0, 0, 0); **Note**: not used for simple_bca_list_py
+ - `ux, uy, uz`: initial direction(s); **Note**: ux cannot be exactly 0 due to gimbal lock.
+ - `E`: energy/energies in eV
+ - `Z1`: atomic number(s) of incident ion(s)
+ - `M1`: atomic mass(es) of incident ion(s) (amu)
+ - `Ec1`: cutoff energy/energies of incident ion (eV)
+ - `Es1`: surface binding energy/energies of incident ion (eV)
  - `Z2`: atomic number of material
  - `M2`: atomic mass of material (amu)
- - `Ec2`: cutoff energy of material (eV)
- - `Es2`: surface binding energy of material (eV)
+ - `Ec2`: cutoff energyof material (eV)
+ - `Es2`: surface binding energyof material (eV)
  - `n2`: number density of material (1/angstrom^3)
  - `Eb2`: bulk binding energy of material (eV)
 
