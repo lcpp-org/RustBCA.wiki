@@ -6,7 +6,7 @@
 First, the Python bindings require the following Python3 modules to be installed:
 * `setuptools_rust`
 * `testresources`
-* And the Rust compiler, `rustc`, must be available on your system PATH.
+* `rustc`, must be available on your system PATH.
 * On Windows machines, you may need to install the [Visual Studio C++ Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022).
 
 Running:
@@ -14,9 +14,9 @@ Running:
 
 Will compile RustBCA as a library, construct the Python bindings, and build a python module, libRustBCA.pybca, that can be immediately imported into any Python script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder.
 
-# examples/test_rustbca.py
+# Python Bindings Example
 
-`test_rustbca.py` uses `simple_bca_list_py()` to simulate 1 keV helium on tungsten. To run, you need the Python bindings installed (see above), matplotlib, and numpy. It compares the sputtering yield to Yamamura's formula, and the reflection coefficient to Thomas' formula. It also produces the sputtered energy distribution and the implanted depth distribution using matplotlib.
+`examples/test_rustbca.py` uses `simple_bca_list_py()` to simulate 1 keV helium on tungsten. To run, you need the Python bindings installed (see above), matplotlib, and numpy. It compares the sputtering yield to Yamamura's formula, and the reflection coefficient to Thomas' formula. It also produces the sputtered energy distribution and the implanted depth distribution using matplotlib.
 
 Run the test on the command line:
 
