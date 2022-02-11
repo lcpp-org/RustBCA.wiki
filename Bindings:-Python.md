@@ -1,7 +1,7 @@
 # Installing Python bindings
 
-**Note: PyO3 May not build correctly on MacOS. See Issue [#143](https://github.com/lcpp-org/RustBCA/issues/143)
-**
+**Note: PyO3 May not build correctly on MacOS. See Issue [#143](https://github.com/lcpp-org/RustBCA/issues/143)**
+
 
 First, the Python bindings require the following Python3 modules to be installed:
 * `setuptools_rust`
