@@ -16,12 +16,14 @@ Will compile RustBCA as a library, construct the Python bindings, and build a py
 
 # Python Bindings Example
 
-`examples/test_rustbca.py` uses `simple_bca_list_py()` to simulate 1 keV helium on tungsten. To run, you need the Python bindings installed (see above), matplotlib, and numpy. It compares the sputtering yield to Yamamura's formula and the reflection coefficient to Thomas' formula. Differences between RustBCA simulation results and these formulas at moderate energy should be within 10% for most materials. It also produces the sputtered energy distribution and the implanted depth distribution using matplotlib.
+`examples/test_rustbca.py` uses `simple_bca_list_py()` to simulate 1 keV helium on tungsten. To run, you need the Python bindings installed (see above), matplotlib, and numpy. It compares the sputtering yield to Yamamura's formula and the reflection coefficient to Thomas' formula. Differences between RustBCA simulation results and these formulas at moderate energy should be within 10% for most materials; it also produces the sputtered energy distribution and the implanted depth distribution using matplotlib, displayed below.
 
-Run the test on the command line:
+To run the example, simply call the script from the command line:
 
 ```
 C:\rustbca>python examples\test_rustbca.py
+or
+username@PCNAME:/rustbca$python3 examples/test_rustbca.py
 ```
 
 Sample output of test_rustbca.py looks like this:
