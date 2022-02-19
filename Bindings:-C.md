@@ -9,65 +9,6 @@ To use RustBCA's libraries, first, ensure you have updated Python libraries (on 
 If you've built with the python bindings (`--features python`), include the python libraries to build:
 `g++ RustBCA.c -I/usr/include/python3.8 -lpython3.8`
 
-# Example of C++ Bindings in Use
-
-`RustBCA.c`
-```
-#include "RustBCA.h"
-#include <iostream>
-#include <vector>
-
-int main() {
-  OutputBCA output;
-
-  double velocities[2][3] = {{500000.0, 0.1, 0.0}, {500000.0, 0.1, 0.0}};
-  double Z[1] = {74.0};
-  double m[1] = {184.0};
-  double n[1] = {0.06306};
-  double Ec[1] = {1.0};
-  double Es[1] = {8.79};
-  double Eb[1] = {0.0};
-
-  InputCompoundBCA input = {
-      2,
-      velocities,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1,
-      Z,
-      m,
-      n,
-      Ec,
-      Es,
-      Eb
-    };
-
-  //output = simple_bca_c(0., 0., 0., 0.5, 0.5, 0.00, 2000.0, 2.0, 4.0, 1.0, 0.0, 74.0, 184.0, 1.0, 8.79, 0.06306, 0.0);
-
-  output = compound_bca_list_c(input);
-
-  std::cout << "Particle 1 Z: ";
-  std::cout << output.particles[0][0];
-  std::cout << std::endl;
-
-  std::cout << "Particle 1 E [eV]: ";
-  std::cout << output.particles[0][2];
-  std::cout << std::endl;
-
-  std::cout << "Particle 2 Z: ";
-  std::cout << output.particles[1][0];
-  std::cout << std::endl;
-
-  std::cout << "Particle 2 E [eV]: ";
-  std::cout << output.particles[1][2];
-  std::cout << std::endl;
-
-
-  return 0.;
-}
-```
 
 # InputSimpleBCA
 
@@ -148,3 +89,63 @@ Z, M, E, x, y, z, ux, uy, uz: atomic number, atomic mass (amu) energy (eV), posi
  - Es2: surface binding energy of material (eV)
  - n2: number density of material (1/angstrom^3)
  - Eb2: bulk binding energy of material (eV)
+
+# Example of C++ Bindings in Use
+
+`RustBCA.c`
+```
+#include "RustBCA.h"
+#include <iostream>
+#include <vector>
+
+int main() {
+  OutputBCA output;
+
+  double velocities[2][3] = {{500000.0, 0.1, 0.0}, {500000.0, 0.1, 0.0}};
+  double Z[1] = {74.0};
+  double m[1] = {184.0};
+  double n[1] = {0.06306};
+  double Ec[1] = {1.0};
+  double Es[1] = {8.79};
+  double Eb[1] = {0.0};
+
+  InputCompoundBCA input = {
+      2,
+      velocities,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1,
+      Z,
+      m,
+      n,
+      Ec,
+      Es,
+      Eb
+    };
+
+  //output = simple_bca_c(0., 0., 0., 0.5, 0.5, 0.00, 2000.0, 2.0, 4.0, 1.0, 0.0, 74.0, 184.0, 1.0, 8.79, 0.06306, 0.0);
+
+  output = compound_bca_list_c(input);
+
+  std::cout << "Particle 1 Z: ";
+  std::cout << output.particles[0][0];
+  std::cout << std::endl;
+
+  std::cout << "Particle 1 E [eV]: ";
+  std::cout << output.particles[0][2];
+  std::cout << std::endl;
+
+  std::cout << "Particle 2 Z: ";
+  std::cout << output.particles[1][0];
+  std::cout << std::endl;
+
+  std::cout << "Particle 2 E [eV]: ";
+  std::cout << output.particles[1][2];
+  std::cout << std::endl;
+
+
+  return 0.;
+}
+```
