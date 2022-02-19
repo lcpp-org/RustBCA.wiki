@@ -58,13 +58,3 @@ RustBCA has multiple geometry types, including [spherical ](https://github.com/l
 * Output of final positions of implanted ions. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
 * Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
 * Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
-
-# Physics
-
-```mermaid
-  graph TD;
-      A-->B;
-      A-->C;
-      B-->D;
-      C-->D;
-```
