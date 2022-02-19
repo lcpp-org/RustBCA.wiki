@@ -9,38 +9,9 @@ To use RustBCA's libraries, first, ensure you have updated Python libraries (on 
 If you've built with the python bindings (`--features python`), include the python libraries to build:
 `g++ RustBCA.c -I/usr/include/python3.8 -lpython3.8`
 
+# Compound BCA
 
-# InputSimpleBCA
-
-Input simple BCA is a struct for passing data from a PIC to RustBCA. It has the following structure:
-
-```
-struct InputSimpleBCA {
-  uintptr_t len;
-  // vx vy vz [m/s]
-  double (*velocities)[3];
-  // atomic number of incident ion(s)
-  double Z1;
-  // atomic mass of incident ion(s) [AMU]
-  double m1;
-  // cutoff energy of incident ion(s) [eV]
-  double Ec1;
-  // surface binding energy of incident ion(s) [eV]
-  double Es1;
-  // atomic number of target
-  double Z2;
-  // atomic mass of target [amu]
-  double m2;
-  // number density of target [1/angstrom^3]
-  double n2;
-  // cutoff energy of target [eV]
-  double Ec2;
-  // surface binding energy of target [eV]
-  double Es2;
-  // bulk binding energy of target [eV]
-  double Eb2;
-};
-```
+The preferred C interface function is currently `compound_bca_list_c`. This function takes one input, InputCompoundBCA, and outputs and has one output, OutputBCA. These are described below.
 
 # InputCompoundBCA
 
@@ -67,7 +38,12 @@ struct InputCompoundBCA {
 Where `len` is the number of particles, `velocities` is a list of incident ion velocities, and the material and ion parameters are as stated previously.
 
 # OutputBCA
-
+```
+struct OutputBCA {
+  uintptr_t len;
+  double (*particles)[9];
+};
+```
 The output of OutputBCA is these parameters:
 ```
 len: number of particles in OutputBCA
