@@ -11,6 +11,10 @@ If you've built with the python bindings (`--features python`), include the pyth
 
 The preferred C interface function is currently `compound_bca_list_c`. This function takes one input, InputCompoundBCA, and outputs and has one output, OutputBCA. These are described below.
 
+```
+OutputBCA compound_bca_list_c(InputCompoundBCA input);
+```
+
 # InputCompoundBCA
 
 InputCompoundBCA is for multi-component targets, but one species of incident ion. It has the structure:
