@@ -3,10 +3,10 @@ RustBCA comes with some Python scripts for running the code, generating data fro
 # formulas.py
 
 `formulas.py` includes empirical formulas for sputtering and reflection. Specifically, the script contains formulas for:
-* Thomas et al.'s reflection coefficient formula
-* Wierzbicki and Biersack's reflection coefficient formula
-* Bohdansky's light and heavy ion sputtering yield formulas
-* Yamamura's sputtering yield formula
+* Thomas et al.'s reflection coefficient formula (`thomas_reflection`)
+* Wierzbicki and Biersack's reflection coefficient formula (wierzibicki_biersack`)
+* Bohdansky's light and heavy ion sputtering yield formulas (`bohdansky_light_ion` and `bohdansky_heavy_ion`)
+* Yamamura's sputtering yield formula (`yamamrua`)
 
 Each formula takes three arguments - ion, a dictionary with labels for material parameters (examples can be found in `/scripts/materials.py`, target, a similar dictionary, and energy_eV, the incident ion energy. Angular dependence is not included in these formulas, although forms of Yamamura and Bohdansky exist that include it.
 
