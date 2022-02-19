@@ -53,7 +53,9 @@ Where `len` is the number of particles, `velocities` is a list of incident ion v
 # OutputBCA
 ```
 struct OutputBCA {
+  /// number of output particles (implanted, reflected, sputtered)
   uintptr_t len;
+  /// output particle parameters, energies, and directions
   double (*particles)[9];
 };
 ```
