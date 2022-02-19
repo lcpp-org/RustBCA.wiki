@@ -1,9 +1,7 @@
 C/C++ bindings are also provided by libRustBCA. Pure C bindings can be provided with `cbindgen`, but the `RustBCA.h` file automatically generated frmo `cbindgen` needs to manually have the math constants added, as those don't transliterate directly between Rust and C. Building libRustBCA with:
 `cargo build --release --lib`
 
-Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings.
-
-To use RustBCA's libraries, first, ensure you have updated Python libraries (on linux: `apt-get install python3-dev`). Then, make sure the RustBCA shared library is accessible to g++. Then, build with:
+Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings. To use, make sure the RustBCA shared library is accessible to g++. Then, build with:
 `g++ RustBCA.c`
 
 If you've built with the python bindings (`--features python`), include the python libraries to build:
@@ -19,18 +17,29 @@ InputCompoundBCA is for multi-component targets, but one species of incident ion
 ```
 struct InputCompoundBCA {
   uintptr_t len;
-  /// vx, vy, vz
+  /// vx, vy, vz, in m/s
   double (*velocities)[3];
+  /// atomic number of incident ions
   double Z1;
+  /// atomic mass of incident ions in amu
   double m1;
+  /// cutoff energy of incident ions in eV
   double Ec1;
+  /// surface binding energy of incident ions in eV
   double Es1;
+  /// number of species that make up compound target. >0
   uintptr_t num_species_target;
+  /// pointer to array of compound target atomic numbers
   double *Z2;
+  /// pointer to array of compound target atomic masses in amu
   double *m2;
+  /// pointer to array of compound target atomic number densities in 1/Angstrom^3
   double *n2;
+  /// pointer to array of compound target cutoff energies in eV
   double *Ec2;
+  /// pointer to array of compound target surface binding energies in eV
   double *Es2;
+  /// pointer to array of compound target bulk binding energies in eV
   double *Eb2;
 };
 ```
@@ -47,7 +56,7 @@ struct OutputBCA {
 The output of OutputBCA is these parameters:
 ```
 len: number of particles in OutputBCA
-Z, M, E, x, y, z, ux, uy, uz: atomic number, atomic mass (amu) energy (eV), position (angstrom), direction
+/// [Z, M, E, x, y, z, ux, uy, uz]: atomic number, atomic mass (amu) energy (eV), position (angstrom), direction
 ```
 
 # Parameters for Simple BCA
