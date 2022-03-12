@@ -50,7 +50,7 @@ compound_tagged_bca_list_py(ux, uy,  uz, energy, Z1, m1, Ec1, Es1, Z2, m2, Ec2, 
 runs a BCA simulation for a list of particles and outputs a list of sputtered, reflected, and implanted particles.
 
 Args:
-- `energies` (list(f64)): initial ion energies in eV.
+- `energies (list(f64))`: initial ion energies in eV.
 - `ux (list(f64))`: initial ion directions x. ux != 0.0 to avoid gimbal lock
 - `uy (list(f64))`: initial ion directions y.
 - `uz (list(f64))`: initial ion directions z.
