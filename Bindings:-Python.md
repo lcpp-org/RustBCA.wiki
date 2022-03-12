@@ -68,7 +68,9 @@ Args:
 Returns:
 - `output (NX9 list of lists of f64)`: each row in the list represents an output particle (implanted,
 sputtered, or reflected). Each row consists of:
+
 `[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]`
+
 - `incident (list(bool))`: whether each row of output was an incident ion or originated in the target
 
 # Parameters for Simple BCA
