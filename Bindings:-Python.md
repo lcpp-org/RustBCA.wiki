@@ -51,25 +51,25 @@ runs a BCA simulation for a list of particles and outputs a list of sputtered, r
 
 Args:
 - `energies` (list(f64)): initial ion energies in eV.
-- `ux` (list(f64)): initial ion directions x. ux != 0.0 to avoid gimbal lock
-- `uy` (list(f64)): initial ion directions y.
-- `uz` (list(f64)): initial ion directions z.
-- `Z1` (list(f64)): initial ion atomic numbers.
-- `m1` (list(f64)): initial ion masses in amu.
-- `Ec1` (list(f64)): ion cutoff energies in eV. If ion energy < Ec1, it stops in the material.
-- `Es1` (list(f64)): ion surface binding energies. Assumed planar.
-- `Z2` (list(f64)): target material species atomic numbers.
-- `m2` (list(f64)): target material species masses in amu.
-- `Ec2` (list(f64)): target material species cutoff energies in eV. If recoil energy < Ec2, it stops in the material.
-- `Es2` (list(f64)): target species surface binding energies. Assumed planar.
-- `n2` (list(f64)): target material species atomic number densities in inverse cubic Angstroms.
-- `Eb2` (list(f64)): target material species bulk binding energies in eV.
+- `ux (list(f64))`: initial ion directions x. ux != 0.0 to avoid gimbal lock
+- `uy (list(f64))`: initial ion directions y.
+- `uz (list(f64))`: initial ion directions z.
+- `Z1 (list(f64))`: initial ion atomic numbers.
+- `m1 (list(f64))`: initial ion masses in amu.
+- `Ec` (list(f64))`: ion cutoff energies in eV. If ion energy < Ec1, it stops in the material.
+- `Es` (list(f64))`: ion surface binding energies. Assumed planar.
+- `Z2 (list(f64))`: target material species atomic numbers.
+- `m2 (list(f64))`: target material species masses in amu.
+- `Ec2 (list(f64))`: target material species cutoff energies in eV. If recoil energy < Ec2, it stops in the material.
+- `Es2 (list(f64))`: target species surface binding energies. Assumed planar.
+- `n2 (list(f64))`: target material species atomic number densities in inverse cubic Angstroms.
+- `Eb2 (list(f64))`: target material species bulk binding energies in eV.
 
 Returns:
-- `output` (NX9 list of f64): each row in the list represents an output particle (implanted,
+- `output (NX9 list of lists of f64)`: each row in the list represents an output particle (implanted,
 sputtered, or reflected). Each row consists of:
-[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
-- `incident` (list(bool)): whether each row of output was an incident ion or originated in the target
+`[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]`
+- `incident (list(bool))`: whether each row of output was an incident ion or originated in the target
 
 # Parameters for Simple BCA
 
