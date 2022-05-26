@@ -58,3 +58,7 @@ RustBCA has multiple geometry types, including [spherical ](https://github.com/l
 * Output of final positions of implanted ions. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
 * Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
 * Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
+
+# Why RustBCA?
+
+BCA codes are among the oldest ion-material interaction codes; there are many options to choose from. RustBCA is the only open source BCA code that produces accepted values for sputtering yields, reflection coefficients, and implantation distributions for a wide range of incident ion and target conditions. [iradina](https://www.nano.uni-jena.de/en/iradina)is also open source, but there are no published comparisons to accepted values for these quantities. SRIM is publicly available, but has significant correctness issues. TRIDYN and SDTrimSP are not open source, and the former may have correctness issues with regards to the MAGIC formula. GEANT4 has an ion-material interactions module, but it does not simulate phenomena such as sputtering nor is the code appropriate for low energies.
