@@ -32,7 +32,7 @@ Optional Dependencies:
 - `cargo build --release` will build the code with optimizations in `target/release/`
 4. input.toml is the default input file -- see [Usage](https://github.com/lcpp-org/RustBCA/wiki/Usage,-Input-File,-and-Output-Files) for more information
 5. `cargo test` will run all required tests
-6. `cargo run --release examples/layered_target.toml` will run a basic simulation of 2 keV helium on a layered TiO2-Al-Si target.
+6. `cargo run --release examples/layered_geometry.toml` will run a basic simulation of 2 keV helium on a layered TiO2-Al-Si target.
 
 ### Optional dependencies
 
