@@ -115,7 +115,7 @@ The surface binding energy is the interaction energy of a particle with the surf
 The bulk binding energy is the average energy required to remove a material atom from the lattice. In the BCA, it is applied as a one-time energy loss to atoms moved from their original locations in the material.
 
 ## Particle Parameters
-* **length_unit** (string): unit of length quantities in particle input section. Can be one of: ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
+* **length_unit** (string): unit of length quantities in particle input section. Can be one of: ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters. **NOTE: if using an arbitrary float, it must be enclosed in quotation marks to be correctly parsed.**
 * **energy_unit** (string): unit of energy quantities in particle input section. Can be one of: EV, J, or an arbitrary float, e.g. "1e-6", for a value in Joules
 * **mass_unit** (string): unit of mass quantities in particle input section. Can be one of: AMU, KG, or an arbitrary float, e.g. "1e-6", for a value in kilograms
 * **N** (list(int)): number of incident ions to simulate 
