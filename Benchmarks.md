@@ -2,7 +2,7 @@ This page will serve to collect the results of benchmarks of RustBCA. These incl
 
 ### Hydrogen on Nickel compared to EAM and Experiment
 
-See [examples/benchmark_eam.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/benchmark_eam.py).
+See [examples/benchmark_eam.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/benchmark_eam.py). EAM and Experimental data from https://doi.org/10.1016/0022-3115(84)90433-1.
 
 ![benchmark_h_ni](https://user-images.githubusercontent.com/37962344/197263781-bbb1b23b-ea6f-43bb-8631-890ee4058fd3.png)
 
