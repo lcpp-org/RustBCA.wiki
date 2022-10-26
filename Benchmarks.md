@@ -1,6 +1,6 @@
 This page will serve to collect the results of post-release benchmarks of RustBCA. These include comparisons to other codes, comparisons to (semi-)empirical formulas, and comparisons to experimental data where available. Benchmarks can be requested using the [benchmark] flag when creating a new issue.
 
-### Hydrogen on Nickel compared to EAM and Experiment
+### Hydrogen on Nickel compared to EAM and Experiment: Default Settings and Realistic Interatomic Potentials
 
 See [examples/benchmark_eam.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/benchmark_eam.py). EAM and Experimental data from https://doi.org/10.1016/0022-3115(84)90433-1.
 
