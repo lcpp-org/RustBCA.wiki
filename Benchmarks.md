@@ -26,7 +26,21 @@ However, if they had used another BCA, such as SDTrimSP or RustBCA, they would h
 
 ![sputtering_benchmark](https://user-images.githubusercontent.com/37962344/199622974-4bd06ef0-31bc-4ee9-a51a-2706f1d30afc.png)
 
-I used the literature value for tungsten's bulk binding energy, 3.0 eV, the values in materials.py for everything else, and 100,000 ion trajectories using the Python bindings.
+I used the literature value for tungsten's bulk binding energy, 3.0 eV, the values in materials.py for everything else, and 100,000 ion trajectories using the Python bindings on the development branch (at time of writing). To recreate the RustBCA results:
+
+```
+from libRustBCA.pybca import *
+from scripts.materials import *
+import numpy as np
+
+tungsten['Eb'] = 3.0
+
+energies = np.logspace(2, 3, 100)
+y = [sputtering_yield(argon, tungsten, energy, 0.0, 100000) for energy in energies]
+
+plt.plot(energies, y)
+plt.show()
+```
 
 MD paper: https://doi.org/10.1016/j.commatsci.2022.111876
 
