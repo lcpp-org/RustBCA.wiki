@@ -29,5 +29,6 @@ However, if they had used another BCA, such as SDTrimSP or RustBCA, they would h
 I used the literature value for tungsten's bulk binding energy, 3.0 eV, the values in materials.py for everything else, and 100,000 ion trajectories using the Python bindings.
 
 MD paper: https://doi.org/10.1016/j.commatsci.2022.111876
+
 AC∀T paper: https://doi.org/10.15748/jasse.3.165
 
