@@ -15,3 +15,19 @@ Using the default settings, RustBCA performs well when compared to both experime
 See [this example](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_morse.py) for the script to run the Morse potential simulations for the above figure.
 
 By introducing the Morse potential for H-Ni (D=5.497E-20 J, r0=2.782 A, alpha=1.419 1/A) and increasing the surface binding energy for H to the literature value for H on Ni surfaces of 2.5 eV (from the default assumption of 1.5 eV), and choosing a nonlocal electronic stopping model with an appropriate correction applied (ck=1.09), the results at low energy can be significantly improved. However, since the high-energy (that is, small-r) behavior of the Morse potential does not approach the correct value (that is, a screened coulomb-like potential) the accuracy decreases significantly above about 200 eV.
+
+## Argon on Tungsten MD and ACAT
+
+[This paper](https://doi.org/10.1016/j.commatsci.2022.111876) shows a plot with data extracted from an AC∀T paper that they use to suggest that BCA codes do not produce accurate sputtering yields compared to MD codes:
+
+"We see that our results are considerably lower than the ones obtained using BCA... BCA is heavily influenced by the parameterization used for the particular case, and at low energies BCA has been seen to overestimate the results... "
+
+However, if they had used another BCA, such as SDTrimSP or RustBCA, they would not have been able to reach such a surprising conclusion:
+
+![sputtering_benchmark](https://user-images.githubusercontent.com/37962344/199622974-4bd06ef0-31bc-4ee9-a51a-2706f1d30afc.png)
+
+I used the literature value for tungsten's bulk binding energy, 3.0 eV, the values in materials.py for everything else, and 100,000 ion trajectories using the Python bindings.
+
+MD paper: https://doi.org/10.1016/j.commatsci.2022.111876
+AC∀T paper: https://doi.org/10.15748/jasse.3.165
+
