@@ -22,7 +22,7 @@ By introducing the Morse potential for H-Ni (D=5.497E-20 J, r0=2.782 A, alpha=1.
 
 "We see that our results are considerably lower than the ones obtained using BCA... BCA is heavily influenced by the parameterization used for the particular case, and at low energies BCA has been seen to overestimate the results... "
 
-However, if they had used another BCA, such as SDTrimSP or RustBCA, they would not have been able to reach such a surprising conclusion:
+However, if they had used another BCA, such as SDTrimSP or RustBCA, they would have had markedly better agreement:
 
 ![sputtering_benchmark](https://user-images.githubusercontent.com/37962344/199622974-4bd06ef0-31bc-4ee9-a51a-2706f1d30afc.png)
 
