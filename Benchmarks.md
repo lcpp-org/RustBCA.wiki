@@ -16,7 +16,7 @@ See [this example](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_mo
 
 By introducing the Morse potential for H-Ni (D=5.497E-20 J, r0=2.782 A, alpha=1.419 1/A) and increasing the surface binding energy for H to the literature value for H on Ni surfaces of 2.5 eV (from the default assumption of 1.5 eV), and choosing a nonlocal electronic stopping model with an appropriate correction applied (ck=1.09), the results at low energy can be significantly improved. However, since the high-energy (that is, small-r) behavior of the Morse potential does not approach the correct value (that is, a screened coulomb-like potential) the accuracy decreases significantly above about 200 eV.
 
-## Argon on Tungsten MD and ACAT
+## Argon on Tungsten MD and AC∀T
 
 [This paper](https://doi.org/10.1016/j.commatsci.2022.111876) shows a plot with data extracted from an AC∀T paper that they use to suggest that BCA codes do not produce accurate sputtering yields compared to MD codes:
 
