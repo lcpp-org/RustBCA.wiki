@@ -11,8 +11,8 @@ Without optional features, RustBCA should compile with one command using rustup/
 **Installation instructions (on most systems)**
 After installing rustup:
 ```
-git clone https://github.com/lcpp-org/rustbca
-cd rustbca
+git clone https://github.com/lcpp-org/RustBCA
+cd RustBCA
 cargo build --release
 ```
 
