@@ -2,14 +2,13 @@ Without optional features, RustBCA should compile with one command using rustup/
 
 # Installation
 
-Manual Dependences:
+**Manual Dependences:**
 * [rustup](https://rustup.rs), the Rust toolchain (includes cargo, the Rust package manager, rustc, the Rust compiler, and more).
 
-Automatic Dependencies:
+**Automatic Dependencies:**
 * see [Cargo.toml](https://github.com/lcpp-org/RustBCA/blob/main/Cargo.toml) for a complete list
 
-Optional Dependencies (I recommend you start without these until you know you need them):
-* PyO3
+**Optional Dependencies (I recommend you start without these until you know you need them):**
 * HDF5 libraries
 * `rcpr`: https://github.com/drobnyjt/rcpr the CPR and polynomial rootfinder, required for using attractive-repulsive interaction potentials such as Lennard-Jones or Morse, may require the following to be installed, depending on the system:
   * gcc
