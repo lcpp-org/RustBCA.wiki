@@ -8,6 +8,14 @@ Without optional features, RustBCA should compile with one command using rustup/
 **Automatic Dependencies:**
 * see [Cargo.toml](https://github.com/lcpp-org/RustBCA/blob/main/Cargo.toml) for a complete list
 
+**Installation instructions (on most systems)**
+After installing rustup:
+```
+git clone https://github.com/lcpp-org/rustbca
+cd rustbca
+cargo build --release
+```
+
 **Optional Dependencies (I recommend you start without these until you know you need them):**
 * HDF5 libraries
 * `rcpr`: https://github.com/drobnyjt/rcpr the CPR and polynomial rootfinder, required for using attractive-repulsive interaction potentials such as Lennard-Jones or Morse, may require the following to be installed, depending on the system:
