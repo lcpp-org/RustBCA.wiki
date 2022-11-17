@@ -122,17 +122,17 @@ The bulk binding energy is the average energy required to remove a material atom
 * **m** (list(float)): Atomic mass of incident ions 
 * **Z** (list(int)): Atomic number of incident ions
 * **E** (list(float)): Initial energy of incident ions. Alternatively, one can use one of the following random distributions for any of the particle positions:
-1. "NORMAL"{mean, std}
-2. "UNIFORM"{min, max}
+1. Normal distribution: `{mean=f64, std=f64}`
+2. Uniform distribution: `{min=f64, max=f64}`
 * **Ec** (list(float)): Cutoff energy of incident ions
 * **Es** (list(float)): Surface binding energy of incident ions
 * **interaction_index** (list(int)): index of interaction matrix to use for this species.
 * **pos** (list((float, float, float)): Initial x, y, and z of incident ions. Alternatively, one can use one of the following random distributions for any of the particle positions:
-1. "NORMAL"{mean, std} **EXAMPLE:** `"NORMAL"{1.0, 1.0}`
-2. "UNIFORM"{min, max} **EXAMPLE:** `"UNIFORM"{0.0, 5.0}`
+1. Normal distribution: {mean=f64, std=f64} **EXAMPLE:** `{mean=1.0, std=1.0}`
+2. Uniform distribution: {min=f64, max=f64} **EXAMPLE:** `{min=0.0, max=5.0}`
 * **dir** (list((float, float, float)): Initial x-, y-, and z-direction of incident ions. **Note: x-direction cannot be equal to zero or exactly equal to 1.0 to avoid gimbal lock. On initialization, dir is normalized to a unit vector, so there must be a non-zero y or z component.** Alternatively, one can use one of the following random distributions for any of the particle positions:
-1. "NORMAL"{mean, std} 
-2. "UNIFORM"{min, max}
+1. Normal distribution: `{mean=f64, std=f64}`
+2. Uniform distribution: `{min=f64, max=f64}`
 * **particle_input_filename** (string): name of HDF5 input file (optional)
 
 ## Geometry Input
