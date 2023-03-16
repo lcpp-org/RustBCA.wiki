@@ -167,7 +167,7 @@ Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
-* **point**: (list((float, float))): list of vertices that make up the mesh.
+* **points**: (list((float, float))): list of vertices that make up the mesh.
 * **boundary**: (list(int)): indices of vertices that define the boundary of the mesh.
 * **triangles**: (list((int, int, int))): indices of the three vertices from `points` that make up each triangle.
 * **densities** (list(list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
