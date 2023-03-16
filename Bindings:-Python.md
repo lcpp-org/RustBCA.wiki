@@ -2,7 +2,6 @@
 
 **Note: PyO3 May not build correctly on MacOS. See Issue [#143](https://github.com/lcpp-org/RustBCA/issues/143)**
 
-
 First, the Python bindings require the following Python3 modules to be installed:
 * `setuptools_rust`
 * `testresources`
@@ -12,9 +11,9 @@ First, the Python bindings require the following Python3 modules to be installed
 Running the following command:
 `python3 -m pip install .`
 
-2ill compile RustBCA as a library, construct the Python bindings, and build a python module, libRustBCA.pybca, that can be immediately imported into any Python script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder.
+Will compile RustBCA as a library, construct the Python bindings, and build a python module, libRustBCA, that can be immediately imported into any Python script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder.
 
-# Sputtering yields and reflection coefficients
+# Sputtering Yields and Reflection Coefficients
 
 As of v2.0.0, RustBCA includes a simple function for calculating sputtering yields or reflection coefficients of homogeneous, single-species materials. These can be accessed in the following way:
 
