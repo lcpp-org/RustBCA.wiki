@@ -14,6 +14,23 @@ Running the following command:
 
 2ill compile RustBCA as a library, construct the Python bindings, and build a python module, libRustBCA.pybca, that can be immediately imported into any Python script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder.
 
+# Sputtering yields and reflection coefficients
+
+As of v2.0.0, RustBCA includes a simple function for calculating sputtering yields or reflection coefficients of homogeneous, single-species materials. These can be accessed in the following way:
+
+```
+from scripts.materials import *
+from libRustBCA import *
+
+energy = 1000.0 #eV
+angle = 0.0 #degrees w.r.t. surface normal
+num_samples = 1000
+
+Y = sputtering_yield(hydrogen, tungsten, energy, angle, num_samples)
+R_N, R_E = reflection_coefficient(hydrogen, tungsten, energy, angle, num_samples)
+
+```
+
 # Python Bindings Example
 
 `examples/test_rustbca.py` uses `simple_bca_list_py()` to simulate 1 keV helium on tungsten. To run, you need the Python bindings installed (see above), matplotlib, and numpy. It compares the sputtering yield to Yamamura's formula and the reflection coefficient to Thomas' formula. Differences between RustBCA simulation results and these formulas at moderate energy should be within 10% for most materials; it also produces the sputtered energy distribution and the implanted depth distribution using matplotlib, displayed below.
