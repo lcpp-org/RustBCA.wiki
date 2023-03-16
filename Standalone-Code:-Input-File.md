@@ -167,9 +167,10 @@ Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
-* **triangles**: (list((float, float, float, float, float, float))): x1, x2, x3, y1, y2, y3 for each triangle that makes up the mesh. **Note: triangles cannot have any sides of length zero**
+* **point**: (list((float, float))): list of vertices that make up the mesh.
+* **boundary**: (list(int)): indices of vertices that define the boundary of the mesh.
+* **triangles**: (list((int, int, int))): indices of the three vertices from `points` that make up each triangle.
 * **densities** (list(list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
-* **material_boundary_points** (list((float, float))): (x, y) for each point on the boundary of the material. These should be exactly the outermost boundary of the set of triangles, or there may be unexpected behavior; currently the code panics and aborts if a point is inside the material boundary but not inside any triangle.
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
 * **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
 
