@@ -167,9 +167,9 @@ Mesh 1D is an inhomogeneous target that begins at x = 0 with infinite width in y
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
-* **points**: (list((float, float))): list of vertices that make up the mesh.
+* **points**: (list(list(float, float))): (x, y) list of vertices that make up the mesh.
 * **boundary**: (list(int)): indices of vertices that define the boundary of the mesh.
-* **triangles**: (list((int, int, int))): indices of the three vertices from `points` that make up each triangle.
+* **triangles**: (list(list(int, int, int))): indices of the three vertices from `points` that make up each triangle.
 * **densities** (list(list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
 * **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
 * **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
@@ -180,8 +180,8 @@ The TriMesh geometry in RustBCA is a triangular mesh. 3D geometry is handled usi
 
 * **length_unit** (string): unit of length quantities in TriMesh input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
 * **energy_barrier_thickness**: distance away from surface that particles interact with the surface binding energy. Recommended: ~n^(-1/3) **This is in units [length_unit]**
-* **vertices**: (list((float, float, float))): x, y, x for each vertex that makes up the mesh.
-* **indices**: (list(int, int, int)): indices of vertex 1, vertex2, vertex3 for each triangle that makes up the mesh.
+* **vertices**: (list(list(float, float, float))): x, y, z for each vertex that makes up the mesh.
+* **indices**: (list(list(int, int, int))): indices of vertex 1, vertex2, vertex3 for each triangle that makes up the mesh.
 * **densities** (list(float)): list of number densities of each material species in each triangle. **This is in units [atom/length_unit^3]**
 * **electronic_stopping_correction_factors** (list(float)): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
 
