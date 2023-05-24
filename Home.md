@@ -30,7 +30,7 @@ Reflection coefficients of neon on tungsten, compared to experiment, the empiric
 
 ![Implantation profiles of rustBCA and F-TRIDYN on a layered target.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/B4c.png)
 
-Implantation distributions for a layered target compared to F-TRIDYN.
+Implantation distributions for a layered target compared to F-TRIDYN. Note that this simulation was performed using F-TRIDYN's original MAGIC coefficients, which results in slightly incorrect (~10% error) nuclear stopping powers.
 
 # Trajectories
 ![Trajectories of helium ions on titanium.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/he_ti.png)
