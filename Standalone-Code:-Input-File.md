@@ -191,6 +191,10 @@ The TriMesh geometry in RustBCA is a triangular mesh. 3D geometry is handled usi
 
 The TriMesh is a homogeneous composition, arbitrary geometry triangular mesh. TriMeshes are specified using a list of 3D vertex coordinates (`vertices`) and a list of indices of the vertices that make up each triangle. See the separate[Wiki page on the TriMesh feature](https://github.com/lcpp-org/RustBCA/wiki/Example:-Triangular-Mesh-Geometry) for more information and examples.
 
+### Homogeneous 2D Mesh
+
+The 2D homogeneous mesh is similar to Mesh2D, but has no internal inhomogeneous composition. Thus, it only has a `list(float)` for densities, a single electronic stopping correction factor, and only a list of points in `points` that define the polygonal shape that makes up the mesh. Currently, this option does not work with holes or self-intersecting polygons.
+
 ## References
 
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 94-95** (1991)
