@@ -195,6 +195,8 @@ The TriMesh is a homogeneous composition, arbitrary geometry triangular mesh. Tr
 
 The 2D homogeneous mesh is similar to Mesh2D, but has no internal inhomogeneous composition. Thus, it only has a `list(float)` for densities, a single electronic stopping correction factor, and only a list of points in `points` that define the polygonal shape that makes up the mesh. Currently, this option does not work with holes or self-intersecting polygons.
 
+HOMOGENEOUS2D is available on the dev branch; an example can be found [here](https://github.com/lcpp-org/RustBCA/blob/dev/examples/boron_nitride_wire_homogeneous.toml).
+
 ## References
 
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 94-95** (1991)
