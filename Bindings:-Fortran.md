@@ -8,7 +8,8 @@ This requires functions to be handled a little differently, so specific function
 ```
 #Build the library
 cargo build --release --lib
-cp examples/test_rustbca.f90
+#copy test source file to main directory.
+cp examples/test_rustbca.f90 .
 #Build the RustBCA Fortran wrappers
 gfortran -c rustbca.f90 target/release/liblibRustBCA.so
 #Build test_rustbca
