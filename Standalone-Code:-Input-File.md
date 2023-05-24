@@ -115,7 +115,7 @@ The surface binding energy is the interaction energy of a particle with the surf
 
 ![Diagram of bulk binding energy in rustbca](https://github.com/lcpp-org/RustBCA/blob/main/docs/input/bulk_binding.png)
 
-The bulk binding energy is the average energy required to remove a material atom from the lattice. In the BCA, it is applied as a one-time energy loss to atoms moved from their original locations in the material.
+The bulk binding energy is the average energy required to remove a material atom from the lattice. In the BCA, it is applied as a one-time energy loss to atoms moved from their original locations in the material. **NOTE**: this is distinct from the *displacement energy*, which is the energy transfer necessary to create a stable Frenkel Pair. Bulk binding energies are typically ~3eV for metals.
 
 ## Particle Parameters
 * **length_unit** (string): unit of length quantities in particle input section. Can be one of: ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters. **NOTE: if using an arbitrary float, it must be enclosed in quotation marks to be correctly parsed.**
