@@ -14,7 +14,7 @@ Caused by:
 If you encounter an error message that you do not understand or need help resolving, please open an issue and fill out the issue template for bugs.
 
 ## Error types in RustBCA
-* Numerical error: a floating point error. Typically caused by syntactically correct but physically incorrect values, such as energies given in J when eV is the specified energy unit.
-* Input error: error parsing or handling input values.
-* Geometry error: error in evaluating quantities associated with geometry; usually indicates something is wrong with the geometry input.
-* Output error: error in printing output files.
+* **Numerical error**: a floating point error. Typically caused by syntactically correct but physically incorrect values, such as energies given in J when eV is the specified energy unit.
+* **Input error**: error parsing or handling input values.
+* **Geometry error**: error in evaluating quantities associated with geometry; usually indicates something is wrong with the geometry input.
+* **Output error**: error in printing output files.
