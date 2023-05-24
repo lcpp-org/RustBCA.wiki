@@ -48,7 +48,7 @@ This is a comma-delimited file that contains a row for each binary collision ste
 
 ### [name]displacements.output
 
-This is a comma-delimited file that contains a row for each created recoil and their origin and the energy with which they were created, i.e., the recoil energy, along with the origin of the recoil and its final position. This can be used for post-processing physics calculations, such as vacancy-interstitial pair production rates or ion-driven material mixing.
+This is a comma-delimited file that contains a row for each created recoil and their origin and the energy with which they were created, i.e., the recoil energy, along with the origin of the recoil and its final position. This list defaults to include every collision, and thus can get very large. If the user specifies a displacement energy (**Ed**) for target species, only recoils created with an energy greater than the displacement energy are included. Unlike other BCA codes that only track PKAs and SKAs, RustBCA tracks all atoms set into motion by the collision cascade - this should preclude the need for Kinchin-Pease and allow displacement production numbers to be used directly. This can be used for post-processing physics calculations, such as vacancy-interstitial pair production rates or ion-driven material mixing.
 
 `M, Z, E_recoil, x_origin, y_origin, z_origin, x_final, y_final, z_final`
 
