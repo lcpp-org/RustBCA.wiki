@@ -12,4 +12,7 @@ The input file for this simulation is located below:
 
 [boron_nitride.toml](https://github.com/lcpp-org/RustBCA/blob/main/examples/boron_nitride_wire.toml)
 
+An alternate input file using the new homogeneous 2D mesh can be found on the dev branch:
+[boron_nitride_homogeneous.toml](https://github.com/lcpp-org/RustBCA/blob/dev/examples/boron_nitride_wire_homogeneous.toml)
+
 To run this input file, run `cargo run --release examples/boron_nitride_wire.toml` in the rustbca directory.
