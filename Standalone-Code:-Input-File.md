@@ -4,7 +4,7 @@ RustBCA accepts up to two command line arguments that allow the user to specify 
 
 # Input File Fields
 
-****NOTE**: When writing floats by hand, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points as valid floating point numbers. E.g., you must use `10.0` instead of `10.` when writing input files by hand. This is not an issue when writing input files with the toml Python library, so long as the specific numpy encoder is used.** 
+****NOTE**: When writing floats by hand, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points as valid floating point numbers. E.g., you must use `10.0` instead of `10.` when writing input files by hand. This is not an issue when writing input files with the toml Python library, so long as the specific numpy encoder is used (e.g., `toml.dump('filename.toml', encoder=toml.TomlNumpyEncoder()`).** 
 
 ## Options
 
