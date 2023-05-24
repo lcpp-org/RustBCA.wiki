@@ -200,6 +200,12 @@ The 2D homogeneous mesh is similar to Mesh2D, but has no internal inhomogeneous 
 
 HOMOGENEOUS2D is available on the dev branch; an example can be found [here](https://github.com/lcpp-org/RustBCA/blob/dev/examples/boron_nitride_wire_homogeneous.toml).
 
+* **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
+* **points**: (list(list(float, float))): (x, y) list of vertices that make up the target.
+* **densities** (list(float)): list of number densities of each material species in the target. This is in units [atom/length_unit^3]
+* **simulation_boundary_points** (list((float, float))): (x, y) for each point on the simulation boundary. Particles outside of the simulation boundary will be considered to have left the simulation and have been reflected or sputtered as appropriate.
+* **electronic_stopping_correction_factor** (float): correction factor for low-energy electronic stopping in the material. Recommended: 1.0 for each triangle unless known for a specific element/compound
+
 ## References
 
 [1] W. Eckstein, _Computer Simulation of Ion-Solid Interactions_, **p. 94-95** (1991)
