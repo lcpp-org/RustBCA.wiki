@@ -4,7 +4,7 @@ C/C++ bindings are also provided by libRustBCA. Pure C bindings can be provided 
 cargo build --release --lib
 ```
 
-Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings. To use, make sure the RustBCA shared library is accessible to g++. Then, build with:
+Creates the appropriate shared object library, in this case `liblibRustBCA.so`, or `libRustBCA.dll`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings. To use, make sure the RustBCA shared library is accessible to g++. Then, build with:
 `g++ RustBCA.c`
 
 If you've built with the python bindings (`--features python`), include the python libraries to build:
