@@ -1,5 +1,8 @@
-C/C++ bindings are also provided by libRustBCA. Pure C bindings can be provided with `cbindgen`, but the `RustBCA.h` file automatically generated frmo `cbindgen` needs to manually have the math constants added, as those don't transliterate directly between Rust and C. Building libRustBCA with:
-`cargo build --release --lib`
+C/C++ bindings are also provided by libRustBCA. Pure C bindings can be provided with `cbindgen`, but the `RustBCA.h` file automatically generated from `cbindgen` needs to manually have the math constants (e.g., `PI`) added, as those don't transliterate directly between Rust and C. Building libRustBCA with:
+
+```
+cargo build --release --lib
+```
 
 Creates the appropriate shared object library, in this case `liblibRustBCA.so`, in `target/release/`. In the main directory, the header file, RustBCA.h, is located with the function and struct signatures of the C bindings. To use, make sure the RustBCA shared library is accessible to g++. Then, build with:
 `g++ RustBCA.c`
