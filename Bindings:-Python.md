@@ -5,7 +5,7 @@
 First, the Python bindings require the following Python3 modules to be installed:
 * `setuptools_rust`
 * `testresources`
-* `rustc`, must be available on your system PATH.
+* `rustc` must be available on your system PATH.
 * On Windows machines, you may need to install the [Visual Studio C++ Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022).
 
 Running the following command:
