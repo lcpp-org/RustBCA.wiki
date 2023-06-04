@@ -15,7 +15,7 @@ Will compile RustBCA as a library, construct the Python bindings, and build a py
 
 # Sputtering Yields and Reflection Coefficients
 
-As of v2.0.0, RustBCA includes a simple function for calculating sputtering yields or reflection coefficients of homogeneous, single-species materials. These can be accessed in the following way:
+As of v2.0.0, RustBCA includes a simple function for calculating sputtering yields or reflection coefficients of homogeneous, single-species materials. `R_N` is the particle reflection coefficient (number of reflected particles divided by the number of incident particles) and `R_E` is the energy reflection coefficient (summed energy of reflected particles divided by summed energy of incident particles). These can be accessed in the following way:
 
 ```
 from scripts.materials import *
