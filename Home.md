@@ -22,7 +22,7 @@ Sputtering yields for various ions on silicon show how RustBCA performs well com
 
 ![Reflection coefficient of neon on tungsten.](https://github.com/lcpp-org/RustBCA/blob/main/docs/home/reflection.png)
 
-Reflection coefficients of neon on tungsten, compared to experiment, the empirical Thomas reflection coefficient, and F-TRIDYN simulations.
+Reflection coefficients of neon on tungsten, compared to experiment, the empirical Thomas reflection coefficient, and F-TRIDYN simulations. Note that F-TRIDYN significantly underestimates reflection coefficients  by neglecting single-collision reflections in certain situations due to the particle boundary conditions at the surface; similar issues are present in SRIM.
 
 +Close and Yarwood (1967)
 
