@@ -56,9 +56,9 @@ RustBCA has multiple geometry types, including [spherical ](https://github.com/l
 * Multiple interaction potentials can be used in a single simulation - for example, the He-W interaction can be specified as a Lennard-Jones 12-6 while the W-W interaction can be specified as a Kr-C, for any number of potentials or species. See the page on [interaction potentials](https://github.com/lcpp-org/RustBCA/wiki/Interaction-Potentials) for more details.
 * Includes Gauss-Mehler quadrature, Gauss-Legendre quadrature, Mendenall-Weller quadrature, and the MAGIC algorithm to calculate the scattering integral
 * Full trajectory tracking of ions and target atoms
-* [Human-readable TOML-formatted input file ](https://github.com/lcpp-org/RustBCA/wiki/Input-File)
+* [Human-readable TOML-formatted input file ](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Input-File)
 * [Simple error messages with context to guide the reader towards solutions](https://github.com/lcpp-org/RustBCA/wiki/Error-Messages)
-* Output of energies and directions of emitted particles (reflected ions and sputtered atoms). See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
+* Output of energies and directions of emitted particles (reflected ions and sputtered atoms). See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Output-Files) for more details.
 * Output of final positions of implanted ions. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
 * Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Output-Files) for more details.
 * Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
