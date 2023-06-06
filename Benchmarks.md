@@ -20,7 +20,7 @@ By introducing the Morse potential for H-Ni (D=5.497E-20 J, r0=2.782 A, alpha=1.
 
 ![morse_krc](https://github.com/lcpp-org/RustBCA/assets/37962344/5daae17f-4ac6-497d-a58d-9c3e8b1e62ac)
 
-This potential combines the Kr-C potential for short-range forces and the Morse potential for the attractive portion to reproduce reflection coefficients from 0.1 eV to 10 keV.
+This potential combines the Kr-C potential for short-range forces and the Morse potential for the attractive portion to reproduce reflection coefficients from 0.1 eV to 10 keV. Note that I've reduced the surface binding energy to 1.5 eV, the default value - in the case of an attractive-repulsive potential, it's not actually clear what value the surface binding energy should take - since it should include the contribution of all surface atoms _except_ for the one most recently collided with. In the literature, Es is often used as a fitting parameter for sputtering data, so using it as one here is not uncalled for, but it would be nice to have a theoretically sound value to make the values more convincing.
 
 
 ## Argon on Tungsten MD and AC∀T
