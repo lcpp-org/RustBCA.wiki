@@ -2,14 +2,13 @@ This page will serve to collect the results of **post-release** benchmarks of Ru
 ## W on W Comparison to Experiment
 This is a straightforward comparison to experimental values originally used to benchmark TRIM.SP (the precursor to TRIDYN). For this comparison, the ergonomic python functions were used, with one modification. The electronic stopping mode was changed from LOW_ENERGY_NONLOCAL (Lindhard-Scharff) to LOW_ENERGY_EQUIPARTITION (50% Lindhard-Scharff + 50% Oen-Robinson). Bulk binding energy was set to 3.0 eV to match the TRIM.SP results, and the surface binding energy was set to 8.68. Agreement w.r.t. energy is very good, but RustBCA calculates slightly sputtering yields (~10%) at non-normal incidence compared to TRIM.SP results from [2]; however, they do not report Es or Eb in that paper, so it is possible that the original results could be recovered by reducing Eb, or by using isotropic surface binding, etc.
 
+![energy](https://github.com/lcpp-org/RustBCA/assets/37962344/6946b27c-d53e-4f21-adff-9c9cb7e7ae0d)
+Figure 1: W on W self-sputtering w.r.t. energy.
+
 ![angle](https://github.com/lcpp-org/RustBCA/assets/37962344/b7c56eb8-7f0e-453a-9199-06bbcd423889)
-Figure 1: W on W self-sputtering w.r.t. angle. These values had reported error bars of approximately 10%.
+Figure 2: W on W self-sputtering w.r.t. angle. These values had reported error bars of approximately 10%.
 
 [1]: https://doi.org/10.1016/0022-3115(90)90160-O
-
-![energy](https://github.com/lcpp-org/RustBCA/assets/37962344/6946b27c-d53e-4f21-adff-9c9cb7e7ae0d)
-Figure 2: W on W self-sputtering w.r.t. energy.
-
 [2]: https://doi.org/10.1016/S0022-3115(06)80100-5
 
 ## Hydrogen on Nickel compared to EAM and Experiment: Default Settings and Realistic Interatomic Potentials
