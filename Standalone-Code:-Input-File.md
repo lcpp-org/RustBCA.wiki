@@ -124,7 +124,7 @@ The bulk binding energy is the average energy required to remove a material atom
 * **N** (list(int)): number of incident ions to simulate 
 * **m** (list(float)): Atomic mass of incident ions 
 * **Z** (list(int)): Atomic number of incident ions
-* **E** (list(float)): Initial energy of incident ions. Alternatively, one can use one of the following random distributions for any of the particle positions:
+* **E** (list(float)): Initial energy of incident ions. Alternatively, one can use one of the following random distributions for any of the particle energies:
 1. Normal distribution: `{mean=f64, std=f64}`
 2. Uniform distribution: `{min=f64, max=f64}`
 * **Ec** (list(float)): Cutoff energy of incident ions
