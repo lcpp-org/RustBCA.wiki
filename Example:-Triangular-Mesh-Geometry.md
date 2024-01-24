@@ -1,4 +1,4 @@
-# Warnings
+# Read this First
 
 Note that in order for meshes to work properly in RustBCA, the following must be true:
 
