@@ -8,7 +8,7 @@ Note that in order for meshes to work properly in RustBCA, the following must be
 
 # Triangular Meshes for Homogeneous Composition, Complex Objects
 
-Using [parry3d](https://parry.rs), RustBCA has an experimental feature to use full 3D triangular meshes. These are currently limited to homogeneous, single-mesh targets, but compound objects and inhomogeneity are planned features for triangular meshes.
+Using [parry3d](https://parry.rs), RustBCA can use full 3D triangular meshes. These are currently limited to homogeneous, single-mesh targets, but compound objects and inhomogeneity are planned features for triangular meshes.
 
 To use this feature, run one of the examples below:
 
