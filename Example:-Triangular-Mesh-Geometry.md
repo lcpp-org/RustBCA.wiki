@@ -1,10 +1,10 @@
-# Read this First
+## Warning
 
 Note that in order for meshes to work properly in RustBCA, the following must be true:
 
  - meshes must consist of only triangles
  - meshes must be "watertight" (e.g., check with [trimesh](https://pypi.org/project/trimesh/): `mesh.is_watertight` must return `True`)
- - surface normals must point outwards (fix with [trimesh](https://pypi.org/project/trimesh/): `mesh.fix_normals`)
+ - all surface normals must point outwards (fix with [trimesh](https://pypi.org/project/trimesh/): `mesh.fix_normals`)
 
 # Triangular Meshes for Homogeneous Composition, Complex Objects
 
