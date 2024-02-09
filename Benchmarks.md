@@ -25,7 +25,9 @@ And the properties for xenon in `scripts/materials.py`. Since I only wanted to m
 I ran all three xenon concentrations using both isotropic and planar surface binding models; isotropic would be more appropriate for an atomically rough surface, whereas planar would be more appropriate for an atomically smooth surface. In this case, I think isotropic surface binding better reproduces the data.
 
 Best agreement is for a xenon accumulation of 10% Xe/C, but agreement is still acceptable for 5% Xe/C. In the ACAT paper, they found best agreement with 14%. Although there is good agreement between RustBCA and experiment here, there is one caveat and a cautionary tale. The caveat is that, when viewed in log-log form, it can be seen that RustBCA still overestimates the sputtering threshold by about 4-6 eV:
+
 ![Figure_2](https://github.com/lcpp-org/RustBCA/assets/37962344/d215d949-cf38-4e69-833a-dfdba7516bef)
+
 This may be due to a lower actual surface binding energy than the literature value, multi-body effects, or some other phenomenon not captured in RustBCA.
 
 The cautionary tale lies in the importance of accumulated xenon; the sputtering yield curves are very different for a pure carbon target. When dealing with ions with a mass ratio far from one, the accumulation of those ions must be accounted for when calculating sputtering yields. The authors of the ACAT paper note that a similar effect was not observed for a non-carbon target (Mo), so this will be material dependent.
