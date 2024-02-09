@@ -1,5 +1,35 @@
 This page will serve to collect the results of **post-release** benchmarks of RustBCA. These include comparisons to other codes, comparisons to (semi-)empirical formulas, and comparisons to experimental data where available. Benchmarks can be requested using the [benchmark] flag when creating a new issue.
 
+## Xe on C Comparison to Experiment
+[A critical review and meta-analysis of xenon-on-carbon sputter yield data](https://doi.org/10.1063/5.0180720), a review paper just published by J. E. Polk, provides a great set of data of Xe on C sputtering yields.
+
+![Figure_1](https://github.com/lcpp-org/RustBCA/assets/37962344/69f5687e-8612-4c84-b66b-8f1046915eea)
+
+Here's the comparison of RustBCA with the experimental data from Polk's paper for three different Xenon accumulations, 0.0 Xe/C, 0.05 Xe/C, and 0.1 Xe/C. [This paper](https://doi.org/10.1016/j.nimb.2009.01.127) by Kenmotsu suggests using ACAT that the low sputtering threshold seen in experiments in comparison to simulations of pure carbon is due to the accumulation of xenon, which significantly reduces the sputtering threshold. Looking at the above data, it's clear that the low sputtering threshold can only be explained by nonzero xenon accumulation, since no other free parameter has as significant an effect on the sputtering threshold as the presence of relatively high-Z xenon in the target.
+
+I ran these simulations using Oen-Robinson electronic stopping, per the recommendations in the ACAT paper. I used the following properties for carbon:
+```
+carbon = {
+    'symbol': 'C',
+    'name': 'carbon',
+    'Z': 6,
+    'm': 12.011,
+    'n': 1.1331E29,
+    'Es': 7.37,
+    'Ec': 1.0,
+    'Eb': 0.0,
+}
+```
+And the properties for xenon in `scripts/materials.py`. Since I only wanted to measure sputtering yields, I overwrote Ec for both species with the Es of carbon; this has no effect on the calculated sputtering yields, since anything below Es will not sputter anyway.
+
+I ran all three xenon concentrations using both isotropic and planar surface binding models; isotropic would be more appropriate for an atomically rough surface, whereas planar would be more appropriate for an atomically smooth surface. In this case, I think isotropic surface binding better reproduces the data.
+
+Best agreement is for a xenon accumulation of 10% Xe/C, but agreement is still acceptable for 5% Xe/C. In the ACAT paper, they found best agreement with 14%. Although there is good agreement between RustBCA and experiment here, there is one caveat and a cautionary tale. The caveat is that, when viewed in log-log form, it can be seen that RustBCA still overestimates the sputtering threshold by about 4-6 eV:
+![Figure_2](https://github.com/lcpp-org/RustBCA/assets/37962344/d215d949-cf38-4e69-833a-dfdba7516bef)
+This may be due to a lower actual surface binding energy than the literature value, multi-body effects, or some other phenomenon not captured in RustBCA.
+
+The cautionary tale lies in the importance of accumulated xenon; the sputtering yield curves are very different for a pure carbon target. When dealing with ions with a mass ratio far from one, the accumulation of those ions must be accounted for when calculating sputtering yields. The authors of the ACAT paper note that a similar effect was not observed for a non-carbon target (Mo), so this will be material dependent.
+
 ## W on W Comparison to Experiment
 This is a straightforward comparison to experimental values originally used to benchmark TRIM.SP (the precursor to TRIDYN). For this comparison, the ergonomic python functions were used, with two modifications. First, the electronic stopping mode was changed from LOW_ENERGY_NONLOCAL (Lindhard-Scharff) to LOW_ENERGY_EQUIPARTITION (50% Lindhard-Scharff + 50% Oen-Robinson). Second, the bulk binding energy was set to 3.0 eV and the surface binding energy was set to 8.68 eV to match the TRIM.SP inputs from [1]. Agreement w.r.t. energy is very good above 200eV, but both RustBCA and TRIM.SP calculate significantly lower near-threshold yields (see [1] for the TRIM.SP calculations) than observed in experiment. RustBCA calculates slightly lower sputtering yields (~10%) at non-normal incidence compared to TRIM.SP results from [2]. However, they do not report any BCA parameters in that paper, so it is possible that the original results could be recovered by reducing Eb, by using isotropic surface binding, using Lindhard-Scharff, etc.
 
