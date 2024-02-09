@@ -34,9 +34,11 @@ The cautionary tale lies in the importance of accumulated xenon; the sputtering 
 This is a straightforward comparison to experimental values originally used to benchmark TRIM.SP (the precursor to TRIDYN). For this comparison, the ergonomic python functions were used, with two modifications. First, the electronic stopping mode was changed from LOW_ENERGY_NONLOCAL (Lindhard-Scharff) to LOW_ENERGY_EQUIPARTITION (50% Lindhard-Scharff + 50% Oen-Robinson). Second, the bulk binding energy was set to 3.0 eV and the surface binding energy was set to 8.68 eV to match the TRIM.SP inputs from [1]. Agreement w.r.t. energy is very good above 200eV, but both RustBCA and TRIM.SP calculate significantly lower near-threshold yields (see [1] for the TRIM.SP calculations) than observed in experiment. RustBCA calculates slightly lower sputtering yields (~10%) at non-normal incidence compared to TRIM.SP results from [2]. However, they do not report any BCA parameters in that paper, so it is possible that the original results could be recovered by reducing Eb, by using isotropic surface binding, using Lindhard-Scharff, etc.
 
 ![energy](https://github.com/lcpp-org/RustBCA/assets/37962344/6946b27c-d53e-4f21-adff-9c9cb7e7ae0d)
+
 Figure 1: W on W self-sputtering w.r.t. energy. These values had reported error bars of approximately 5-10%. Note the difference in behavior at near-threshold energies; TRIM.SP results were consistent with RustBCA, not the experiment.
 
 ![angle](https://github.com/lcpp-org/RustBCA/assets/37962344/b7c56eb8-7f0e-453a-9199-06bbcd423889)
+
 Figure 2: W on W self-sputtering w.r.t. angle. These values had no reported error bars. Two sets of data, one including some sort of tungsten accumulation on the surface, were included for 350 eV.
 
 [1]: https://doi.org/10.1016/0022-3115(90)90160-O
