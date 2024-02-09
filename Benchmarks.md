@@ -1,6 +1,6 @@
 This page will serve to collect the results of **post-release** benchmarks of RustBCA. These include comparisons to other codes, comparisons to (semi-)empirical formulas, and comparisons to experimental data where available. Benchmarks can be requested using the [benchmark] flag when creating a new issue.
 
-## Xe on C Comparison to Experiment
+## Comparison to Experimental Xe on C Sputtering Yields
 [A critical review and meta-analysis of xenon-on-carbon sputter yield data](https://doi.org/10.1063/5.0180720), a review paper just published by J. E. Polk, provides a great set of data of Xe on C sputtering yields.
 
 ![Figure_1](https://github.com/lcpp-org/RustBCA/assets/37962344/69f5687e-8612-4c84-b66b-8f1046915eea)
@@ -32,7 +32,7 @@ This may be due to a lower actual surface binding energy than the literature val
 
 The cautionary tale lies in the importance of accumulated xenon; the sputtering yield curves are very different for a pure carbon target. When dealing with ions with a mass ratio far from one, the accumulation of those ions must be accounted for when calculating sputtering yields. The authors of the ACAT paper note that a similar effect was not observed for a non-carbon target (Mo), so this will be material dependent.
 
-## W on W Comparison to Experiment
+## Comparison to Experimental W Self-Sputtering Yields
 This is a straightforward comparison to experimental values originally used to benchmark TRIM.SP (the precursor to TRIDYN). For this comparison, the ergonomic python functions were used, with two modifications. First, the electronic stopping mode was changed from LOW_ENERGY_NONLOCAL (Lindhard-Scharff) to LOW_ENERGY_EQUIPARTITION (50% Lindhard-Scharff + 50% Oen-Robinson). Second, the bulk binding energy was set to 3.0 eV and the surface binding energy was set to 8.68 eV to match the TRIM.SP inputs from [1]. Agreement w.r.t. energy is very good above 200eV, but both RustBCA and TRIM.SP calculate significantly lower near-threshold yields (see [1] for the TRIM.SP calculations) than observed in experiment. RustBCA calculates slightly lower sputtering yields (~10%) at non-normal incidence compared to TRIM.SP results from [2]. However, they do not report any BCA parameters in that paper, so it is possible that the original results could be recovered by reducing Eb, by using isotropic surface binding, using Lindhard-Scharff, etc.
 
 ![energy](https://github.com/lcpp-org/RustBCA/assets/37962344/6946b27c-d53e-4f21-adff-9c9cb7e7ae0d)
@@ -46,7 +46,7 @@ Figure 2: W on W self-sputtering w.r.t. angle. These values had no reported erro
 [1]: https://doi.org/10.1016/0022-3115(90)90160-O
 [2]: https://doi.org/10.1016/S0022-3115(06)80100-5
 
-## Hydrogen on Nickel compared to EAM and Experiment: Default Settings and Realistic Low-Energy Interatomic Potentials
+## Comparison of Attractive-Repulsive Potential Simulations to Experimental H on Ni Reflection Coefficients
 
 See [examples/benchmark_eam.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/benchmark_eam.py). EAM and Experimental data from https://doi.org/10.1016/0022-3115(84)90433-1.
 
@@ -62,7 +62,7 @@ See [this example](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_mo
 
 By introducing the Morse potential for H-Ni (D=0.4219 eV, r0=2.782 A, alpha=1.4198 1/A, parameters from Olander 1971) and increasing the surface binding energy for H to the literature value for H on Ni surfaces of 2.5 eV (from the default assumption for H of 1.5 eV), and choosing a nonlocal electronic stopping model with an appropriate correction applied (ck=1.09), the results at low energy can be significantly improved (note that the latter two changes were also applied for the Kr-C case in the figure above). However, since the high-energy (that is, small-r) behavior of the Morse potential does not approach the correct value (that is, a screened coulomb-like potential) the accuracy decreases significantly above about 200 eV. It is likely that the accuracy can be further improved with a better interaction potential.
 
-## Morse-Kr-C Potential
+## Morse-Kr-C Potential for Improved H on Ni Reflection Coefficients
 
 ![morse_summary](https://github.com/lcpp-org/RustBCA/assets/37962344/4ec6a611-8f8b-4747-97b8-a388d2eccbe6)
 
@@ -72,7 +72,7 @@ This potential combines with sigmoidal interpolation the Kr-C potential for shor
 
 This work was presented at APS-DPP 2023 under the title ["Modeling of hydrogen plasma-material interactions with reactive metals."](https://meetings.aps.org/Meeting/DPP23/Session/TP11.109)
 
-## Argon on Tungsten MD and AC∀T
+## Comaprison to MD and AC∀T for Ar on W Sputtering Yields
 
 [This paper](https://doi.org/10.1016/j.commatsci.2022.111876) shows a plot with data extracted from an AC∀T paper that they use to suggest that BCA codes do not produce accurate sputtering yields compared to MD codes:
 
