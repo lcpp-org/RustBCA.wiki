@@ -1,5 +1,20 @@
 This page will serve to collect the results of **post-release** benchmarks of RustBCA. These include comparisons to other codes, comparisons to (semi-)empirical formulas, and comparisons to experimental data where available. Benchmarks can be requested using the [benchmark] flag when creating a new issue.
 
+## Comparison to Experimental H on Ti implantation distributions
+**Description**
+_Improvement of titanium hydrogenation by low energy ion irradiation_, published in the International Journal of Hydrogen Energy, includes a comparison of experimental data (ERDA) to SRIM. The two plots are significantly different from each other, from which the authors conclude the following:
+
+"The experimental data indicates that hydrogen depth profile is slightly broader than the SRIM simulation, where the experimental value for the ion projected range is 81 nm. **This result suggests that a radiation induced diffusion of hydrogen into the titanium bulk is taking place during implantation**; which could be related to the high mobility of hydrogen atoms in titanium, increased by a thermal mechanism during implantation, even though low energy implantation is used during the experiment." (emphasis mine).
+
+However, using their digitized data, a different conclusion can be reached when compared to RustBCA run with default values for hydrogen and titanium:
+
+![h_ti_compare](https://github.com/lcpp-org/RustBCA/assets/37962344/f6a67aad-a886-45d7-b8ab-1add240d2001)
+
+5 keV H on Ti implantation distributions. SRIM results obtained by the authors do not agree with the experimental data - RustBCA results agree very well.
+
+**Source**
+https://doi.org/10.1016/j.ijhydene.2015.01.166
+
 ## Comparison to Experimental Xe on C Sputtering Yields
 [A critical review and meta-analysis of xenon-on-carbon sputter yield data](https://doi.org/10.1063/5.0180720), a review paper just published by J. E. Polk, provides a great set of data of Xe on C sputtering yields.
 
