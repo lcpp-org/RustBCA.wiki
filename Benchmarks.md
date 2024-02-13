@@ -1,7 +1,6 @@
 This page will serve to collect the results of **post-release** benchmarks of RustBCA. These include comparisons to other codes, comparisons to (semi-)empirical formulas, and comparisons to experimental data where available. Benchmarks can be requested using the [benchmark] flag when creating a new issue.
 
 ## Comparison to Experimental H on Ti implantation distributions
-**Description**
 _Improvement of titanium hydrogenation by low energy ion irradiation_, published in the International Journal of Hydrogen Energy, includes a comparison of experimental data (ERDA) to SRIM. The two plots are significantly different from each other, from which the authors conclude the following:
 
 "The experimental data indicates that hydrogen depth profile is slightly broader than the SRIM simulation, where the experimental value for the ion projected range is 81 nm. **This result suggests that a radiation induced diffusion of hydrogen into the titanium bulk is taking place during implantation**; which could be related to the high mobility of hydrogen atoms in titanium, increased by a thermal mechanism during implantation, even though low energy implantation is used during the experiment." (emphasis mine).
