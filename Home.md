@@ -59,6 +59,6 @@ RustBCA has multiple geometry types, including [spherical ](https://github.com/l
 * [Human-readable TOML-formatted input file ](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Input-File)
 * [Simple error messages with context to guide the reader towards solutions](https://github.com/lcpp-org/RustBCA/wiki/Error-Messages)
 * Output of energies and directions of emitted particles (reflected ions and sputtered atoms). See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Output-Files) for more details.
-* Output of final positions of implanted ions. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Output-Files) for more details.
+* Output of final positions of implanted ions. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Output-Files) for more details.
 * Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Output-Files) for more details.
 * Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
