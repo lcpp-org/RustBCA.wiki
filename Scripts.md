@@ -34,4 +34,4 @@ titanium = {
 
 # rustbca.py
 
-`rustbca.py` includes various scripts for generating input files and running RustBCA simulations. It is not currently under active development, as the library functions are preferred for most applications.
+`rustbca.py` has been largely deprecated; plotting functions still work but input file generation functions no longer work with current versions of RustBCA. See Issue [#230](https://github.com/lcpp-org/RustBCA/issues/230).
