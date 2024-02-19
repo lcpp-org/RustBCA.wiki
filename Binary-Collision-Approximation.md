@@ -22,7 +22,7 @@ Scattering of two atoms/ions in the lab frame. The impacting atom is deflected b
 
 ## BCA for Plasma-Material Interactions
 
-![BCA for plasma-material interactions](https://github.com/lcpp-org/RustBCA/blob/main/docs/binary_collision_approximation/PMI_4.png)
+![PMI_4 copy](https://github.com/lcpp-org/RustBCA/assets/37962344/dc5f6cf9-cac8-4a8a-9435-ec020f443e40)
 
 Plasma-Material Interactions in the PIC-BCA method. Phenomena modelled include: (a) sputtering, (b) ion-driven mixing, (c) vacancy production, (d) implantation, (e) layered composition, (f) ionization and redeposition, (g) reflection as neutrals. Regions of the plasma, including (i) the plasma presheath, (ii) the magnetic presheath, and (iii) the debye or electrostatic sheath are marked along the 1D PIC field axis.
 
