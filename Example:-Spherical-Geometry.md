@@ -19,6 +19,6 @@ The input file for this simulation is located below:
 
 [boron_nitride_sphere.toml](https://github.com/lcpp-org/RustBCA/blob/main/examples/boron_nitride_sphere.toml)
 
-To run this input file, run `cargo run --release examples/boron_nitride_sphere.toml` in the rustbca directory.
+To run this input file, run `cargo run --release SPHERE examples/boron_nitride_sphere.toml` in the rustbca directory.
 
 
