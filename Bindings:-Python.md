@@ -63,7 +63,7 @@ Energy distribution of tungsten sputtered by helium at 1 keV
 
 # Compound, list-based BCA in Python
 
-`compound_bca_list_py(ux, uy,  uz, energy, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, n2, Eb2)`
+`compound_bca_list_py(energies, ux, uy, uz, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, n2, Eb2)`
 
 runs a BCA simulation for a list of particles and outputs a list of sputtered, reflected, and implanted particles.
 
