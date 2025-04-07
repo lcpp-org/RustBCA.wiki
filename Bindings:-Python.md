@@ -130,6 +130,8 @@ WIP
 
 WIP
 
+# Python single ion functions
+
 ## reflect_single_ion_py(ion, target, vx, vy, vz)
 
 This function is intended for use in code-coupling for modeling the reflection, neglecting sputtering, of energetic ions from a homogeneous, mono-elemental target. **NOTE:** unlike other RustBCA functions, it uses velocity coordinates instead of energy-direction coordinates.
