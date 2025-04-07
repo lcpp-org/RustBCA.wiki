@@ -33,6 +33,137 @@ R_N, R_E = compound_reflection_coefficient(hydrogen, [tungsten, hydrogen], [tung
 
 Note that these functions use the default options specified in the page on RustBCA's [Input Files.](https://github.com/lcpp-org/RustBCA/wiki/%23Standalone-Code:-Input-File) Default options have been selected to provide the most accurate results for the widest range of anticipated use-cases, but in certain situations, such as very high or very low energy, the standalone code should be used instead so that these options can be modified directly.
 
+
+# Python helper functions
+
+`libRustBCA` contains several helper functions to make coupling RustBCA to plasma simulations simpler.
+
+## rotate_given_surface_normal_py(nx, ny, nz, ux, uy, uz)
+
+This function is for rotating unit vectors in arbitrary global coordinates into local RustBCA coordinates (+x into the surface). A typical use case would involve a particle from a plasma simulation hitting a wall, its direction vector being rotated into RustBCA coordinates using the surface normal vector `(nx, ny, nz)`, a RustBCA simulation being run, and then the emitted direction vector would be rotated back into the global simulation coordinates with `rotate_back_py`.
+
+**Args:**
+* nx (f64): surface normal vector x component in global coordinates
+* ny (f64): surface normal vector y component in global coordinates
+* nz (f64): surface normal vector z component in global coordinates
+* ux (f64): input unit vector x component in global coordinates
+* uy (f64): input unit vector y component in global coordinates
+* uz (f64): input unit vector z component in global coordinates
+
+**Returns:**
+* ux (f64): input unit vector x component in RustBCA coordinates
+* uy (f64): input unit vector y component in RustBCA coordinates
+* uz (f64): input unit vector z component in RustBCA coordinates
+
+## rotate_back_py(nx, ny, nz, ux, uy, uz)
+
+This function is intended to complement `rotate_given_surface_normal_py`. It calculates the inverse rotation, transforming from local RustBCA coordinates to global coordinates specified by the surface normal vector `(nx, ny, nz)`.
+
+_Args:_
+* nx (f64): surface normal vector x component in global coordinates
+* ny (f64): surface normal vector y component in global coordinates
+* nz (f64): surface normal vector z component in global coordinates
+* ux (f64): input unit vector x component in RustBCA coordinates
+* uy (f64): input unit vector y component in RustBCA coordinates
+* uz (f64): input unit vector z component in RustBCA coordinates
+
+**Returns:**
+* ux (f64): input unit vector x component in global coordinates; will be normalized to magnitude 1
+* uy (f64): input unit vector y component in global coordinates; will be normalized to magnitude 1
+* uz (f64): input unit vector z component in global coordinates; will be normalized to magnitude 1
+
+## rotate_given_surface_normal_vec_py(nx, ny, nz, ux, uy, uz)
+
+This function is the same as `rotate_given_surface_normal_py` but all inputs are now lists and the function is both vectorized and parallelized; it should appropriately collect the number of threads from the machine, but if it needs to be specified it can be by setting the environment variable `RAYON_NUM_THREADS`. See more information in the `rayon`, the parallelization crate RustBCA uses, FAQ [here](https://github.com/rayon-rs/rayon/blob/main/FAQ.md).
+
+_Args:_
+* nx (list(f64)): list of surface normal vector x components in global coordinates
+* ny (list(f64)): list of surface normal vector y components in global coordinates
+* nz (list(f64)): list of surface normal vector z components in global coordinates
+* ux (list(f64)): list of input unit vector x components in global coordinates
+* uy (list(f64)): list of input unit vector y components in global coordinates
+* uz (list(f64)): list of input unit vector z components in global coordinates
+
+**Returns:**
+* ux (list(f64)): list of input unit vector x components in RustBCA coordinates will be normalized to magnitude 1
+* uy (list(f64)): list of input unit vector y components in RustBCA coordinates will be normalized to magnitude 1
+* uz (list(f64)): list of input unit vector z components in RustBCA coordinates will be normalized to magnitude 1
+
+## rotate_back_vec_py(nx, ny, nz, ux, uy, uz)
+
+This function is the same as `rotate_given_surface_normal_py` but all inputs are now lists and the function is both vectorized and parallelized; it should appropriately collect the number of threads from the machine, but if it needs to be specified it can be by setting the environment variable `RAYON_NUM_THREADS`. See more information in the `rayon`, the parallelization crate RustBCA uses, FAQ [here](https://github.com/rayon-rs/rayon/blob/main/FAQ.md).
+
+**Args:**
+* nx (list(f64)): list of surface normal vector x components in global coordinates
+* ny (list(f64)): list of surface normal vector y components in global coordinates
+* nz (list(f64)): list of surface normal vector z components in global coordinates
+* ux (list(f64)): list of input unit vector x components in RustBCA coordinates
+* uy (list(f64)): list of input unit vector y components in RustBCA coordinates
+* uz (list(f64)): list of input unit vector z components in RustBCA coordinates
+
+**Returns:**
+* ux (list(f64)): list of input unit vector x components in global coordinates
+* uy (list(f64)): list of input unit vector y components in global coordinates
+* uz (list(f64)): list of input unit vector z components in global coordinates
+
+# Python full BCA functions
+
+These functions allow for a full BCA simulation in Python with various features enabled. All of these share a similar interface - generally, they output an Nx9 (where N is the number of incident particles plus the number of sputtered atoms) list of lists that contains all incident (stopped and reflected) and sputtered particles resulting from the specified simulation. Some functinos also output various boolean or integer arrays that store information about each computational particle returned, such as whether the particle in question was originally incident, or the index of the incident particle that spawned the emitted particle.
+
+The output arrays share a common column order: `[Z, m, E, x, y, z, ux, uy, uz]`, where `Z` is the atomic number of the output particle, `m` the atomic mass in amu, `E` the energy in eV, `(x, y, z)` the final position of the particle (relative to a starting position just above `(0, 0, 0)`), and `(ux, uy, uz)` the normal vector representing the final direction of the particle.
+
+If a particle is incident (by checking an `incident` output list or comparing atomic numbers in the output list to the incident species), its final state can be either reflected or stopped. If `E > 0` **and ** `x < 0`, the particle was reflected. Otherwise, it was stopped in the target. If a particle was not incident, it is a sputtered target atom.
+
+## simple_bca_list_py
+
+WIP
+
+## compound_bca_list_py
+
+WIP
+
+## compound_bca_list_1D_py
+
+WIP
+
+## compound_bca_list_tracked_py
+
+WIP
+
+## reflect_single_ion_py(ion, target, vx, vy, vz)
+
+This function is intended for use in code-coupling for modeling the reflection, neglecting sputtering, of energetic ions from a homogeneous, mono-elemental target. **NOTE:** unlike other RustBCA functions, it uses velocity coordinates instead of energy-direction coordinates.
+
+**Args:**
+* ion (dict): a dictionary defining the incident ions that includes keys `'Z'`, the atomic number, `'m'`, the atomic mass in amu, `'Ec'`, the cutoff energy in eV, and `'Es'`, the surface binding energy in eV.
+* target (dict): a dictionary defining the target material that includes keys `'Z'`, the atomic number, `'m'`, the atomic mass in amu, `'Ec'`, the cutoff energy in eV, `'Es'`, the surface binding energy in eV, `'Eb'`, the bulk binding energy in eV, and `'n'`, the number density in 1/m3.
+
+## simple_bca_py(x, y, z, ux, uy, uz, energy, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, n2, Eb2)
+
+This function runs a BCA simulation for a given incident ion and homogeneous, monoelemental target material. It shares a common interface with the full BCA simulation functions above.
+
+**Args:**
+* x (f64): initial ion position x in m. Material is x>0. Best results are obtained starting the ion 1 ion mfp above the surface, where `mfp = 1/n^3`.
+* y (f64): initial ion position y in m. Material is infinite in y
+* z (f64): initial ion position z in m. Material is infinite in z
+* ux (f64): intial ion direction in x. +x is into the surface.
+* uy (f64): initial ion direction in y.
+* uz (f64): initial ion direction in z.
+* energy (f64): initial ion energy in eV.
+* Z1 (f64): atomic number of incident ion.
+* m1 (f64): atomic mass of incident ion in amu.
+* Ec1 (f64): cutoff energy of incident ion in eV.
+* Es1 (f64): surface binding energy of incident ion in eV.
+* Z2 (f64): target atomic number.
+* m2 (f64): target atomic mass in amu.
+* Ec2 (f64): target cutoff energy in eV.
+* Es2 (f64): target surface binding energy in eV.
+* n2 (f64): target atomic number density in 1/m3.
+* Eb2 (f64): target bulk binding energy in eV.
+
+**Returns:**
+* output (Nx9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). N will be greater than or equal to 1. Each row consists of: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz].
+
 # Python Bindings Example: test_rustbca.py
 
 `examples/test_rustbca.py` includes example usage of each Python function, including `rotate_given_surface_normal_py`, `rotate_back_py`, `sputtering_yield`, `reflection_coefficient`, `compound_reflection coefficient`, `reflect_single_ion_py`, `simple_bca_list_py`, `compound_bca_list_1D_py`, and as of writing on the `dev` branch, `compound_bca_list_tracked_py`, `rotate_given_surface_normal_vec_py` and `rotate_back_vec_py`.
@@ -75,108 +206,3 @@ RustBCA Y: 0.0304 Yamamura Y: 0.025479590898842535
 RustBCA R: 0.5195 Thomas R: 0.4780755087527244
 Time per ion: 0.00015853838920593263 s/He
 ```
-# Python helper functions
-
-`libRustBCA` contains several helper functions to make coupling RustBCA to plasma simulations simpler.
-
-## rotate_given_surface_normal_py(nx, ny, nz, ux, uy, uz)
-
-This function is for rotating vectors in arbitrary global coordinates into local RustBCA coordinates (+x into the surface). A typical use case would involve a particle from a plasma simulation hitting a wall, its direction vector being rotated into RustBCA coordinates using the surface normal vector `(nx, ny, nz)`, a RustBCA simulation being run, and then the emitted direction vector would be rotated back into the global simulation coordinates with `rotate_back_py`.
-
-**Args:**
-* nx (f64): surface normal vector x component in global coordinates
-* ny (f64): surface normal vector y component in global coordinates
-* nz (f64): surface normal vector z component in global coordinates
-* ux (f64): input unit vector x component in global coordinates
-* uy (f64): input unit vector y component in global coordinates
-* uz (f64): input unit vector z component in global coordinates
-
-**Returns:**
-* ux (f64): input unit vector x component in RustBCA coordinates
-* uy (f64): input unit vector y component in RustBCA coordinates
-* uz (f64): input unit vector z component in RustBCA coordinates
-
-## rotate_back_py(nx, ny, nz, ux, uy, uz)
-
-This function is intended to complement `rotate_given_surface_normal_py`. It calculates the inverse rotation, transforming from local RustBCA coordinates to global coordinates specified by the surface normal vector `(nx, ny, nz)`.
-
-_Args:_
-* nx (f64): surface normal vector x component in global coordinates
-* ny (f64): surface normal vector y component in global coordinates
-* nz (f64): surface normal vector z component in global coordinates
-* ux (f64): input unit vector x component in RustBCA coordinates
-* uy (f64): input unit vector y component in RustBCA coordinates
-* uz (f64): input unit vector z component in RustBCA coordinates
-
-**Returns:**
-* ux (f64): input unit vector x component in global coordinates
-* uy (f64): input unit vector y component in global coordinates
-* uz (f64): input unit vector z component in global coordinates
-
-## rotate_given_surface_normal_vec_py(nx, ny, nz, ux, uy, uz)
-
-This function is the same as `rotate_given_surface_normal_py` but all inputs are now lists and the function is both vectorized and parallelized; it should appropriately collect the number of threads from the machine, but if it needs to be specified it can be by setting the environment variable `RAYON_NUM_THREADS`. See more information in the `rayon`, the parallelization crate RustBCA uses, FAQ [here](https://github.com/rayon-rs/rayon/blob/main/FAQ.md).
-
-_Args:_
-* nx (list(f64)): list of surface normal vector x components in global coordinates
-* ny (list(f64)): list of surface normal vector y components in global coordinates
-* nz (list(f64)): list of surface normal vector z components in global coordinates
-* ux (list(f64)): list of input unit vector x components in global coordinates
-* uy (list(f64)): list of input unit vector y components in global coordinates
-* uz (list(f64)): list of input unit vector z components in global coordinates
-
-**Returns:**
-* ux (list(f64)): list of input unit vector x components in RustBCA coordinates
-* uy (list(f64)): list of input unit vector y components in RustBCA coordinates
-* uz (list(f64)): list of input unit vector z components in RustBCA coordinates
-
-## rotate_back_vec_py
-
-This function is the same as `rotate_given_surface_normal_py` but all inputs are now lists and the function is both vectorized and parallelized; it should appropriately collect the number of threads from the machine, but if it needs to be specified it can be by setting the environment variable `RAYON_NUM_THREADS`. See more information in the `rayon`, the parallelization crate RustBCA uses, FAQ [here](https://github.com/rayon-rs/rayon/blob/main/FAQ.md).
-
-_Args:_
-* nx (list(f64)): list of surface normal vector x components in global coordinates
-* ny (list(f64)): list of surface normal vector y components in global coordinates
-* nz (list(f64)): list of surface normal vector z components in global coordinates
-* ux (list(f64)): list of input unit vector x components in RustBCA coordinates
-* uy (list(f64)): list of input unit vector y components in RustBCA coordinates
-* uz (list(f64)): list of input unit vector z components in RustBCA coordinates
-
-**Returns:**
-* ux (list(f64)): list of input unit vector x components in global coordinates
-* uy (list(f64)): list of input unit vector y components in global coordinates
-* uz (list(f64)): list of input unit vector z components in global coordinates
-
-# Python single-ion BCA functions
-
-This function is intended for use in code-coupling for modeling the reflection, neglecting sputtering, of energetic ions from a homogeneous, mono-elemental target.
-
-## reflect_single_ion_py
-
-# Python full BCA functions
-
-These functions allow for a full BCA simulation in Python with various features en/disabled. All of these share a similar interface - generally, they output an Nx9 list of lists that contains all incident (stopped and reflected) and sputtered particles resulting from the specified simulation. Some also output various boolean or integer arrays that store information about each computational particle returned.
-
-The output arrays share a common column order: `[Z, m, E, x, y, z, ux, uy, uz]`, where `Z` is the atomic number of the output particle, `m` the atomic mass in amu, `E` the energy in eV, `(x, y, z)` the final position of the particle (relative to a starting position just above `(0, 0, 0)`), and `(ux, uy, uz)` the normal vector representing the final direction of the particle.
-
-To filter the output array, one can distinguish the particles in the following way:
-
-If a particle is incident (by checking an `incident` output list or comparing atomic numbers), it can be either reflected or stopped. If `E > 0` **and **`x < 0`, the particle was reflected. Otherwise, it was stopped in the target. If the particle was not incident, it was sputtered.
-
-
-## simple_bca_list_py
-
-## compound_bca_list_py
-
-## compound_bca_list_1D_py
-
-## compound_bca_list_tracked_py
-
-Args:
-* 
-
-Returns:
-* output list(list(f64)): an Nx9 list of lists with the following columns: `[Z, m, E, x, y, z, ux, uy, uz]`
-* incident
-* incident_index
- 
