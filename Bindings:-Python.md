@@ -1,5 +1,7 @@
 # Installing Python bindings
 
+RustBCA includes a Python module, `libRustBCA`, that provides interfaces and helper functions to RustBCA in Python.
+
 **Note: PyO3 May not build correctly on MacOS. See Issue [#143](https://github.com/lcpp-org/RustBCA/issues/143)**
 
 First, the Python bindings may require the following:
@@ -59,7 +61,7 @@ This function is for rotating unit vectors in arbitrary global coordinates into 
 
 This function is intended to complement `rotate_given_surface_normal_py`. It calculates the inverse rotation, transforming from local RustBCA coordinates to global coordinates specified by the surface normal vector `(nx, ny, nz)`.
 
-_Args:_
+**Args:**
 * nx (f64): surface normal vector x component in global coordinates
 * ny (f64): surface normal vector y component in global coordinates
 * nz (f64): surface normal vector z component in global coordinates
@@ -76,7 +78,7 @@ _Args:_
 
 This function is the same as `rotate_given_surface_normal_py` but all inputs are now lists and the function is both vectorized and parallelized; it should appropriately collect the number of threads from the machine, but if it needs to be specified it can be by setting the environment variable `RAYON_NUM_THREADS`. See more information in the `rayon`, the parallelization crate RustBCA uses, FAQ [here](https://github.com/rayon-rs/rayon/blob/main/FAQ.md).
 
-_Args:_
+**Args:**
 * nx (list(f64)): list of surface normal vector x components in global coordinates
 * ny (list(f64)): list of surface normal vector y components in global coordinates
 * nz (list(f64)): list of surface normal vector z components in global coordinates
@@ -114,21 +116,82 @@ The output arrays share a common column order: `[Z, m, E, x, y, z, ux, uy, uz]`,
 
 If a particle is incident (by checking an `incident` output list or comparing atomic numbers in the output list to the incident species), its final state can be either reflected or stopped. If `E > 0` **and ** `x < 0`, the particle was reflected. Otherwise, it was stopped in the target. If a particle was not incident, it is a sputtered target atom.
 
-## simple_bca_list_py
+## simple_bca_list_py(energies, ux, uy, uz, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, n2, Eb2)
 
-WIP
+This function runs a 0D Binary Collision Approximation simulation for the given incident ions and material.
 
-## compound_bca_list_py
+**Args:**
+* energy (list(f64)): initial energies in eV.
+* ux (list(f64)): initial ion directions x. **Note:** ux != 0.0 to avoid gimbal lock
+* uy (list(f64)): initial ion directions y.
+* uz (list(f64)): initial ion directions z.
+* Z1 (f64): initial ion atomic number.
+* m1 (f64): initial ion mass in amu.
+* Ec1 (f64): ion cutoff energy in eV. If ion energy < Ec1, it stops in the material.
+* Es1 (f64): ion surface binding energy. Assumed planar.
+* Z2 (f64): target material atomic number.
+* m2 (f64): target material mass in amu.
+* Ec2 (f64): target material cutoff energy in eV. If recoil energy < Ec2, it stops in the material.
+* Es2 (f64): target atom surface binding energy. Assumed planar.
+* n2 (f64): target material atomic number density in inverse cubic Angstroms.
+* Eb2 (f64): target material bulk binding energy in eV.
 
-WIP
+ Returns:
+* output (NX9 list of f64): each row in the list represents an output particle (implanted,
+* sputtered, or reflected). Each row consists of: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
 
-## compound_bca_list_1D_py
+## compound_bca_list_py(ux, uy,  uz, energy, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, n2, Eb2)
 
-WIP
+runs a BCA simulation for a list of particles and outputs a list of sputtered, reflected, and implanted particles.
 
-## compound_bca_list_tracked_py
+**Args:**
+* energies (list(f64)): initial ion energies in eV.
+* ux (list(f64)): initial ion directions x. ux != 0.0 to avoid gimbal lock
+* uy (list(f64)): initial ion directions y.
+* uz (list(f64)): initial ion directions z.
+* Z1 (list(f64)): initial ion atomic numbers.
+* m1 (list(f64)): initial ion masses in amu.
+* Ec1 (list(f64)): ion cutoff energies in eV. If ion energy < Ec1, it stops in the material.
+* Es1 (list(f64)): ion surface binding energies. Assumed planar.
+* Z2 (list(f64)): target material species atomic numbers.
+* m2 (list(f64)): target material species masses in amu.
+* Ec2 (list(f64)): target material species cutoff energies in eV. If recoil energy < Ec2, it stops in the material.
+* Es2 (list(f64)): target species surface binding energies. Assumed planar.
+* n2 (list(f64)): target material species atomic number densities in inverse cubic Angstroms.
+* Eb2 (list(f64)): target material species bulk binding energies in eV.
 
-WIP
+**Returns:**
+* output (NX9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). Each row consists of: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
+* incident (list(bool)): whether each row of output was an incident ion or originated in the target
+
+## compound_bca_list_1D_py(ux, uy,  uz, energies, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, Eb2 n2, dx)
+
+runs a BCA simulation for a list of particles and outputs a list of sputtered, reflected, and implanted particles.
+
+**Args:**
+* ux (list(f64)): initial ion directions x. ux != 0.0 to avoid gimbal lock
+* uy (list(f64)): initial ion directions y.
+* uz (list(f64)): initial ion directions z.
+* energies (list(f64)): initial ion energies in eV.
+* Z1 (list(f64)): initial ion atomic numbers.
+* m1 (list(f64)): initial ion masses in amu.
+* Ec1 (list(f64)): ion cutoff energies in eV. If ion energy < Ec1, it stops in the material.
+* Es1 (list(f64)): ion surface binding energies. Assumed planar.
+* Z2 (list(f64)): target material species atomic numbers.
+* m2 (list(f64)): target material species masses in amu.
+* Ec2 (list(f64)): target material species cutoff energies in eV. If recoil energy < Ec2, it stops in the material.
+* Es2 (list(f64)): target species surface binding energies. Assumed planar.
+* Eb2 (list(f64)): target material species bulk binding energies in eV.
+* n2 (list(list(f64))): target material species atomic number densities in inverse cubic Angstroms.
+* dx (list(f64)): target material layer thicknesses starting at surface.
+Returns:
+* output (NX9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). Each row consists of: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
+* incident (list(bool)): whether each row of output was an incident ion or originated in the target
+* stopped (list(bool)): whether each row of output is associated with a particle that stopped in the target
+
+## compound_bca_list_tracked_py(ux, uy,  uz, energy, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, n2, Eb2)
+
+This function runs a BCA simulation for a 1D, multi-elemental target for multiple ions.
 
 # Python single ion functions
 
