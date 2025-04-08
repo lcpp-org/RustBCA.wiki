@@ -13,11 +13,11 @@ First, the Python bindings may require the following:
 Running the following command in the RustBCA directory:
 `python3 -m pip install .`
 
-Will compile RustBCA as a library, construct the Python bindings, and build a python module, libRustBCA, that can be immediately imported into any Python script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder and elaborated upon in a following section.
+Will compile RustBCA as a library, construct the Python bindings, and build `libRustBCA`, which can be immediately imported into any Python terminal or script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder and elaborated upon in a following section.
 
 # Sputtering Yields and Reflection Coefficients
 
-As of v2.0.0, RustBCA includes simple functions for calculating sputtering yields or reflection coefficients. `R_N` is the particle reflection coefficient (number of reflected particles divided by the number of incident particles) and `R_E` is the energy reflection coefficient (summed energy of reflected particles divided by summed energy of incident particles). These can be accessed in the following way:
+RustBCA includes simple functions for calculating sputtering yields or reflection coefficients. `R_N` is the particle reflection coefficient (number of reflected particles divided by the number of incident particles) and `R_E` is the energy reflection coefficient (summed energy of reflected particles divided by summed energy of incident particles). These can be accessed in the following way:
 
 ```
 from scripts.materials import *
@@ -33,7 +33,7 @@ R_N, R_E = reflection_coefficient(hydrogen, tungsten, energy, angle, num_samples
 R_N, R_E = compound_reflection_coefficient(hydrogen, [tungsten, hydrogen], [tungsten['n'], 0.1*tungsten['n']], energy, angle, num_samples)
 ```
 
-Note that these functions use the default options specified in the page on RustBCA's [Input Files.](https://github.com/lcpp-org/RustBCA/wiki/%23Standalone-Code:-Input-File) Default options have been selected to provide the most accurate results for the widest range of anticipated use-cases, but in certain situations, such as very high or very low energy, the standalone code should be used instead so that these options can be modified directly.
+Note that these functions use the default options specified in the page on RustBCA's [Input Files](https://github.com/lcpp-org/RustBCA/wiki/%23Standalone-Code:-Input-File) and the default material properties defined in `scripts/materials.py`. Default options have been selected to provide the most accurate results for the widest range of anticipated use-cases, but in certain situations, such as very high or very low energy, the standalone code should be used instead so that these options can be modified directly. It is recommended that the values of the parameters in `scripts/materials.py` be checked before usage.
 
 
 # Python helper functions
@@ -42,7 +42,9 @@ Note that these functions use the default options specified in the page on RustB
 
 ## rotate_given_surface_normal_py(nx, ny, nz, ux, uy, uz)
 
-This function is for rotating unit vectors in arbitrary global coordinates into local RustBCA coordinates (+x into the surface). A typical use case would involve a particle from a plasma simulation hitting a wall, its direction vector being rotated into RustBCA coordinates using the surface normal vector `(nx, ny, nz)`, a RustBCA simulation being run, and then the emitted direction vector would be rotated back into the global simulation coordinates with `rotate_back_py`.
+This function is for rotating unit vectors from arbitrary global coordinates into local RustBCA coordinates (+x into the surface). A typical use case would involve a particle from a plasma simulation hitting a wall, its direction vector being rotated into RustBCA coordinates using the surface normal vector `(nx, ny, nz)`, a RustBCA simulation being run, and then the emitted direction vector would be rotated back into the global simulation coordinates with `rotate_back_py`.
+
+The algorithm for constructing the relevant rotation matrices is documented [here.](//https://math.stackexchange.com/questions/180418/calculate-rotation-matrix-to-align-vector-a-to-vector-b-in-3d/180436#180436)
 
 **Args:**
 * nx (f64): surface normal vector x component in global coordinates
