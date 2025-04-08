@@ -12,7 +12,7 @@ If you've built with the python bindings (`--features python`), include the pyth
 
 # Compound BCA
 
-The preferred C interface function is currently `compound_bca_list_c`. This function takes one input, `InputCompoundBCA`, and outputs and has one output, `OutputBCA`. When using RustBCA functions with C, it is important to, once the output has been processed and used, call the associated cleanup functions, `drop_output_tagged_bca` and `drop_output_bca`. Otherwise, memory can leak. These are described below.
+The preferred C interface function is currently `compound_bca_list_c`. This function takes one input, `InputCompoundBCA`, and has one output, `OutputBCA`. When using RustBCA functions with C, it is important to, once the output has been processed and used, call the associated cleanup functions, `drop_output_tagged_bca` and `drop_output_bca`. Otherwise, memory can leak. These are described below.
 
 ```
 OutputBCA compound_bca_list_c(InputCompoundBCA input);
