@@ -139,7 +139,7 @@ This function runs a 0D Binary Collision Approximation simulation for the given 
 * `Eb2` (f64): target material bulk binding energy in eV.
 
  Returns:
-* `output` (NX9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). Each row consists of: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
+* `output` (NX9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). Each row consists of: `[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]`
 
 ## compound_bca_list_py(ux, uy,  uz, energy, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, n2, Eb2)
 
@@ -162,7 +162,7 @@ runs a BCA simulation for a list of particles and outputs a list of sputtered, r
 * `Eb2` (list(f64)): target material species bulk binding energies in eV.
 
 **Returns:**
-* `output` (NX9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). Each row consists of: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
+* `output` (NX9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). Each row consists of: `[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]`
 * `incident` (list(bool)): whether each row of output was an incident ion or originated in the target
 
 ## compound_bca_list_1D_py(ux, uy,  uz, energies, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, Eb2 n2, dx)
@@ -187,7 +187,7 @@ runs a BCA simulation for a list of particles and outputs a list of sputtered, r
 * `dx` (list(f64)): target material layer thicknesses starting at surface.
 
 **Returns:**
-* `output` (NX9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). Each row consists of: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
+* `output` (NX9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). Each row consists of: `[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]`
 * `incident` (list(bool)): whether each row of output was an incident ion or originated in the target
 * `stopped` (list(bool)): whether each row of output is associated with a particle that stopped in the target
 
@@ -212,7 +212,7 @@ This function runs a BCA simulation for a 1D, multi-elemental target for multipl
 * `Eb2` (list(f64)): target material species bulk binding energies in eV.
 
 **Returns:**
-* `output` (NX9 list of f64): each row in the list represents an output particle (implanted,sputtered, or reflected). Each row consists of: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
+* `output` (NX9 list of f64): each row in the list represents an output particle (implanted,sputtered, or reflected). Each row consists of: `[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]`
 * `incident` (list(bool)): whether each row of output was an incident ion or originated in the target
 * `incident_index` (list(usize)): index of incident particle that caused this particle to be emitted
 
@@ -250,7 +250,7 @@ This function runs a BCA simulation for a given incident ion and homogeneous, mo
 * Eb2 (f64): target bulk binding energy in eV.
 
 **Returns:**
-* output (Nx9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). N will be greater than or equal to 1. Each row consists of: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz].
+* output (Nx9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). N will be greater than or equal to 1. Each row consists of: `[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]`.
 
 # Python Bindings Example: test_rustbca.py
 
