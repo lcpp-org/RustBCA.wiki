@@ -1,6 +1,6 @@
-# Installing Python bindings
+RustBCA includes a Python module, `libRustBCA`, that provides interfaces and helper functions to RustBCA in Python. These functions allow the user to run RustBCA from Python and couple plasma simulation codes directly to RustBCA via Python.
 
-RustBCA includes a Python module, `libRustBCA`, that provides interfaces and helper functions to RustBCA in Python.
+# Installing Python bindings
 
 **Note: PyO3 May not build correctly on MacOS. See Issue [#143](https://github.com/lcpp-org/RustBCA/issues/143)**
 
