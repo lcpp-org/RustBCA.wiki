@@ -1,4 +1,4 @@
-Without optional features, RustBCA should compile with one command using rustup/cargo on Windows, MacOS, and Linux systems. HDF5 and `rcpr`, the Adaptive Chebyshev Proxy Rootfinder with Automatic Subdivision and Polynomial Rootfinder package, work on Linux with some dependencies, listed below. HDF5 has been tested on Windows, but HDF5 1.10.6 must be used. `rcpr` has not yet been successfully compiled on Windows. However, it can be compiled on Windows Subsystem for Linux (WSL) and likely on Ubuntu for Windows or Cygwin.
+Without optional features, RustBCA should compile with one command using rustup/cargo on Windows, MacOS, and Linux systems. HDF5 has been tested on Windows, but HDF5 1.10.6 must be used.
 
 # Installation
 
@@ -18,14 +18,7 @@ cargo build --release
 
 **Optional Dependencies (I recommend you start without these until you know you need them):**
 * HDF5 libraries
-* `rcpr`: https://github.com/drobnyjt/rcpr the CPR and polynomial rootfinder, required for using attractive-repulsive interaction potentials such as Lennard-Jones or Morse, may require the following to be installed, depending on the system:
-  * gcc
-  * build-essential
-  * cmake
-  * gfortran
-  * liblapack-dev
-  * libblas-dev
-  * liblapacke-dev
+* `rcpr`: https://github.com/drobnyjt/rcpr the CPR and polynomial rootfinder, required for using attractive-repulsive interaction potentials such as Lennard-Jones or Morse
 * Python 3.6+
 * Numpy, Matplotlib, toml, Shapely, scipy
 
@@ -50,8 +43,8 @@ cargo build --release
 - `git clone https://github.com/uiri/toml.git`
 - `cd toml`
 - `python3 setup.py install`
-11. Optional: Build RustBCA with optional dependencies: python bindings, hdf5, and/or rcpr (with your choice of backed: openblas, netlib, or intel-mkl):
- - `cargo build --release --features cpr_rootfinder_netlib,hdf5_input`
- - `cargo build --release --features cpr_rootfinder_openblas,hdf5_input`
+11. Optional: Build RustBCA with optional dependencies: python bindings, hdf5, and/or rcpr:
+ - `cargo build --release --features cpr_rootfinder,hdf5_input`
+ - `cargo build --release --features cpr_rootfinder,hdf5_input`
  - `cargo build --release --features python`
-12. Optional: `cargo test --features cpr_rootfinder_*` will run all required and optional tests for desired backend *
+12. Optional: `cargo test --features cpr_rootfinder` will run all required and optional tests for desired backend
