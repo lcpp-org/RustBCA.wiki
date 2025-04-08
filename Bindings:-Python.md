@@ -17,7 +17,51 @@ Will compile RustBCA as a library, construct the Python bindings, and build `lib
 
 # Sputtering Yields and Reflection Coefficients
 
-RustBCA includes simple functions for calculating sputtering yields or reflection coefficients. `R_N` is the particle reflection coefficient (number of reflected particles divided by the number of incident particles) and `R_E` is the energy reflection coefficient (summed energy of reflected particles divided by summed energy of incident particles). These can be accessed in the following way:
+RustBCA includes simple functions for calculating sputtering yields or reflection coefficients. `R_N` is the particle reflection coefficient (number of reflected particles divided by the number of incident particles) and `R_E` is the energy reflection coefficient (summed energy of reflected particles divided by summed energy of incident particles). 
+
+## sputtering_yield(ion, target, energy, angle, num_samples)
+
+**Args:**
+* `ion` (dict): A dictionary representing the ion properties; see `scripts/materials.py` for examples.
+* `target` (dict): A dictionary representing the target properties; see `scripts/materials.py` for examples.
+* `energy` (f64): incident energy of the ions in eV
+* `angle` (f64): incident angle measured from surface normal in degrees
+* `num_samples` (int): number of computational ions to simulate; typical computational time is 1 microsecond/ion/eV.
+
+**Returns:**
+
+* `Y` (f64): sputtering yield in atoms/ion.
+
+## reflection_coefficient(ion, target, energy, angle, num_samples)
+
+**Args:**
+* `ion` (dict): A dictionary representing the ion properties; see `scripts/materials.py` for examples.
+* `target` (dict): A dictionary representing the target properties; see `scripts/materials.py` for examples.
+* `energy` (f64): incident energy of the ions in eV
+* `angle` (f64): incident angle measured from surface normal in degrees
+* `num_samples` (int): number of computational ions to simulate; typical computational time is 1 microsecond/ion/eV.
+
+**Returns:**
+
+* `R_N` (f64): particle reflection coefficient
+* `R_E` (f64): energy reflection coefficient. **Note:** because `R_E` is total emitted energy divided by incident energy, _average _emitted energy is `E0*R_E/R_N`.
+
+## compound_reflection_coefficient(ion, target_species, target_densities, angle, num_samples)
+
+**Args:**
+* `ion` (dict): A dictionary representing the ion properties; see `scripts/materials.py` for examples.
+* `target_species` (list(dict)): A list of dictionaries representing the properties of the target species; see `scripts/materials.py` for examples.
+* `target_densities` (list(f64)): A list of the number densities of each species specified in `target_species` in the target in inverse cubic angstroms.
+* `energy` (f64): incident energy of the ions in eV
+* `angle` (f64): incident angle measured from surface normal in degrees
+* `num_samples` (int): number of computational ions to simulate; typical computational time is 1 microsecond/ion/eV.
+
+**Returns:**
+
+* `R_N` (f64): particle reflection coefficient
+* `R_E` (f64): energy reflection coefficient. **Note:** because `R_E` is total emitted energy divided by incident energy, _average _emitted energy is `E0*R_E/R_N`.
+
+These can be used in the following way:
 
 ```
 from scripts.materials import *
@@ -184,7 +228,7 @@ runs a BCA simulation for a list of particles and outputs a list of sputtered, r
 * `Es2` (list(f64)): target species surface binding energies. Assumed planar.
 * `Eb2` (list(f64)): target material species bulk binding energies in eV.
 * `n2` (list(list(f64))): target material species atomic number densities in inverse cubic Angstroms.
-* `dx` (list(f64)): target material layer thicknesses starting at surface.
+* `dx` (list(f64)): target material layer thicknesses starting at surface in Angstroms.
 
 **Returns:**
 * `output` (NX9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). Each row consists of: `[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]`
@@ -225,29 +269,32 @@ This function is intended for use in code-coupling for modeling the reflection, 
 **Args:**
 * ion (dict): a dictionary defining the incident ions that includes keys `'Z'`, the atomic number, `'m'`, the atomic mass in amu, `'Ec'`, the cutoff energy in eV, and `'Es'`, the surface binding energy in eV.
 * target (dict): a dictionary defining the target material that includes keys `'Z'`, the atomic number, `'m'`, the atomic mass in amu, `'Ec'`, the cutoff energy in eV, `'Es'`, the surface binding energy in eV, `'Eb'`, the bulk binding energy in eV, and `'n'`, the number density in 1/m3.
+* `vx` (f64): the x-velocity in m/s (+x into the surface).
+* `vy` (f64): the y-velocity in m/s 
+* `vz` (f64): the z-velocity in m/s 
 
 ## simple_bca_py(x, y, z, ux, uy, uz, energy, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, n2, Eb2)
 
 This function runs a BCA simulation for a given incident ion and homogeneous, monoelemental target material. It shares a common interface with the full BCA simulation functions above.
 
 **Args:**
-* x (f64): initial ion position x in m. Material is x>0. Best results are obtained starting the ion 1 ion mfp above the surface, where `mfp = 1/n^3`.
-* y (f64): initial ion position y in m. Material is infinite in y
-* z (f64): initial ion position z in m. Material is infinite in z
-* ux (f64): intial ion direction in x. +x is into the surface.
-* uy (f64): initial ion direction in y.
-* uz (f64): initial ion direction in z.
-* energy (f64): initial ion energy in eV.
-* Z1 (f64): atomic number of incident ion.
-* m1 (f64): atomic mass of incident ion in amu.
-* Ec1 (f64): cutoff energy of incident ion in eV.
-* Es1 (f64): surface binding energy of incident ion in eV.
-* Z2 (f64): target atomic number.
-* m2 (f64): target atomic mass in amu.
-* Ec2 (f64): target cutoff energy in eV.
-* Es2 (f64): target surface binding energy in eV.
-* n2 (f64): target atomic number density in 1/m3.
-* Eb2 (f64): target bulk binding energy in eV.
+* `x` (f64): initial ion position x in m. Material is x>0. Best results are obtained starting the ion 1 ion mfp above the surface, where `mfp = 1/n^3`.
+* `y` (f64): initial ion position y in m. Material is infinite in y
+* `z` (f64): initial ion position z in m. Material is infinite in z
+* `ux` (f64): intial ion direction in x. +x is into the surface.
+* `uy` (f64): initial ion direction in y.
+* `uz` (f64): initial ion direction in z.
+* `energy` (f64): initial ion energy in eV.
+* `Z1` (f64): atomic number of incident ion.
+* `m1` (f64): atomic mass of incident ion in amu.
+* `Ec1` (f64): cutoff energy of incident ion in eV.
+* `Es1` (f64): surface binding energy of incident ion in eV.
+* `Z2` (f64): target atomic number.
+* `m2` (f64): target atomic mass in amu.
+* `Ec2` (f64): target cutoff energy in eV.
+* `Es2` (f64): target surface binding energy in eV.
+* `n2` (f64): target atomic number density in 1/m3.
+* `Eb2` (f64): target bulk binding energy in eV.
 
 **Returns:**
 * output (Nx9 list of f64): each row in the list represents an output particle (implanted, sputtered, or reflected). N will be greater than or equal to 1. Each row consists of: `[Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]`.
