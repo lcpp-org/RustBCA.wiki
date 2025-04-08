@@ -44,7 +44,7 @@ Note that these functions use the default options specified in the page on RustB
 
 This function is for rotating unit vectors from arbitrary global coordinates into local RustBCA coordinates (+x into the surface). A typical use case would involve a particle from a plasma simulation hitting a wall, its direction vector being rotated into RustBCA coordinates using the surface normal vector `(nx, ny, nz)`, a RustBCA simulation being run, and then the emitted direction vector would be rotated back into the global simulation coordinates with `rotate_back_py`.
 
-The algorithm for constructing the relevant rotation matrices is documented [here.](//https://math.stackexchange.com/questions/180418/calculate-rotation-matrix-to-align-vector-a-to-vector-b-in-3d/180436#180436)
+The algorithm for constructing the relevant rotation matrices is documented [here.](https://math.stackexchange.com/questions/180418/calculate-rotation-matrix-to-align-vector-a-to-vector-b-in-3d/180436#180436)
 
 **Args:**
 * nx (f64): surface normal vector x component in global coordinates
