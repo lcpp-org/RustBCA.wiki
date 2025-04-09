@@ -44,7 +44,7 @@ RustBCA includes simple functions for calculating sputtering yields or reflectio
 **Returns:**
 
 * `R_N` (f64): particle reflection coefficient
-* `R_E` (f64): energy reflection coefficient. **Note:** because `R_E` is total emitted energy divided by incident energy, _average _emitted energy is `E0*R_E/R_N`.
+* `R_E` (f64): energy reflection coefficient. **Note:** because `R_E` is total emitted energy divided by incident energy, _average_ emitted energy is `E0*R_E/R_N`.
 
 ## compound_reflection_coefficient(ion, target_species, target_densities, angle, num_samples)
 
@@ -156,11 +156,11 @@ This function is the same as `rotate_given_surface_normal_py` but all inputs are
 
 # Python full BCA functions
 
-These functions allow for a full BCA simulation in Python with various features enabled. All of these share a similar interface - generally, they output an Nx9 (where N is the number of incident particles plus the number of sputtered atoms) list of lists that contains all incident (stopped and reflected) and sputtered particles resulting from the specified simulation. Some functinos also output various boolean or integer arrays that store information about each computational particle returned, such as whether the particle in question was originally incident, or the index of the incident particle that spawned the emitted particle.
+These functions allow for a full BCA simulation in Python with various features enabled. All of these share a similar interface - generally, they output an Nx9 (where N is the number of incident particles plus the number of sputtered atoms) list of lists that contains all incident (stopped and reflected) and sputtered particles resulting from the specified simulation. Some functions also output various boolean or integer arrays that store information about each computational particle returned, such as whether the particle in question was originally incident, or the index of the incident particle that spawned the emitted particle.
 
 The output arrays share a common column order: `[Z, m, E, x, y, z, ux, uy, uz]`, where `Z` is the atomic number of the output particle, `m` the atomic mass in amu, `E` the energy in eV, `(x, y, z)` the final position of the particle (relative to a starting position just above `(0, 0, 0)`), and `(ux, uy, uz)` the normal vector representing the final direction of the particle.
 
-If a particle is incident (by checking an `incident` output list or comparing atomic numbers in the output list to the incident species), its final state can be either reflected or stopped. If `E > 0` **and ** `x < 0`, the particle was reflected. Otherwise, it was stopped in the target. If a particle was not incident, it is a sputtered target atom.
+If a particle is incident (by checking an `incident` output list or comparing atomic numbers in the output list to the incident species), its final state can be either reflected or stopped. If `E > 0` **and** `x < 0`, the particle was reflected. Otherwise, it was stopped in the target. If a particle was not incident, it is a sputtered target atom.
 
 ## simple_bca_list_py(energies, ux, uy, uz, Z1, m1, Ec1, Es1, Z2, m2, Ec2, Es2, n2, Eb2)
 
