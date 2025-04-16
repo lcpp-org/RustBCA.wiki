@@ -1,3 +1,5 @@
+**Note:** these functions use the default input options described in the [Input Files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Input-File) page; users should review the default options to ensure they are appropriate for your use-case before proceeding.
+
 Through a combination of Rust-C/C++ interop and Fortran-C/C++ interop, the RustBCA library can be called from Fortran.
 
 This requires functions to be handled a little differently, so specific functions for Fortran-Rust coupling have been written, and a Fortran wrapper `rustbca.f90` is included with appropriate interface statements so that RustBCA library functions can be called relatively simply from Fortran codes.
