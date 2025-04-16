@@ -1,4 +1,4 @@
-This page under construction. Suggest additions using the [question] issue tag
+This page under construction. You may suggest additions using the [question] issue tag.
 
 ## How can sputtering yields or reflection coefficients be calculated from RustBCA or libRustBCA output?
 
