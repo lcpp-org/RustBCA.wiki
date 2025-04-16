@@ -24,7 +24,7 @@ left_material = np.logical_and(x < 0, energy > 0)
 incident = output[:, 0] == Z1
 
 reflected = np.logical_and(left_material, incident)
-stopped = np.logical_and(not left_material, incident)
+stopped = np.logical_and(np.logical_not(left_material), incident)
 # non-sputtered displaced target atoms are not included in output
 sputtered = not_incident
 
