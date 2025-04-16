@@ -7,8 +7,9 @@ Sputtering yield is defined as the ratio of the number of sputtered atoms to the
 When using Python functions like `compound_bca_list_py`, the common `output` return value contains all incident and sputtered atoms. Some of these functions provide explicit tags that inform whether a particle is reflected (incident and leaves the material), stopped (incident and doesn't leave the material), or sputtered (non-incident and leaves the material). When these tags are not provided, they can be determined in the following way in Python:
 ```python
 import numpy as np
-
+Z1 = 1
 num_incident = 10000
+
 # output: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
 output = compound_bca_list_py(..., [Z1]*num_incident, ...)
 
