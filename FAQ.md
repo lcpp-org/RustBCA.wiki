@@ -1,6 +1,6 @@
 Under construction
 
-* How can sputtering yields or reflection coefficients be calculated from RustBCA or libRustBCA output?
+## How can sputtering yields or reflection coefficients be calculated from RustBCA or libRustBCA output?
 
 Sputtering yield is defined as the ratio of the number of sputtered atoms to the number of incident ions. In the standalone code, sputtering yields are provided in `<name>summary.output` and can be calculated by dividing the number of particles listed in `<name>sputtered.output` by the number of incident particles. The reflection coefficient is defined by the number of reflected particles divided by the number of incident particles, and can be calculated in the standalone code in the same way using `<name>reflected.output`. Partial sputtering yields can be determined by calculating sputtering yields for each species of the material, for example by using `Z` or `m` to distinguish them.
 
