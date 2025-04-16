@@ -17,17 +17,18 @@ num_incident = 10000
 output, _ = compound_bca_list_py(..., [Z1]*num_incident, ...)
 output = np.atleast_2d(np.array(output))
 
-#compound_bca_list_py is 1D, with +x into the material and x>0 being inside the material 
+# compound_bca_list_py is 1D, with +x into the material and x>0 being inside the material 
 Z = output[:, 0]
 energy = output[:, 2]
 x = output[:, 3]
 
-#particles have left the material if they are outside the surface with nonzero energy
+# Particles have left the material if they are outside the surface with nonzero energy
 left_material = np.logical_and(x < 0, energy > 0)
 
-#in this simple example, particles are incident if they have the same Z as the incident species
+# In this simple example, particles are incident if they have the same Z as the incident species
 incident = Z == Z1
 
+# From output, construct boolean arrays that distinguish between sputtered, stopped, and reflected particles
 reflected = np.logical_and(left_material, incident)
 stopped = np.logical_and(np.logical_not(left_material), incident)
 # non-sputtered displaced target atoms are not included in output
