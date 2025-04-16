@@ -13,7 +13,7 @@ In general, BCA codes are valid for incident ion energies between approximately 
 For a comprehensive introduction, see Robinson's 1992 paper [The binary collision approximation: Background and introduction](https://www.tandfonline.com/doi/abs/10.1080/10420159408219767) and Eckstein's 1991 text [Computer Simulation of Ion-Solid Interactions](https://www.google.com/search?q=computer+simulation+of+ion+solid+interactions&oq=computer+simulation+of+ion+solid+interactions&gs_lcrp=EgZjaHJvbWUyCggAEEUYFhgeGDkyDQgBEAAYhgMYgAQYigUyBwgCEAAY7wUyBwgDEAAY7wUyCggEEAAYgAQYogQyCggFEAAYgAQYogTSAQg0MDA1ajBqN6gCALACAA&sourceid=chrome&ie=UTF-8).
 
 
-The binary-collision approximation (BCA) is a set of assumptions that tremendously reduce the computational complexity of simulating ion-material interactions compared to a full n-body simulation (e.g., Molecular Dynamics). Ions interact with materials through nuclear and electronic stopping. These assumptions can be summarized as:
+The binary-collision approximation (BCA) is a set of assumptions that tremendously reduce the computational complexity of simulating ion-material interactions compared to a full n-body simulation (e.g., Molecular Dynamics). These assumptions can be summarized as:
 
 * Particles in the code are "superparticles," and represent many ions or atoms each
 * Energetic particles interact with material atoms through a series of discrete, binary collisions
