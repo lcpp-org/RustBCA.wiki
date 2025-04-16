@@ -6,6 +6,8 @@ Click **Pages** above to see all pages in the Wiki.
 
 [Installation](https://github.com/lcpp-org/RustBCA/wiki/Installation)
 
+[Benchmarks and Comparisons to Experiments](https://github.com/lcpp-org/RustBCA/wiki/Benchmarks)
+
 ## FAQ
 
 Under construction...
