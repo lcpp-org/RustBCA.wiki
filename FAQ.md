@@ -5,7 +5,7 @@ This page under construction. Suggest additions using the [question] issue tag
 Sputtering yield is defined as the ratio of the number of sputtered atoms to the number of incident ions. In the standalone code, sputtering yields are provided in `<name>summary.output` and can be calculated by dividing the number of particles listed in `<name>sputtered.output` by the number of incident particles. The reflection coefficient is defined by the number of reflected particles divided by the number of incident particles, and can be calculated in the standalone code in the same way using `<name>reflected.output`. Partial sputtering yields can be determined by calculating sputtering yields for each species of the material, for example by using `Z` or `m` to distinguish them.
 
 When using Python functions like `compound_bca_list_py`, the common `output` return value contains all incident and sputtered atoms. Some of these functions provide explicit tags that inform whether a particle is reflected (incident and leaves the material), stopped (incident and doesn't leave the material), or sputtered (non-incident and leaves the material). When these tags are not provided, they can be determined in the following way in Python:
-```
+```python
 import numpy as np
 
 num_incident = 10000
