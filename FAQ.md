@@ -33,6 +33,10 @@ stopped = np.logical_and(np.logical_not(left_material), incident)
 # non-sputtered displaced target atoms are not included in output
 sputtered = np.logical_not(incident)
 
-reflection_coefficient = np.sum(reflected) / num_incident
+# Bools in Python evaluate to 1 if True and 0 if False
+reflection_coefficient = np.sum(reflected) / num_incident 
 sputtering_yield = np.sum(sputtered) / num_incident
+
+#These boolean arrays can also be used to index the output array
+implanted_x = x[stopped]
 ```
