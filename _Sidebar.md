@@ -23,6 +23,7 @@ Under construction...
 ## Standalone Code Examples
 
 [Layered Targets](https://github.com/lcpp-org/RustBCA/wiki/Example:-Layered-Targets)
+
 [2D Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-2D-Geometry)
 
 [Spherical Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-Spherical-Geometry)
