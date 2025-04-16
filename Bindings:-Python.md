@@ -1,6 +1,6 @@
 RustBCA includes a Python module, `libRustBCA`, that provides interfaces and helper functions to RustBCA in Python. These functions allow the user to run RustBCA from Python and couple plasma simulation codes directly to RustBCA via Python.
 
-**Note:** unless otherwise noted, `libRustBCA` uses the default input options described in the [Input Files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Input-File) page; users should review the default options to ensure they are appropriate for your use-case before proceeding.
+**Note:** unless otherwise noted, `libRustBCA` uses the default input options described in the [Input Files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Input-File) page; users should review the default options to ensure they are appropriate for their use-case before proceeding.
 
 # Installing Python bindings
 
