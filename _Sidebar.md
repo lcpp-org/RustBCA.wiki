@@ -1,10 +1,14 @@
 Click **Pages** above to see all pages in the Wiki.
 
-## Start here
+## Start Here
 
 [Home page](https://github.com/lcpp-org/RustBCA/wiki)
 
 [Installation](https://github.com/lcpp-org/RustBCA/wiki/Installation)
+
+## FAQ
+
+Under construction...
 
 ## Using the Standalone Code
 
