@@ -8,9 +8,10 @@ Click **Pages** above to see all pages in the Wiki.
 
 [Selected Benchmarks](https://github.com/lcpp-org/RustBCA/wiki/Benchmarks)
 
-## FAQ
+## Frequently Asked Questions
 
-Under construction...
+This page is a work in progress.
+[FAQ](https://github.com/lcpp-org/RustBCA/wiki/FAQ)
 
 ## Using the Standalone Code
 
