@@ -13,23 +13,26 @@ Z1 = 1
 num_incident = 10000
 
 # output: [Z, m (amu), E (eV), x, y, z, (angstrom), ux, uy, uz]
-output = compound_bca_list_py(..., [Z1]*num_incident, ...)
+# compund_bca_list_py returns incident as its second argument, but will be ignored for this example
+output, _ = compound_bca_list_py(..., [Z1]*num_incident, ...)
+output = np.atleast_2d(np.array(output))
 
 #compound_bca_list_py is 1D, with +x into the material and x>0 being inside the material 
-x = output[:, 3]
+Z = output[:, 0]
 energy = output[:, 2]
+x = output[:, 3]
 
 #particles have left the material if they are outside the surface with nonzero energy
 left_material = np.logical_and(x < 0, energy > 0)
 
 #in this simple example, particles are incident if they have the same Z as the incident species
-incident = output[:, 0] == Z1
+incident = Z == Z1
 
 reflected = np.logical_and(left_material, incident)
 stopped = np.logical_and(np.logical_not(left_material), incident)
 # non-sputtered displaced target atoms are not included in output
 sputtered = not_incident
 
-reflection_coefficient = np.shape(reflected)[0] / num_incident
-sputtering_yield = np.shape(sputtered)[0] / num_incident
+reflection_coefficient = np.sum(reflected) / num_incident
+sputtering_yield = np.sum(sputtered) / num_incident
 ```
