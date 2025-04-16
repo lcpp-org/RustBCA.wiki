@@ -1,5 +1,7 @@
 RustBCA includes a Python module, `libRustBCA`, that provides interfaces and helper functions to RustBCA in Python. These functions allow the user to run RustBCA from Python and couple plasma simulation codes directly to RustBCA via Python.
 
+**Note:** unless otherwise noted, `libRustBCA` uses the default input options described in the [Input Files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Input-File) page; users should review the default options to ensure they are appropriate for your use-case before proceeding.
+
 # Installing Python bindings
 
 **Note: PyO3 May not build correctly on MacOS. See Issue [#143](https://github.com/lcpp-org/RustBCA/issues/143)**
@@ -18,8 +20,6 @@ Will compile RustBCA as a library, construct the Python bindings, and build `lib
 # Sputtering Yields and Reflection Coefficients
 
 RustBCA includes simple functions for calculating sputtering yields or reflection coefficients. `R_N` is the particle reflection coefficient (number of reflected particles divided by the number of incident particles) and `R_E` is the energy reflection coefficient (summed energy of reflected particles divided by summed energy of incident particles). 
-
-**Note:** these functions use the default options specified in the page on RustBCA's [Input Files](https://github.com/lcpp-org/RustBCA/wiki/%23Standalone-Code:-Input-File) and will work with the example material properties defined in `scripts/materials.py`. Default options have been selected to provide the most accurate results for the widest range of anticipated use-cases, but in certain situations, such as very high or very low energy, the standalone code should be used instead so that these options can be modified directly. It is recommended that the default options and the values of the material parameters in `scripts/materials.py` be checked for appropriateness for your particular use-case.
 
 ## sputtering_yield(ion, target, energy, angle, num_samples)
 
