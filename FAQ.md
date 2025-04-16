@@ -31,7 +31,7 @@ incident = Z == Z1
 reflected = np.logical_and(left_material, incident)
 stopped = np.logical_and(np.logical_not(left_material), incident)
 # non-sputtered displaced target atoms are not included in output
-sputtered = not_incident
+sputtered = np.logical_not(incident)
 
 reflection_coefficient = np.sum(reflected) / num_incident
 sputtering_yield = np.sum(sputtered) / num_incident
