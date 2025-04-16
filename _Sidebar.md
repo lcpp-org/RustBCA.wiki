@@ -10,8 +10,9 @@ Click **Pages** above to see all pages in the Wiki.
 
 ## Frequently Asked Questions
 
-This page is a work in progress.
 [FAQ](https://github.com/lcpp-org/RustBCA/wiki/FAQ)
+
+This page is a work in progress.
 
 ## Using the Standalone Code
 
