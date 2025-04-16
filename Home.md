@@ -25,7 +25,7 @@ The binary-collision approximation (BCA) is a set of assumptions that tremendous
 * Particles are stopped when their kinetic energy drops below a cutoff energy in the material, or when they leave the simulation boundary outside of the material
 * Particles leaving the material experience a locally planar or isotropic surface binding potential that can refract exiting particles with insufficient energy to pass through the potential or refract particles that do
 
-Additionally, RustBCA assumes an amorphous, static material, neglecting crystal structures and deferring cumulative effects of ion fluence to external models, potentially via coupling with some of the provided interfaces to C/C++, Python, or Fortran.
+Additionally, RustBCA is a Monte Carlo code and assumes an amorphous, static material, neglecting crystal structures and deferring cumulative effects of ion fluence to external models, potentially via coupling with some of the provided interfaces to C/C++, Python, or Fortran.
 
 These assumptions are typically valid for ions and atoms between 10s of eV and 100s of eV. Multi-body effects, chemical sputtering, and temperature effects cannot be simulated with the BCA, so use caution when interpreting RustBCA results when simulating ion/target pairs that significant chemical sputtering such as hydrogen on carbon. When using an appropriate interaction potential, RustBCA results for some parameters such as reflection coefficients reproduce the results of high-fidelity modeling below 10 eV - see the [Benchmarks](https://github.com/lcpp-org/RustBCA/wiki/Benchmarks) page and [J Drobny 2023](https://www.ideals.illinois.edu/items/127438) for more details. 
 
