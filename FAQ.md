@@ -28,6 +28,6 @@ stopped = np.logical_and(np.logical_not(left_material), incident)
 # non-sputtered displaced target atoms are not included in output
 sputtered = not_incident
 
-reflection_coefficient = np.shape(reflected)[1] / num_incident
-sputtering_yield = np.shape(sputtered)[1] / num_incident
+reflection_coefficient = np.shape(reflected)[0] / num_incident
+sputtering_yield = np.shape(sputtered)[0] / num_incident
 ```
