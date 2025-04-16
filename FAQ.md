@@ -41,3 +41,5 @@ sputtering_yield = np.sum(sputtered) / num_incident
 #These boolean arrays can also be used to index the output array
 implanted_x = x[stopped]
 ```
+
+More details can be found in the documentation for these functions [here](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-Python).
