@@ -1,4 +1,4 @@
-**Note:** these functions use the default input options described in the [Input Files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Input-File) page; users should review the default options to ensure they are appropriate for your use-case before proceeding.
+**Note:** these functions use the default input options described in the [Input Files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Input-File) page; users should review the default options to ensure they are appropriate for their use-case before proceeding.
 
 C/C++ bindings are also provided by libRustBCA. Pure C bindings can be provided with `cbindgen`, but the `RustBCA.h` file automatically generated from `cbindgen` needs to manually have the math constants (e.g., `PI`) added, as those don't transliterate directly between Rust and C. Building libRustBCA with:
 
