@@ -39,10 +39,10 @@ cargo build --release
 7. Optional: install Python 3.6+ (this comes natively in Ubuntu 18.04) for manipulating input files
 8. Optional: Install pip for Python-3, `apt-get install python3-pip` to install the Python package manager
 9. Optional: Install Python libraries for making/manipulating rustbca input files, `python3 -m pip install numpy matplotlib shapely scipy`
-10. Optional: Install Python toml library from source, because the current version on PyPi doesn't include the numpy encoder/decoder.
-- `git clone https://github.com/uiri/toml.git`
-- `cd toml`
-- `python3 setup.py install`
+10. Optional: Install toml library:
+```
+python3 -m pip install toml
+```
 11. Optional: Build RustBCA with optional dependencies: python bindings, hdf5, and/or rcpr:
  - `cargo build --release --features hdf5_input`
  - `cargo build --release --features cpr_rootfinder`
