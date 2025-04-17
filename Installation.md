@@ -47,4 +47,4 @@ cargo build --release
  - `cargo build --release --features hdf5_input`
  - `cargo build --release --features cpr_rootfinder`
  - `cargo build --release --features python`
-12. Optional: `cargo test --features cpr_rootfinder` will run all required and optional tests for desired backend
+12. Optional: `cargo test --features cpr_rootfinder` will run all required and optional tests for CPR and polynomial rootfinder
