@@ -1,5 +1,27 @@
 This page will serve to collect the results of **post-release** benchmarks of RustBCA. These include comparisons to other codes, comparisons to (semi-)empirical formulas, and comparisons to experimental data where available. Benchmarks can be requested using the [benchmark] flag when creating a new issue.
 
+## Comparison to V Shulga Simulation of ion beam sputtering with OKSANA and SRIM: A comparative study (2024)
+
+[Paper here](https://doi.org/10.1016/j.vacuum.2024.113644).
+
+This paper suggests using sputtered atom energy spectra as a sensitive benchmark for the correctness of Binary Collision Approximation (BCA) Codes. The first author, V Shulga, is responsible for OKSANA, a revived BCA code from the 80s that has been used, among other things, to demonstrate the  incorrectness of SRIM. Digitizing the figures in this paper manually using Web Plot Digitizer, I compared the results, which include some TRIM.SP and experimental results compiled by V Shulga, to RustBCA, with good agreement.
+
+<img width="849" height="480" alt="Image" src="https://github.com/user-attachments/assets/bf6b9794-ec10-4bf2-b0a3-d69470fa9727" />
+
+For normal incidence Ar on V at 1 keV, RustBCA's sputtered atom energy distribution functions are closer to the experiment data (compiled by V Shulga) than OKSANA. However, both RustBCA and OKSANA have reasonable agreement with the experimental data.
+
+<img width="833" height="480" alt="Image" src="https://github.com/user-attachments/assets/fcde3116-0860-4001-a6cc-a6eba7db5ae8" />
+
+For normal incidence Ar on Ni at 1 keV, RustBCA's sputtered atom distribution almost exactly matches TRIM.SP, but, much like the previous case, is slightly lower than OKSANA. Again, all three have reasonable agreement with each other.
+
+<img width="1102" height="480" alt="Image" src="https://github.com/user-attachments/assets/5d9eb3e8-f61b-4a77-9984-8d060d22283f" />
+
+Comparisons with SRIM and OKSANA for several different energies of normal incidence Ar on Ni continue to show reasonable agreement, with slightly suppressed higher energy sputtered atoms in RustBCA vs OKSANA. SRIM energies are included to show that they are unphysical. 
+
+<img width="640" height="480" alt="Image" src="https://github.com/user-attachments/assets/cc9e412e-b1cb-4efb-bcbd-b927dbb07f72" />
+
+For sputtering yields the story is more complicated; the experimental data were compiled by V Shulga. Unfortunately, all of the input parameters for each simulation case are not reported, except for Es=4.46 eV. In a previous paper, V Shulga comments that OKSANA is usually run with Eb=0 eV, but not always. In [the TRIM.SP paper cited]( https://doi.org/10.1007/BF00614759), it is not clear to me for the specific plot used if Eb=0, Eb=1.0, or Eb=Es. TRIM.SP included weak collisions, so I've enabled them in RustBCA, but it is not clear if they are included in OKSANA. However, there is reasonable agreement between the experimental data, RustBCA, OKSANA, and TRIM.SP, with leeway provided by the free parameters (e.g., Eb) and the options of the interaction potential (e.g., ZBL, Moliere, Kr-C, etc.).
+
 ## Comparison to Experimental H on Ti implantation distributions
 _Improvement of titanium hydrogenation by low energy ion irradiation_, published in the International Journal of Hydrogen Energy, includes a comparison of experimental data (ERDA) to SRIM. The two plots are significantly different from each other, from which the authors conclude the following:
 
