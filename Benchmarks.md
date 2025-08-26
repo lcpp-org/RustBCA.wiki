@@ -8,7 +8,7 @@ This paper suggests using sputtered atom energy spectra as a sensitive benchmark
 
 <img width="849" height="480" alt="Image" src="https://github.com/user-attachments/assets/bf6b9794-ec10-4bf2-b0a3-d69470fa9727" />
 
-For normal incidence Ar on V at 1 keV, RustBCA's sputtered atom energy distribution functions are closer to the experiment data (compiled by V Shulga) than OKSANA. However, both RustBCA and OKSANA have reasonable agreement with the experimental data.
+For normal incidence Ar on V at 1 keV, RustBCA's sputtered atom energy distribution functions are closer to the experimental data (compiled by V Shulga) than OKSANA. However, both RustBCA and OKSANA have reasonable agreement with the experimental data. 
 
 <img width="833" height="480" alt="Image" src="https://github.com/user-attachments/assets/fcde3116-0860-4001-a6cc-a6eba7db5ae8" />
 
