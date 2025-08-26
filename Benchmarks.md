@@ -82,7 +82,7 @@ Figure 2: W on W self-sputtering w.r.t. angle. These values had no reported erro
 [1]: https://doi.org/10.1016/0022-3115(90)90160-O
 [2]: https://doi.org/10.1016/S0022-3115(06)80100-5
 
-## Morse-Kr-C Potential for Improved H on Ni Reflection Coefficients
+## Morse-Kr-C Potential for Improved Low-Energy Reflection Coefficients of H on Ni
 
 ![morse_summary](https://github.com/lcpp-org/RustBCA/assets/37962344/4ec6a611-8f8b-4747-97b8-a388d2eccbe6)
 
