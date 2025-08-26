@@ -82,29 +82,13 @@ Figure 2: W on W self-sputtering w.r.t. angle. These values had no reported erro
 [1]: https://doi.org/10.1016/0022-3115(90)90160-O
 [2]: https://doi.org/10.1016/S0022-3115(06)80100-5
 
-## Comparison of Attractive-Repulsive Potential Simulations to Experimental H on Ni Reflection Coefficients
-
-See [examples/benchmark_eam.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/benchmark_eam.py). EAM and Experimental data from https://doi.org/10.1016/0022-3115(84)90433-1.
-
-![benchmark_h_ni](https://user-images.githubusercontent.com/37962344/197263781-bbb1b23b-ea6f-43bb-8631-890ee4058fd3.png)
-
-This shows that previous assumptions about the energy regime of validity of BCA codes may not be accurate for all quantities. In particular, reflection coefficients from TRIM were inaccurate below 10s of eV; this seems to have been implicitly extended to all BCA codes in the literature. However, RustBCA has qualitatively good results for reflection at energies significantly lower than 10s of eV.
-
-Using the default settings, RustBCA performs well when compared to both experimental data at higher energies and an EAM model at much lower energies. Modification of the default settings, such as using a realistic interaction potential, or changing the weak collision order, is likely to improve the results further.
-
-![Morse](https://user-images.githubusercontent.com/37962344/198156423-9b477ad4-e2d3-4aff-8ab0-1e385b685b20.png)
-
-See [this example](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_morse.py) for the script to run the Morse potential simulations for the above figure.
-
-By introducing the Morse potential for H-Ni (D=0.4219 eV, r0=2.782 A, alpha=1.4198 1/A, parameters from Olander 1971) and increasing the surface binding energy for H to the literature value for H on Ni surfaces of 2.5 eV (from the default assumption for H of 1.5 eV), and choosing a nonlocal electronic stopping model with an appropriate correction applied (ck=1.09), the results at low energy can be significantly improved (note that the latter two changes were also applied for the Kr-C case in the figure above). However, since the high-energy (that is, small-r) behavior of the Morse potential does not approach the correct value (that is, a screened coulomb-like potential) the accuracy decreases significantly above about 200 eV. It is likely that the accuracy can be further improved with a better interaction potential.
-
 ## Morse-Kr-C Potential for Improved H on Ni Reflection Coefficients
 
 ![morse_summary](https://github.com/lcpp-org/RustBCA/assets/37962344/4ec6a611-8f8b-4747-97b8-a388d2eccbe6)
 
 Note that error bars that reflect the small number of EAM trajectories from Baskes (1984), 100, have been included in this updated plot. See [examples/test_morse.py](https://github.com/lcpp-org/RustBCA/blob/main/examples/test_morse.py) for the script used to generate this plot.
 
-This potential combines with sigmoidal interpolation the Kr-C potential for short-range forces and the Morse potential for the attractive portion to reproduce reflection coefficients from 0.1 eV to 10 keV; the interpolation parameters are k=7.0 1/A (interpolation characteristic length) and x0=0.75 A (interpolation transition point). Note that I've reduced the surface binding energy to 1.5 eV, the default value - in the case of an attractive-repulsive potential, it's not actually clear what value the surface binding energy should take - since it should include the contribution of all surface atoms _except_ for the one most recently collided with. Olander (1971) gives a value of ~2.4 eV for the surface binding potential. In the literature, Es is often used as a fitting parameter for sputtering data, so using it as one here is not uncalled for, but it would be nice to have a theoretically sound value to make the values more convincing.
+This potential combines with sigmoidal interpolation the Kr-C potential for short-range forces and a Morse potential for H-Ni (D=0.4219 eV, r0=2.782 A, alpha=1.4198 1/A, parameters from Olander 1971) for the attractive portion to reproduce reflection coefficients from 0.1 eV to 10 keV; the interpolation parameters are k=7.0 1/A (interpolation characteristic length) and x0=0.75 A (interpolation transition point). Note that I've used a surface binding energy of 1.5 eV, the default value. However, in the case of an attractive-repulsive potential, it's not actually clear what value the surface binding energy should take - since it should include the contribution of all surface atoms _except_ for the one most recently collided with. Olander (1971) gives a value of ~2.4 eV for the surface binding potential, but that does not reproduce the results from high-fidelity modeling. In the literature, Es is often used as a fitting parameter for sputtering data, so using it as one here is not uncalled for, but it would be nice to have a theoretically sound value to make the values more convincing.
 
 This work was presented at APS-DPP 2023 under the title ["Modeling of hydrogen plasma-material interactions with reactive metals."](https://meetings.aps.org/Meeting/DPP23/Session/TP11.109)
 
