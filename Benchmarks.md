@@ -16,7 +16,7 @@ For normal incidence Ar on Ni at 1 keV, RustBCA's sputtered atom distribution al
 
 <img width="1102" height="480" alt="Image" src="https://github.com/user-attachments/assets/5d9eb3e8-f61b-4a77-9984-8d060d22283f" />
 
-Comparisons with SRIM and OKSANA for several different energies of normal incidence Ar on Ni continue to show reasonable agreement, with slightly suppressed higher energy sputtered atoms in RustBCA vs OKSANA. SRIM energies are included to show that they are unphysical. 
+Comparisons with SRIM and OKSANA for several different energies of normal incidence Ar on Ni continue to show reasonable agreement, with slightly suppressed higher energy sputtered atoms in RustBCA vs OKSANA. Sputtered atom energy distributions from SRIM are included to show that they are unphysical. 
 
 <img width="640" height="480" alt="Image" src="https://github.com/user-attachments/assets/cc9e412e-b1cb-4efb-bcbd-b927dbb07f72" />
 
