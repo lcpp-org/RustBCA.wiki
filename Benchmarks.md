@@ -4,6 +4,8 @@ This page will serve to collect the results of **post-release** benchmarks of Ru
 
 [Paper here](https://doi.org/10.1016/j.vacuum.2024.113644).
 
+[Code to recreate the below plots here](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_sputtered_atom_spectra.py).
+
 This paper suggests using sputtered atom energy spectra as a sensitive benchmark for the correctness of Binary Collision Approximation (BCA) Codes. The first author, V Shulga, is responsible for OKSANA, a revived BCA code from the 80s that has been used, among other things, to demonstrate the  incorrectness of SRIM. Digitizing the figures in this paper manually using Web Plot Digitizer, I compared the results, which include some TRIM.SP and experimental results compiled by V Shulga, to RustBCA, with good agreement.
 
 <img width="849" height="480" alt="Image" src="https://github.com/user-attachments/assets/bf6b9794-ec10-4bf2-b0a3-d69470fa9727" />
