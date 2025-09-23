@@ -2,9 +2,13 @@ RustBCA is configured through a TOML-format input file, input.toml. An example i
 
 RustBCA accepts up to two command line arguments that allow the user to 1) specify an input file named something other than `input.toml` and 2) specify the type of geometry. If one gives RustBCA no command line arguments, it assumes a 2D Mesh input file and uses `input.toml`. One command line argument lets the user specify the input file: `./RustBCA input_file.toml`. Using two command line arguments allows the user to specify both the input file and the geometry type (current options: `0D`, `1D`, `2D`, `TRIMESH`, `SPHERE`, and, on the dev branch, `HOMOGENEOUS2D`): `./RustBCA 1D input_file_1D.toml`.
 
+# Tomlkit for reading/writing input files
+
+On the dev branch, there is [an example input script](https://github.com/lcpp-org/RustBCA/blob/dev/examples/make_input_file_and_run.py) that shows how to use tomlkit to write and modify input files for RustBCA. It currently implements 1D and 0D geometry and shows examples for every input option.
+
 # Input File Fields
 
-****NOTE**: When writing floats by hand, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points as valid floating point numbers. E.g., you must use `10.0` instead of `10.` when writing input files by hand. This is not an issue when writing input files with the toml Python library, so long as the specific numpy encoder is used (e.g., `toml.dump('filename.toml', encoder=toml.TomlNumpyEncoder()`).** 
+****NOTE**: When writing floats by hand, you _must_ include a terminal zero. toml-rs does not interpret terminal decimal points as valid floating point numbers. E.g., you must use `10.0` instead of `10.` when writing input files by hand.** 
 
 ## Options
 
