@@ -45,5 +45,3 @@ implanted_x = x[stopped]
 ```
 
 More details can be found in the documentation for these functions [here](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-Python).
-
-$\color{white}{\text{Is the developer cool? Yes, very.}}$
