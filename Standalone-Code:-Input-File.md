@@ -26,7 +26,6 @@ On the dev branch, there is [an example input script](https://github.com/lcpp-or
 * **num_chunks** (optional, int): number of chunks to split incident particles into. Each chunk is processed in parallel and written to disk before proceeding to the next one. Increase this option if RustBCA is using excessive system memory for large simulations. Defaults to 1.
 * **use_hdf5** (optional, bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`. Defaults to `false`.
 * **seed** (optional, int): seed for RustBCA's RNG. Defaults to 0. Set to a negative value for non-deterministic run seeded by os RNG.
-The following options in the `[options]` block are used to customize histogram output if the code is built with `--features distributions`:
 
 * **electronic_stopping_mode** (optional, enum): mode of electronic stopping. Defaults to `"LOW_ENERGY_NONLOCAL"`; must switch to interpolated for accuracy for incident energies above ~25 keV/amu. One of:
   * `"INTERPOLATED"`: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
@@ -78,6 +77,7 @@ The following options in the `[options]` block are used to customize histogram o
   * `{"POLYNOMIAL"={complex_threshold=1E-12}}` with adjustable threshold of imaginary component to ignore. Only usable with interaction potentials with a valid polynomial form.
   * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16, derivative_free=false}}` see the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR parameters. `derivative_free` option toggles between Newton-polishing (which requires a derivative of the doca function) and secant-polishing of roots.
 
+The following options in the `[options]` block are used to customize histogram output if the code is built with `--features distributions`:
 * **energy_min** (float): minimum energy value for binned distribution output
 * **energy_max** (float): maximum energy value for binned  distribution output
 * **energy_num** (int): number of energy bins
