@@ -25,7 +25,7 @@ On the dev branch, there is [an example input script](https://github.com/lcpp-or
 * **num_threads** (optional, int): number of threads. Defaults to 1.
 * **num_chunks** (optional, int): number of chunks to split incident particles into. Each chunk is processed in parallel and written to disk before proceeding to the next one. Increase this option if RustBCA is using excessive system memory for large simulations. Defaults to 1.
 * **use_hdf5** (optional, bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`. Defaults to `false`.
-* **seed** (optional, int): seed for RustBCA's RNG. Defaults to 0. Set to a negative value for non-deterministic run seeded by os RNG.
+* **seed** (optional, int): currently on `dev` branch only. Seed for RustBCA's RNG. Defaults to 0. Set to a negative value for non-deterministic run seeded by os RNG.
 
 * **electronic_stopping_mode** (optional, enum): mode of electronic stopping. Defaults to `"LOW_ENERGY_NONLOCAL"`; must switch to interpolated for accuracy for incident energies above ~25 keV/amu. One of:
   * `"INTERPOLATED"`: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
