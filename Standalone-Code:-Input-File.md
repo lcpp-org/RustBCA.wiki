@@ -75,7 +75,7 @@ On the dev branch, there is [an example input script](https://github.com/lcpp-or
   * `{"NEWTON"={max_iterations = 100, tolerance = 1E-6}}` with adjustable tolerance and max iterations. Only usable with purely repulsive potentials.
   * `{"POLYNOMIAL"={complex_threshold=1E-12}}` with adjustable threshold of imaginary component to ignore. Only usable with interaction potentials with a valid polynomial form.
   * `{"CPR"={n0=2, nmax=100, epsilon=1E-6, complex_threshold=1E-12, truncation_threshold=1E-12, far_from_zero=1E6, interval_limit=1E-16, derivative_free=false}}` see the [rcpr](https://github.com/drobnyjt/rcpr) crate for explanation of CPR parameters. `derivative_free` option toggles between Newton-polishing (which requires a derivative of the doca function) and secant-polishing of roots.
-
+  * **seed** (optional, int): seed for RustBCA's RNG. Defaults to 0. Set to a negative value for non-deterministic run seeded by os RNG.
 The following options in the `[options]` block are used to customize histogram output if the code is built with `--features distributions`:
 
 * **energy_min** (float): minimum energy value for binned distribution output
