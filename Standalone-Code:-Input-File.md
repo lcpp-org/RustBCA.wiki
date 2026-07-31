@@ -33,6 +33,10 @@ On the dev branch, there is [an example input script](https://github.com/lcpp-or
   * `"LOW_ENERGY_LOCAL"`: Oen-Robinson local[4] (<25 keV/nucleon)
   * `"LOW_ENERGY_EQUIPARTITION"`: Equipartition[5]
 
+A summary figure of the nonlocal modes is produced by `examples/test_electronic_stopping.py`:
+<img width="640" height="480" alt="electronic_stopping_cross_sections" src="https://github.com/user-attachments/assets/621caa57-11e6-471a-9944-004c4ae97b4c" />
+
+PSTAR is NIST's electronic stopping database and is considered authoritative. Broadly, you should use Lindhard-Scharff (LOW_ENERGY_NONLOCAL) below ~25 keV and Biersack-Varelas above; the latter has ~20% error at the peak but ~1% error elsewhere; relativistic effects mean RustBCA underestimates electronic stopping above 1 GeV and it should be used with caution at such high energies.
 
 * **mean_free_path_model** (optional, enum): how to determine mean-free-path distance. Defaults to `"LIQUID"`.
 
