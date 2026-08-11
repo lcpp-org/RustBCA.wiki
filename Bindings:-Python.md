@@ -15,7 +15,11 @@ First, the Python bindings may require the following:
 Running the following command in the RustBCA directory:
 `python3 -m pip install .`
 
-Will compile RustBCA as a library, construct the Python bindings, and build `libRustBCA`, which can be immediately imported into any Python terminal or script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder and elaborated upon in a following section.
+will compile RustBCA as a library, construct the Python bindings, and build `libRustBCA`, which can be immediately imported into any Python terminal or script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder and elaborated upon in a following section.\
+
+# Determinism
+
+libRustBCA defaults to a seed of `0`. Non-deterministic behavior can be obtained by setting the environment variable LIBRUSTBCA_SEED to -1. 
 
 # Sputtering Yields and Reflection Coefficients
 
@@ -81,6 +85,22 @@ R_N, R_E = compound_reflection_coefficient(hydrogen, [tungsten, hydrogen], [tung
 
 Note that these functions use the default options specified in the page on RustBCA's [Input Files](https://github.com/lcpp-org/RustBCA/wiki/%23Standalone-Code:-Input-File) and the default material properties defined in `scripts/materials.py`. Default options have been selected to provide the most accurate results for the widest range of anticipated use-cases, but in certain situations, such as very high or very low energy, the standalone code should be used instead so that these options can be modified directly. It is recommended that the values of the parameters in `scripts/materials.py` be checked before usage.
 
+
+# Full RustBCA Python bindings
+
+RustBCA v3.0.0 includes bindings that allow one to run the full standalone code given an input file in the form of a Python dictionary:
+
+```python
+from libRustBCA import rustbca_py, rustbca_local_py
+
+input file = { ... }
+
+rustbca_py(input_file) # This will produce identical output files to the standalone code
+
+particle_output = rustbca_local_py(input_file) # This will return all sputtered, implanted, and reflected particles in a dictionary.
+```
+
+See `examples/make_input_file_and_run.py` for more details.
 
 # Python helper functions
 
