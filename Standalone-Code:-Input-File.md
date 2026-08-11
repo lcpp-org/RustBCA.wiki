@@ -4,7 +4,7 @@ RustBCA accepts up to two command line arguments that allow the user to 1) speci
 
 # Tomlkit for reading/writing input files
 
-[Make input file and run](https://github.com/lcpp-org/RustBCA/blob/main/examples/make_input_file_and_run.py) that shows how to use tomlkit to write and modify input files for RustBCA. It currently implements 1D and 0D geometry and shows examples for every input option. It also demonstrates the three ways to run the full code: as a standalone executable, via the python function `rustbca_py`, and via the in-memory python function `rustbca_local_py`. More details can be found on the [Python Bindings](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-Python) page.
+An example, [make_input_file_and_run.py](https://github.com/lcpp-org/RustBCA/blob/main/examples/make_input_file_and_run.py), shows how to use tomlkit to write and modify input files for RustBCA. It currently implements 1D and 0D geometry and shows examples for every input option. It also demonstrates the three ways to run the full code: as a standalone executable, via the python function `rustbca_py`, and via the in-memory python function `rustbca_local_py`. More details can be found on the [Python Bindings](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-Python) page.
 
 # Input File Fields
 
