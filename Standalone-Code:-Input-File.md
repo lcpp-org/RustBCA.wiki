@@ -1,10 +1,10 @@
 RustBCA is configured through a TOML-format input file, input.toml. An example input file is located at the bottom of each of the example pages: [2D Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-2D-Geometry), [Layered Targets](https://github.com/lcpp-org/RustBCA/wiki/Example:-Layered-Targets), [Distributions](https://github.com/lcpp-org/RustBCA/wiki/Example:-Distributions), and [Multiple Interaction Potentials](https://github.com/lcpp-org/RustBCA/wiki/Example:-Multiple-Interaction-Potentials), and [Spherical Geometry](https://github.com/lcpp-org/RustBCA/wiki/Example:-Spherical-Geometry); there are also some additional examples in the repository under `rustbca/examples/`. The code can be run from the command line by simply calling `./rustbca` on UNIX systems or `rustBCA.exe` on Windows; in this case, RustBCA will default to `input.toml` as the input file. Alternatively, one can run the code through cargo using `cargo run --release`, or to run with optional features, `cargo run --release --features cpr_rootfinder,hdf5_input,distributions,no_list_output`.
 
-RustBCA accepts up to two command line arguments that allow the user to 1) specify an input file named something other than `input.toml` and 2) specify the type of geometry. If one gives RustBCA no command line arguments, it assumes a 2D Mesh input file and uses `input.toml`. One command line argument lets the user specify the input file: `./RustBCA input_file.toml`. Using two command line arguments allows the user to specify both the input file and the geometry type (current options: `0D`, `1D`, `2D`, `TRIMESH`, `SPHERE`, and, on the dev branch, `HOMOGENEOUS2D`): `./RustBCA 1D input_file_1D.toml`.
+RustBCA accepts up to two command line arguments that allow the user to 1) specify an input file named something other than `input.toml` and 2) specify the type of geometry. If one gives RustBCA no command line arguments, it assumes a 2D Mesh input file and uses `input.toml`. One command line argument lets the user specify the input file: `./RustBCA input_file.toml`. Using two command line arguments allows the user to specify both the input file and the geometry type (current options: `0D`, `1D`, `2D`, `TRIMESH`, `SPHERE`, and  `HOMOGENEOUS2D`): `./RustBCA 1D input_file_1D.toml`.
 
 # Tomlkit for reading/writing input files
 
-On the dev branch, there is [an example input script](https://github.com/lcpp-org/RustBCA/blob/dev/examples/make_input_file_and_run.py) that shows how to use tomlkit to write and modify input files for RustBCA. It currently implements 1D and 0D geometry and shows examples for every input option.
+[Make input file and run](https://github.com/lcpp-org/RustBCA/blob/main/examples/make_input_file_and_run.py) that shows how to use tomlkit to write and modify input files for RustBCA. It currently implements 1D and 0D geometry and shows examples for every input option. It also demonstrates the three ways to run the full code: as a standalone executable, via the python function `rustbca_py`, and via the in-memory python function `rustbca_local_py`. More details can be found on the [Python Bindings](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-Python) page.
 
 # Input File Fields
 
@@ -25,7 +25,7 @@ On the dev branch, there is [an example input script](https://github.com/lcpp-or
 * **num_threads** (optional, int): number of threads. Defaults to 1.
 * **num_chunks** (optional, int): number of chunks to split incident particles into. Each chunk is processed in parallel and written to disk before proceeding to the next one. Increase this option if RustBCA is using excessive system memory for large simulations. Defaults to 1.
 * **use_hdf5** (optional, bool): whether or not to use hdf5 input for incident particles. Must build with `--features hdf5_input`. Defaults to `false`.
-* **seed** (optional, int): currently on `dev` branch only. Seed for RustBCA's RNG. Defaults to 0. Set to a negative value for non-deterministic run seeded by os RNG.
+* **seed** (optional, int): Seed for RustBCA's RNG. Defaults to 0. Set to a negative value for non-deterministic run seeded by OS thread-local RNG.
 
 * **electronic_stopping_mode** (optional, enum): mode of electronic stopping. Defaults to `"LOW_ENERGY_NONLOCAL"`; must switch to interpolated for accuracy for incident energies above ~25 keV/amu. One of:
   * `"INTERPOLATED"`: Biersack-Varelas interpolation[2] (~10 eV - ~1 GeV)
@@ -206,7 +206,7 @@ The TriMesh is a homogeneous composition, arbitrary geometry triangular mesh. Tr
 
 The 2D homogeneous mesh is similar to Mesh2D, but has no internal inhomogeneous composition. Thus, it only has a `list(float)` for densities, a single electronic stopping correction factor, and only a list of points in `points` that define the polygonal shape that makes up the mesh. Currently, this option does not work with holes or self-intersecting polygons. Not only are these input files much easier to make, the homogeneous 2D mesh will be much faster for complex shapes.
 
-HOMOGENEOUS2D is available on the dev branch; an example can be found [here](https://github.com/lcpp-org/RustBCA/blob/dev/examples/boron_nitride_wire_homogeneous.toml).
+An example can be found [here](https://github.com/lcpp-org/RustBCA/blob/main/examples/boron_nitride_wire_homogeneous.toml).
 
 * **length_unit** (string): unit of length quantities in Mesh2D input section. Can be one of ANGSTROM, NM, MICRON, CM, MM, M, or an arbitrary float, e.g. "1e-6", for a value in meters
 * **points**: (list(list(float, float))): (x, y) list of vertices that make up the target.
