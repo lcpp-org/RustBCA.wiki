@@ -70,7 +70,7 @@ PSTAR is NIST's electronic stopping database and is considered authoritative. Br
 * **scattering_integral** NXN array(optional, enum), where N is the number of distinct interactions: scattering angle calculation method. Defaults to `"MENDENHALL-WELLER"`.
 
   * `"MENDENHALL_WELLER"`: Mendenhall-Weller 4-point Gauss-Lobatto quadrature[10]. Only usable with purely repulsive potentials.
-  * `"MAGIC"`: MAGIC[11] algorithm. Only usable with purely repulsive potentials.
+  * `"MAGIC"`: MAGIC[11] algorithm. Only usable with purely repulsive potentials. This is included for historical comparisons only and should not be used otherwise.
   * `{"GAUSS_MEHLER"={n_points = 10}}`: Gauss-Mehler quadrature with n_points of integration
   * `"GAUSS_LEGENDRE"`: Gauss-Legendre 5-point quadrature
 
