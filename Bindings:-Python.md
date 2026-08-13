@@ -15,7 +15,7 @@ First, the Python bindings may require the following:
 Running the following command in the RustBCA directory:
 `python3 -m pip install .`
 
-will compile RustBCA as a library, construct the Python bindings, and build `libRustBCA`, which can be immediately imported into any Python terminal or script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder and elaborated upon in a following section.\
+will compile RustBCA as a library, construct the Python bindings, and build `libRustBCA`, which can be immediately imported into any Python terminal or script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder and elaborated upon in a following section.
 
 # Determinism
 
