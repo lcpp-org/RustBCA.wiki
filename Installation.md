@@ -16,11 +16,10 @@ cd RustBCA
 cargo build --release
 ```
 
-**Optional Dependencies (I recommend you start without these until you know you need them):**
-* HDF5 libraries
+**Optional Dependencies:**
 * `rcpr`: https://github.com/drobnyjt/rcpr the CPR and polynomial rootfinder, required for using attractive-repulsive interaction potentials such as Lennard-Jones or Morse
 * Python 3.6+
-* Numpy, Matplotlib, toml, Shapely, scipy
+* Numpy, Matplotlib, toml/tomlkit, Shapely, scipy
 
  ## Instructions for Ubuntu 18.04 LTS:
 
