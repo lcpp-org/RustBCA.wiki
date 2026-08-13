@@ -42,8 +42,6 @@ cargo build --release
 ```
 python3 -m pip install toml
 ```
-11. Optional: Build RustBCA with optional dependencies: python bindings, hdf5, and/or rcpr:
- - `cargo build --release --features hdf5_input`
- - `cargo build --release --features cpr_rootfinder`
- - `cargo build --release --features python`
+11. Optional: Build RustBCA with optional dependencies: python bindings, and/or rcpr:
+ - `cargo build --release --features cpr_rootfinder,python`
 12. Optional: `cargo test --features cpr_rootfinder` will run all required and optional tests for CPR and polynomial rootfinder
