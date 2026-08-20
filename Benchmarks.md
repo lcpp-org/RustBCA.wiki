@@ -5,7 +5,7 @@ Experimental data compiled by [Tartz et al. 2011](http://dx.doi.org/10.1140/epjd
 
 <img width="640" height="480" alt="tartz_et_al_xe_mo" src="https://github.com/user-attachments/assets/68b55c97-61dd-457c-ba6f-5437ffccddc1" />
 
-Sputtering yields of Mo by Xe compared to various experiments. Script located on `new_rcpr`#  branch in `examples/xenon_sputtering_benchmark.py`.
+Sputtering yields of Mo by Xe compared to various experiments. Script located on `new_rcpr`  branch in `examples/xenon_sputtering_benchmark.py`.
 
 
 ## Comparison to V Shulga Simulation of ion beam sputtering with OKSANA and SRIM: A comparative study (2024)
