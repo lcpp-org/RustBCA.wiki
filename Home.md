@@ -84,3 +84,7 @@ RustBCA has multiple geometry types, including [spherical ](https://github.com/l
 * Output of full trajectory tracking for incident ions and target atoms including energy losses and displacements. See [the page on output files](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Output-Files) for more details.
 * Distribution output (reflected ion and sputtered atom energy-angle distributions, implantation distributions) activated with the `--features distributions` flag
 * Deterministic output with a user-specified seed to the PRNG
+
+# Generative AI Policy
+
+RustBCA's generative AI policy is the same as the Rust language project, `rust-lang/rust`. That policy can be found [here](https://forge.rust-lang.org/policies/llm-usage.html).
