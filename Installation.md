@@ -1,4 +1,4 @@
-Without optional features, RustBCA should compile with one command using rustup/cargo on Windows, MacOS, and Linux systems. HDF5 has been tested on Windows, but HDF5 1.10.6 must be used.
+RustBCA should compile with one command using rustup/cargo on Windows, MacOS, and Linux systems.
 
 # Installation
 
@@ -19,7 +19,7 @@ cargo build --release
 **Optional Dependencies:**
 * `rcpr`: https://github.com/drobnyjt/rcpr the CPR and polynomial rootfinder, required for using attractive-repulsive interaction potentials such as Lennard-Jones or Morse
 * Python 3.6+
-* Numpy, Matplotlib, toml/tomlkit, Shapely, scipy
+* Numpy, Matplotlib, toml/tomlkit, Shapely, scipy for running example scripts
 
  ## Instructions for Ubuntu 18.04 LTS:
 
