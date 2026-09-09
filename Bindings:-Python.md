@@ -17,9 +17,9 @@ Running the following command in the RustBCA directory:
 
 will compile RustBCA as a library, construct the Python bindings, and build `libRustBCA`, which can be immediately imported into any Python terminal or script. An annotated example, [test_rustbca.py](https://github.com/lcpp-org/RustBCA/blob/dev/examples/test_rustbca.py), is included in the examples folder and elaborated upon in a following section.
 
-# Determinism
+# Important: PRNG Seed Default Behavior
 
-libRustBCA defaults to a seed of `0`. Non-deterministic behavior can be obtained by setting the environment variable LIBRUSTBCA_SEED to -1. 
+**libRustBCA defaults to a seed of `0` for all Python functions; non-deterministic behavior can be obtained by setting the environment variable LIBRUSTBCA_SEED to -1, which reproduces the behavior (although not exactly, since the new PRNG is ChaCha8 instead of the system PRNG) of RustBCA prior to v3.0.0.**
 
 # Sputtering Yields and Reflection Coefficients
 
