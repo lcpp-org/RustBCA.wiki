@@ -1,5 +1,5 @@
 <p align="center">
-<img width="400" height="125" alt="RustBCA logo; R depicts the reflection and redeposition of an ion trajectory as the front of the R in red onto a surface in dark grey. 'ust' is in red; BCA is in dark grey." src="https://github.com/user-attachments/assets/81d72e1c-54e7-4fb7-97cc-efd98288e904" />
+<img width="400" height="122" alt="rustbca_logo_white" src="https://github.com/user-attachments/assets/861e86f6-3b67-467b-b471-56e2526cd97f" alt="RustBCA logo; R depicts the reflection and redeposition of an ion trajectory as the front of the R in red onto a surface in dark grey. 'ust' is in red; BCA is in dark grey." />
 </p>
 
 # RustBCA
