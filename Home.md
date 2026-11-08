@@ -1,5 +1,5 @@
 <p align="center">
-<img width="400" height="122" src="https://github.com/user-attachments/assets/55ee5e14-c4bb-463c-b794-0809aa08f668" R depicts the reflection and redeposition of an ion trajectory as the front of the R in red onto a surface in dark grey. 'ust' is in red; BCA is in dark grey." />
+<img width="400" height="122" src="https://github.com/user-attachments/assets/f02706df-810b-4838-9328-35c5b208125b" R depicts the reflection and redeposition of an ion trajectory as the front of the R in red onto a surface in dark grey. 'ust' is in red; BCA is in dark grey." />
 </p>
 
 ---
