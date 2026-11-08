@@ -1,6 +1,7 @@
 <p align="center">
-<img src="https://github.com/lcpp-org/RustBCA/blob/main/docs/testlogo.png" alt="RustBCA Logo showing arrows representing an ion beam, a reflected portion, a sputtered beam, and an implanted and eventually transmitted beam on a solid cube exposed to plasma." width="300"/>
+<img width="525" height="150" alt="RustBCA logo; R depicts the reflection and redeposition of an ion trajectory as the front of the R in red onto a surface in dark grey. 'ust' is in red; BCA is in dark grey." src="https://github.com/user-attachments/assets/ec051384-e432-42bf-9538-ecdad0f5784e" />
 </p>
+
 
 # RustBCA
 
