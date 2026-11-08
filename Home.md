@@ -1,8 +1,8 @@
 <p align="center">
-<img width="400" height="122" src="https://github.com/user-attachments/assets/7b2c6a1e-bbf4-492e-a41b-0fcab218a805" R depicts the reflection and redeposition of an ion trajectory as the front of the R in red onto a surface in dark grey. 'ust' is in red; BCA is in dark grey." />
+<img width="400" height="122" src="https://github.com/user-attachments/assets/55ee5e14-c4bb-463c-b794-0809aa08f668" R depicts the reflection and redeposition of an ion trajectory as the front of the R in red onto a surface in dark grey. 'ust' is in red; BCA is in dark grey." />
 </p>
 
-# RustBCA
+---
 
 RustBCA is a Binary Collision Approximation (BCA) code for ion-material interactions, written in Rust! Please see the sidebar to the right for links to other pages on the Wiki: most important being the pages describing [**how to install RustBCA**](https://github.com/lcpp-org/RustBCA/wiki/Installation), the [**input file format**](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Input-File), and the [**output file formats**](https://github.com/lcpp-org/RustBCA/wiki/Standalone-Code:-Output-Files). For a complete list of features, see the [**Features**](https://github.com/lcpp-org/RustBCA/wiki#features) section of this page. If you are interested in using the RustBCA library to add ion-material interactions to a plasma simulation, see the pages describing bindings for [**C/C++**](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-C), [**Fortran**](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-Fortran), and/or [**Python**](https://github.com/lcpp-org/RustBCA/wiki/Bindings:-Python).
 
